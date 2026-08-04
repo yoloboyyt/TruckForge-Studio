@@ -8,7 +8,7 @@ Version : 3.0.0
 ========================================================
 """
 
-from PySide6.QtCore import QPoint, Qt
+from PySide6.QtCore import QPoint, QRectF, Qt
 from PySide6.QtGui import (
     QColor,
     QPainter,
@@ -119,6 +119,14 @@ class Viewport(QGraphicsView):
         self.resetTransform()
 
         self.current_zoom = 1.0
+
+    def fit_canvas(self, rect: QRectF, margin: float = 48.0):
+        if rect.isEmpty():
+            return
+        padded = rect.adjusted(-margin, -margin, margin, margin)
+        self.fitInView(padded, Qt.AspectRatioMode.KeepAspectRatio)
+        self.centerOn(rect.center())
+        self.current_zoom = self.transform().m11()
 
     # =====================================================
     # Events

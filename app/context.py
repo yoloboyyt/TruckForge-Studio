@@ -24,6 +24,7 @@ from assets.scanner.cache import ScanCache
 from assets.scanner.database_writer import DatabaseWriter
 from assets.scanner.scanner import AssetScanner
 from assets.scanner.service import AssetImportService
+from app.services.editor_workflow import EditorWorkflowService
 
 
 class AppContext:
@@ -43,6 +44,9 @@ class AppContext:
         )
         self.vehicle_selection = VehicleSelectionService(
             self.catalog, self.project, self.project_root
+        )
+        self.editor_workflow = EditorWorkflowService(
+            self.project, self.vehicle_selection
         )
         self.asset_import = AssetImportService(
             AssetScanner(),

@@ -51,10 +51,14 @@ class VehicleSelectionService:
         self._apply(project, vehicle, export_profile)
         return VehicleSelection(
             vehicle=vehicle,
-            template_path=self.project_root / vehicle.uv_template,
-            preview_path=self.project_root / vehicle.preview,
+            template_path=self.resolve_asset_path(vehicle.uv_template),
+            preview_path=self.resolve_asset_path(vehicle.preview),
             export_profile=export_profile,
         )
+
+    def resolve_asset_path(self, value: str) -> Path:
+        path = Path(value)
+        return path if path.is_absolute() else self.project_root / path
 
     @staticmethod
     def _apply(project: Project, vehicle: VehicleDefinition, profile: ExportProfile) -> None:

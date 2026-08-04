@@ -8,7 +8,7 @@ Version : 3.0.0
 ========================================================
 """
 
-from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtCore import QEvent, QRectF, Qt, Signal
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 
 from editor.core.scene import Scene
@@ -133,6 +133,13 @@ class Canvas(QWidget):
     def reset_zoom(self):
 
         self.viewport.reset_zoom()
+
+    def fit_project(self):
+        if self.project is None:
+            return
+        width, height = self.project.metadata.get("canvas_size", (0, 0))
+        if width and height:
+            self.viewport.fit_canvas(QRectF(0, 0, width, height))
 
     # =====================================================
     # Grid

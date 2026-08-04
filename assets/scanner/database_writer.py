@@ -18,8 +18,8 @@ class DatabaseWriter:
     def write(self, result: ScanResult, output_directory: Path) -> dict[str, Path]:
         output_directory.mkdir(parents=True, exist_ok=True)
         datasets = {
-            "trucks": [vehicle_record(item) for item in result.vehicles if item.kind == "truck"],
-            "trailers": [vehicle_record(item) for item in result.vehicles if item.kind == "trailer"],
+            "trucks": [vehicle_record(item, result.root) for item in result.vehicles if item.kind == "truck"],
+            "trailers": [vehicle_record(item, result.root) for item in result.vehicles if item.kind == "trailer"],
             "templates": [vars_compatible(item) for item in result.templates],
             "paintjobs": [vars_compatible(item) for item in result.paintjobs],
             "materials": [vars_compatible(item) for item in result.materials],
@@ -38,7 +38,11 @@ def vars_compatible(instance):
     return asdict(instance)
 
 
-def vehicle_record(vehicle):
+def vehicle_record(vehicle, source_root):
     record = vars_compatible(vehicle)
     record["name"] = vehicle.model or vehicle.id
+    for field in ("uv_template", "preview"):
+        value = record.get(field)
+        if value and not Path(value).is_absolute():
+            record[field] = str((Path(source_root) / value).resolve())
     return record

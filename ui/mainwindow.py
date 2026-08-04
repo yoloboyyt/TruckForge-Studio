@@ -169,18 +169,17 @@ class MainWindow(QMainWindow):
         self.asset_dock = dock
 
     def select_catalog_vehicle(self, vehicle_id):
-        selection = self.context.vehicle_selection.select(vehicle_id)
-        project = self.context.project.current
-        for layer in list(project.layers.all()):
-            if layer.type == LayerType.TEMPLATE:
-                project.layers.remove(layer)
-        if selection.template_available:
-            project.layers.add(LayerFactory.template(str(selection.template_path)))
-        self.canvas.set_project(project)
-        self.ai_panel.select_template(vehicle_id)
-        self.refresh_ui()
-        availability = "geladen" if selection.template_available else "metadata geladen; template-asset ontbreekt"
-        self.set_status(f"{selection.vehicle.name}: {availability}.")
+        try:
+            result = self.context.editor_workflow.select_vehicle(vehicle_id)
+            self.canvas.set_project(result.project)
+            self.canvas.fit_project()
+            self.canvas.select_item(result.background)
+            self.ai_panel.select_template(vehicle_id)
+            self.refresh_ui()
+            self.update_window_title()
+            self.set_status(f"{result.selection.vehicle.name}: canvas klaar om te ontwerpen.")
+        except Exception as error:
+            self.set_status(str(error))
 
     def generate_ai_layer(self, request):
         try:
@@ -200,6 +199,8 @@ class MainWindow(QMainWindow):
                 "template_id": request.template_id,
             }
             layer = LayerFactory.ai(result.image, metadata)
+            project = self.context.project.current or self.context.project.create()
+            self.context.editor_workflow.center_layer(layer, project)
             self.canvas.add_layer(layer)
             self.canvas.select_item(layer)
             self.ai_panel.show_result(result.image)
@@ -403,10 +404,9 @@ class MainWindow(QMainWindow):
 
         try:
 
-            layer = self.canvas.load_image(
-                filename
-            )
-
+            project, layer = self.context.editor_workflow.import_image(filename)
+            self.canvas.set_project(project)
+            self.canvas.refresh()
             self.canvas.select_item(layer)
             self.refresh_ui()
 
@@ -650,6 +650,7 @@ class MainWindow(QMainWindow):
         if tool == "ai":
             self.ai_dock.show()
             self.ai_dock.raise_()
+            self.ai_panel.focus_prompt()
             self.set_status("AI Builder geopend.")
             return
 

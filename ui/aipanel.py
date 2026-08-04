@@ -33,7 +33,7 @@ class AIPanel(QWidget):
 
         form = QFormLayout()
         self.template_box = QComboBox()
-        self.prompt = QLineEdit(); self.prompt.setPlaceholderText("Zwarte Scania S met gouden striping…")
+        self.prompt = QLineEdit(); self.prompt.setPlaceholderText("Maak een zwarte Scania S met gouden striping.")
         self.negative_prompt = QLineEdit(); self.negative_prompt.setPlaceholderText("wazig, vervormd, lage kwaliteit")
         self.style = QComboBox(); self.style.addItems(["Realistisch", "Racing", "Corporate", "Retro", "Minimalistisch", "Airbrush"])
         self.seed = QSpinBox(); self.seed.setRange(0, 2_147_483_647)
@@ -72,7 +72,7 @@ class AIPanel(QWidget):
         if not self.prompt.text().strip():
             self.status.setText("Voer eerst een prompt in.")
             return
-        self.progress.setValue(10); self.status.setText("Genereren…")
+        self.progress.setValue(10); self.status.setText("Genereren...")
         self.generateRequested.emit(GenerationRequest(
             prompt=self.prompt.text().strip(), negative_prompt=self.negative_prompt.text().strip(),
             style=self.style.currentText(), seed=self.seed.value(), steps=self.steps.value(),
@@ -90,7 +90,16 @@ class AIPanel(QWidget):
         self.progress.setValue(0); self.status.setText(message)
 
     def select_template(self, vehicle_id):
+        vehicle = self.repository.get(vehicle_id)
+        if vehicle is not None:
+            self.trailer_radio.setChecked(vehicle.kind == "trailer")
+            self.truck_radio.setChecked(vehicle.kind == "truck")
         for index in range(self.template_box.count()):
-            if self.template_box.itemData(index).id == vehicle_id:
+            item = self.template_box.itemData(index)
+            if item is not None and item.id == vehicle_id:
                 self.template_box.setCurrentIndex(index)
                 return
+
+    def focus_prompt(self):
+        self.prompt.setFocus(Qt.FocusReason.ShortcutFocusReason)
+        self.prompt.selectAll()
