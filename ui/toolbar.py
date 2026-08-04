@@ -1,128 +1,65 @@
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import (
-    QWidget,
-    QHBoxLayout,
-    QPushButton,
-    QLabel,
-    QFrame,
-)
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton, QWidget
 
 
 class ToolBar(QWidget):
-
     toolChanged = Signal(str)
 
     def __init__(self):
         super().__init__()
-
         self.setObjectName("TopToolBar")
-
         self.buttons = {}
-
-        self.build_ui()
-
+        self._build()
         self.highlight("selection")
 
-    # -------------------------------------------------
-    # UI
-    # -------------------------------------------------
-
-    def build_ui(self):
-
+    def _build(self):
         layout = QHBoxLayout(self)
-
         layout.setContentsMargins(8, 6, 8, 6)
-
         layout.setSpacing(6)
+        self.add_button(layout, "📁  Asset Browser", "asset_browser", width=166)
+        self._separator(layout)
+        for icon, name, tip in (
+            ("🖱", "selection", "Selecteren"), ("✋", "move", "Verplaatsen"),
+            ("◩", "scale", "Schalen"), ("↻", "rotate", "Draaien"),
+            ("🖌", "paint", "Penseel"), ("▧", "fill", "Vullen"), ("⌫", "eraser", "Gum"),
+        ):
+            self.add_button(layout, icon, name, tooltip=tip)
+        self._separator(layout)
+        self.add_button(layout, "📂", "open", tooltip="Afbeelding openen")
+        self.add_button(layout, "💾", "save", tooltip="Opslaan")
+        self._separator(layout)
+        self.add_button(layout, "🤖", "ai", tooltip="AI Builder")
+        layout.addStretch()
 
-        title = QLabel("TOOLS")
+    @staticmethod
+    def _separator(layout):
+        separator = QFrame(); separator.setFrameShape(QFrame.Shape.VLine); layout.addWidget(separator)
 
-        title.setObjectName("ToolbarTitle")
-
-        layout.addWidget(title)
-
-        layout.addSpacing(15)
-
-        self.add_button(layout, "🖱", "selection")
-        self.add_button(layout, "✋", "move")
-        self.add_button(layout, "📏", "scale")
-        self.add_button(layout, "🔄", "rotate")
-        self.add_button(layout, "🖌", "paint")
-        self.add_button(layout, "▧", "fill")
-        self.add_button(layout, "⌫", "eraser")
-
-        separator = QFrame()
-        separator.setFrameShape(QFrame.VLine)
-
-        layout.addWidget(separator)
-
-        self.add_button(layout, "📂", "open")
-        self.add_button(layout, "💾", "save")
-
-        separator2 = QFrame()
-        separator2.setFrameShape(QFrame.VLine)
-
-        layout.addWidget(separator2)
-
-        self.add_button(layout, "🤖", "ai")
-    # -------------------------------------------------
-    # Buttons
-    # -------------------------------------------------
-
-    def add_button(self, layout, icon, tool_name):
-
-        button = QPushButton(icon)
-
-        button.setFixedSize(38, 38)
-
-        button.clicked.connect(
-            lambda _, name=tool_name: self.button_clicked(name)
-        )
-
+    def add_button(self, layout, text, name, width=38, tooltip=""):
+        button = QPushButton(text)
+        button.setFixedSize(width, 38)
+        button.setToolTip(tooltip or text)
+        button.clicked.connect(lambda checked=False, tool=name: self.button_clicked(tool))
         layout.addWidget(button)
-
-        self.buttons[tool_name] = button
+        self.buttons[name] = button
 
     def button_clicked(self, tool_name):
+        if tool_name not in ("asset_browser", "ai", "open", "save"):
+            self.highlight(tool_name)
+        self.toolChanged.emit(tool_name)
 
-        self.highlight(tool_name)
-
-        self.toolChanged.emit(tool_name)        
-
-    # -------------------------------------------------
-    # Highlight
-    # -------------------------------------------------
+    def set_panel_active(self, name, active):
+        button = self.buttons.get(name)
+        if button:
+            button.setStyleSheet(
+                "QPushButton{background:#3b3218;color:#D4AF37;border:1px solid #D4AF37;border-radius:5px;font-size:14px;font-weight:bold;}"
+                if active else
+                "QPushButton{background:#2A2A2A;color:white;border:1px solid #3b3b3b;border-radius:5px;font-size:14px;} QPushButton:hover{border-color:#D4AF37;}"
+            )
 
     def highlight(self, active_tool):
-
-        normal = """
-            QPushButton{
-                background:#2A2A2A;
-                color:white;
-                border:none;
-                border-radius:6px;
-                font-size:18px;
-            }
-
-            QPushButton:hover{
-                background:#404040;
-            }
-        """
-
-        selected = """
-            QPushButton{
-                background:#10A37F;
-                color:white;
-                border:none;
-                border-radius:6px;
-                font-size:18px;
-                font-weight:bold;
-            }
-        """
-
+        normal = "QPushButton{background:#2A2A2A;color:white;border:1px solid #3b3b3b;border-radius:5px;font-size:15px;} QPushButton:hover{border-color:#D4AF37;}"
+        selected = "QPushButton{background:#3b3218;color:#D4AF37;border:1px solid #D4AF37;border-radius:5px;font-size:15px;font-weight:bold;}"
         for name, button in self.buttons.items():
-
-            if name == active_tool:
-                button.setStyleSheet(selected)
-            else:
-                button.setStyleSheet(normal)
+            if name not in ("asset_browser", "ai", "open", "save"):
+                button.setStyleSheet(selected if name == active_tool else normal)

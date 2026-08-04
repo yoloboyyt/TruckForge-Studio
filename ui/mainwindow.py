@@ -157,6 +157,10 @@ class MainWindow(QMainWindow):
         dock.setWidget(self.asset_browser)
         dock.setMinimumWidth(340)
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dock)
+        dock.hide()
+        dock.visibilityChanged.connect(
+            lambda visible: self.toolbar.set_panel_active("asset_browser", visible)
+        )
         self.asset_dock = dock
 
     def select_catalog_vehicle(self, vehicle_id):
@@ -621,6 +625,14 @@ class MainWindow(QMainWindow):
             self.ai_dock.show()
             self.ai_dock.raise_()
             self.set_status("AI Builder geopend.")
+            return
+
+        if tool == "asset_browser":
+            if self.asset_dock.isVisible():
+                self.asset_dock.hide()
+            else:
+                self.asset_dock.show()
+                self.asset_dock.raise_()
             return
 
         # -----------------------------
