@@ -2,7 +2,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QComboBox, QDoubleSpinBox, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
-    QLineEdit, QProgressBar, QPushButton, QRadioButton, QSpinBox,
+    QLineEdit, QListWidget, QProgressBar, QPushButton, QRadioButton, QSpinBox,
     QVBoxLayout, QWidget,
 )
 
@@ -13,9 +13,10 @@ from ets2.database.repository import TemplateRepository
 class AIPanel(QWidget):
     generateRequested = Signal(object)
 
-    def __init__(self, repository: TemplateRepository | None = None):
+    def __init__(self, repository: TemplateRepository | None = None, providers=("local",)):
         super().__init__()
         self.repository = repository or TemplateRepository()
+        self.providers = tuple(providers)
         self._build()
 
     def _build(self):
@@ -39,7 +40,10 @@ class AIPanel(QWidget):
         self.steps = QSpinBox(); self.steps.setRange(1, 150); self.steps.setValue(30)
         self.cfg = QDoubleSpinBox(); self.cfg.setRange(1, 30); self.cfg.setValue(7); self.cfg.setSingleStep(.5)
         self.model = QComboBox(); self.model.addItems(["local-preview", "OpenAI (configuratie vereist)"])
-        for label, widget in (("Template", self.template_box), ("Prompt", self.prompt), ("Negative prompt", self.negative_prompt), ("Stijl", self.style), ("Seed", self.seed), ("Steps", self.steps), ("CFG", self.cfg), ("Model", self.model)):
+        self.provider = QComboBox(); self.provider.addItems(self.providers)
+        self.width = QSpinBox(); self.width.setRange(256, 4096); self.width.setSingleStep(64); self.width.setValue(1024)
+        self.height = QSpinBox(); self.height.setRange(256, 4096); self.height.setSingleStep(64); self.height.setValue(1024)
+        for label, widget in (("Template", self.template_box), ("Prompt", self.prompt), ("Negative prompt", self.negative_prompt), ("Stijl", self.style), ("Provider", self.provider), ("Model", self.model), ("Seed", self.seed), ("Steps", self.steps), ("CFG", self.cfg), ("Breedte", self.width), ("Hoogte", self.height)):
             form.addRow(label, widget)
         layout.addLayout(form)
         self.generate_button = QPushButton("Genereren")
@@ -52,6 +56,8 @@ class AIPanel(QWidget):
         layout.addWidget(self.preview)
         self.progress = QProgressBar(); self.progress.setRange(0, 100); layout.addWidget(self.progress)
         self.status = QLabel("Gereed"); layout.addWidget(self.status)
+        layout.addWidget(QLabel("Geschiedenis"))
+        self.history = QListWidget(); self.history.setMaximumHeight(120); layout.addWidget(self.history)
         self.refresh_templates()
 
     def target(self):
@@ -72,11 +78,13 @@ class AIPanel(QWidget):
             style=self.style.currentText(), seed=self.seed.value(), steps=self.steps.value(),
             cfg=self.cfg.value(), model="local-preview", target=self.target(),
             template_id=getattr(self.template_box.currentData(), "id", ""),
+            provider=self.provider.currentText(), width=self.width.value(), height=self.height.value(),
         ))
 
     def show_result(self, image):
         pixmap = QPixmap.fromImage(image).scaled(self.preview.size(), Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
         self.preview.setPixmap(pixmap); self.progress.setValue(100); self.status.setText("Generatie voltooid")
+        self.history.insertItem(0, self.prompt.text().strip()[:80])
 
     def show_error(self, message):
         self.progress.setValue(0); self.status.setText(message)

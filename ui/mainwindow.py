@@ -139,7 +139,7 @@ class MainWindow(QMainWindow):
         self.create_layout()
 
     def create_ai_dock(self):
-        self.ai_panel = AIPanel(self.context.catalog)
+        self.ai_panel = AIPanel(self.context.catalog, self.ai_manager.available_providers())
         self.ai_panel.generateRequested.connect(self.generate_ai_layer)
         dock = QDockWidget("AI Builder", self)
         dock.setObjectName("AIBuilderDock")
