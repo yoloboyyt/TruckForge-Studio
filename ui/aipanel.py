@@ -80,3 +80,9 @@ class AIPanel(QWidget):
 
     def show_error(self, message):
         self.progress.setValue(0); self.status.setText(message)
+
+    def select_template(self, vehicle_id):
+        for index in range(self.template_box.count()):
+            if self.template_box.itemData(index).id == vehicle_id:
+                self.template_box.setCurrentIndex(index)
+                return

@@ -42,6 +42,10 @@ class Project:
 
     truck: str | None = None
 
+    vehicle_id: str | None = None
+
+    vehicle_kind: str | None = None
+
     template: str | None = None
 
     game: str = "ETS2"

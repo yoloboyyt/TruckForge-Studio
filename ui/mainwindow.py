@@ -33,6 +33,8 @@ from ui.colorpanel import ColorPanel
 from ui.aipanel import AIPanel
 from ai.manager import AIManager
 from editor.layers.layer_factory import LayerFactory
+from editor.layers.types import LayerType
+from ui.assetbrowser import AssetBrowser
 
 # =====================================================
 # ETS2
@@ -119,6 +121,7 @@ class MainWindow(QMainWindow):
         self.apply_theme()
 
         self.create_ai_dock()
+        self.create_asset_dock()
         
     # =====================================================
     # Build UI
@@ -136,7 +139,7 @@ class MainWindow(QMainWindow):
         self.create_layout()
 
     def create_ai_dock(self):
-        self.ai_panel = AIPanel()
+        self.ai_panel = AIPanel(self.context.catalog)
         self.ai_panel.generateRequested.connect(self.generate_ai_layer)
         dock = QDockWidget("AI Builder", self)
         dock.setObjectName("AIBuilderDock")
@@ -146,8 +149,34 @@ class MainWindow(QMainWindow):
         dock.hide()
         self.ai_dock = dock
 
+    def create_asset_dock(self):
+        self.asset_browser = AssetBrowser(self.context.catalog)
+        self.asset_browser.vehicleActivated.connect(self.select_catalog_vehicle)
+        dock = QDockWidget("Asset Browser", self)
+        dock.setObjectName("AssetBrowserDock")
+        dock.setWidget(self.asset_browser)
+        dock.setMinimumWidth(340)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dock)
+        self.asset_dock = dock
+
+    def select_catalog_vehicle(self, vehicle_id):
+        selection = self.context.vehicle_selection.select(vehicle_id)
+        project = self.context.project.current
+        for layer in list(project.layers.all()):
+            if layer.type == LayerType.TEMPLATE:
+                project.layers.remove(layer)
+        if selection.template_available:
+            project.layers.add(LayerFactory.template(str(selection.template_path)))
+        self.canvas.set_project(project)
+        self.ai_panel.select_template(vehicle_id)
+        self.refresh_ui()
+        availability = "geladen" if selection.template_available else "metadata geladen; template-asset ontbreekt"
+        self.set_status(f"{selection.vehicle.name}: {availability}.")
+
     def generate_ai_layer(self, request):
         try:
+            if request.template_id:
+                self.select_catalog_vehicle(request.template_id)
             result = self.ai_manager.generate(request)
             metadata = {
                 "prompt": request.prompt,

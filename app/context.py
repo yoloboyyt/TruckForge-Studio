@@ -15,6 +15,11 @@ from editor.managers.historymanager import HistoryManager
 from editor.managers.selectionmanager import SelectionManager
 from editor.managers.layermanager import LayerManager
 from PySide6.QtGui import QColor
+from pathlib import Path
+
+from app.services.vehicle_selection import VehicleSelectionService
+from ets2.database.repository import TemplateRepository
+from editor.engine.export_engine import ExportEngine
 
 
 class AppContext:
@@ -23,11 +28,18 @@ class AppContext:
     # Constructor
     # =====================================================
 
-    def __init__(self):
+    def __init__(self, project_root: Path | None = None, catalog: TemplateRepository | None = None):
 
         # Project
 
         self.project = ProjectManager()
+        self.project_root = (project_root or Path(__file__).resolve().parents[1]).resolve()
+        self.catalog = catalog or TemplateRepository(
+            extension_dirs=(self.project_root / "asset_packs",)
+        )
+        self.vehicle_selection = VehicleSelectionService(
+            self.catalog, self.project, self.project_root
+        )
 
         # Managers
 
@@ -43,7 +55,7 @@ class AppContext:
 
         self.ai = None
 
-        self.export = None
+        self.export = ExportEngine()
 
         self.render = None
 
