@@ -45,6 +45,21 @@ class AssetScannerTests(unittest.TestCase):
         self.assertFalse(self.service.scan(self.root, ImportSource.ASSET_FOLDER).from_cache)
         self.assertTrue(self.service.scan(self.root, ImportSource.ASSET_FOLDER).from_cache)
 
+    def test_changed_scan_reuses_unchanged_file_results(self):
+        first = self._write("vehicle/truck/mod.alpha/alpha_template.dds", b"DDS A")
+        self._write("vehicle/truck/mod.beta/beta_template.dds", b"DDS B")
+        self.service.scan(self.root, ImportSource.ASSET_FOLDER)
+        first.write_bytes(b"DDS A changed")
+        updates = []
+
+        result = self.service.scan(
+            self.root, ImportSource.ASSET_FOLDER, progress=updates.append
+        )
+
+        self.assertFalse(result.from_cache)
+        self.assertEqual(updates[-1]["changed"], 1)
+        self.assertEqual(updates[-1]["reused"], 1)
+
     def test_imports_paint_job_packer_project_without_copying_implementation(self):
         project = {
             "save_data_version": 2,

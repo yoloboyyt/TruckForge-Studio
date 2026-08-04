@@ -29,7 +29,15 @@ class AssetImportService:
         if use_cache:
             cached = self.cache.load(original_source, source.value, fingerprint)
             if cached is not None: return cached
-        result = self.scanner.scan(source_path, source, fingerprint, progress, cancelled)
+        if source_path.is_dir():
+            signatures = self.cache.signatures(source_path, self.scanner.EXTENSIONS)
+            entry_cache = self.cache.load_entries(original_source, source.value) if use_cache else {}
+            result, entries = self.scanner.scan_incremental(
+                source_path, source, fingerprint, signatures, entry_cache, progress, cancelled
+            )
+            self.cache.save_entries(original_source, source.value, signatures, entries)
+        else:
+            result = self.scanner.scan(source_path, source, fingerprint, progress, cancelled)
         self.cache.save(result, original_source)
         return result
 

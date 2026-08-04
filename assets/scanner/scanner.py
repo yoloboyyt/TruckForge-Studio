@@ -44,6 +44,36 @@ class AssetScanner:
                             progress({"step":"Bestanden analyseren","files":result.files_scanned,"vehicles":len(result.vehicles),"templates":len(result.templates),"warnings":len(result.warnings)})
         self._finalize(result)
         return result
+
+    def scan_incremental(self, root, source, fingerprint, signatures, cached, progress=None, cancelled=None):
+        root = Path(root).resolve()
+        old_signatures = cached.get("signatures", {})
+        old_entries = cached.get("entries", {})
+        entries = {}
+        changed = 0
+        for relative, signature in signatures.items():
+            if cancelled and cancelled():
+                raise ScanCancelled("Assetscan geannuleerd.")
+            if old_signatures.get(relative) == signature and relative in old_entries:
+                entries[relative] = old_entries[relative]
+            else:
+                partial = ScanResult(str(root), source.value, fingerprint)
+                self._scan_file(root / relative, root, source, partial)
+                entries[relative] = partial.to_dict()
+                changed += 1
+            if progress:
+                progress({"step": "Bestanden incrementeel analyseren", "files": len(entries),
+                          "vehicles": 0, "templates": 0, "warnings": 0,
+                          "changed": changed, "reused": len(entries) - changed})
+        result = ScanResult(str(root), source.value, fingerprint)
+        for data in entries.values():
+            partial = ScanResult.from_dict(data)
+            result.files_scanned += partial.files_scanned
+            for field in ("vehicles", "templates", "paintjobs", "materials", "previews", "manifests", "warnings"):
+                getattr(result, field).extend(getattr(partial, field))
+        self._finalize(result)
+        return result, entries
+
     def _scan_file(self, path: Path, root: Path, source: ImportSource, result: ScanResult):
         result.files_scanned += 1
         relative = relative_posix(path, root) if path != root else path.name

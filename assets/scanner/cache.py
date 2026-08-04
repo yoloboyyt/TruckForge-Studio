@@ -29,6 +29,19 @@ class ScanCache:
                 digest.update(f"{stat.st_size}:{stat.st_mtime_ns}".encode())
         return digest.hexdigest()
 
+    @staticmethod
+    def signatures(root: Path, extensions: set[str]) -> dict[str, str]:
+        signatures = {}
+        for directory, names, files in os.walk(root):
+            names[:] = sorted(name for name in names if not name.startswith("."))
+            for name in sorted(files):
+                path = Path(directory) / name
+                if path.suffix.lower() not in extensions and name.lower() != "manifest.sii":
+                    continue
+                stat = path.stat()
+                signatures[path.relative_to(root).as_posix()] = f"{stat.st_size}:{stat.st_mtime_ns}"
+        return signatures
+
     def _path(self, root: Path, source: str) -> Path:
         key = hashlib.sha256(f"{root.resolve()}|{source}".encode()).hexdigest()
         return self.directory / f"{key}.json"
@@ -51,6 +64,23 @@ class ScanCache:
         path = self._path(source_root or Path(result.root), result.source)
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(result.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(path)
+
+    def load_entries(self, root: Path, source: str) -> dict:
+        path = self._path(root, source).with_suffix(".entries.json")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if data.get("schema") == 1 else {}
+        except (OSError, TypeError, json.JSONDecodeError):
+            return {}
+
+    def save_entries(self, root: Path, source: str, signatures: dict, entries: dict) -> None:
+        path = self._path(root, source).with_suffix(".entries.json")
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(
+            json.dumps({"schema": 1, "signatures": signatures, "entries": entries}, ensure_ascii=False),
+            encoding="utf-8",
+        )
         temporary.replace(path)
 
     def clear(self) -> int:
