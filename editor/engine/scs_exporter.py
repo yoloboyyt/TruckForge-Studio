@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import json
 import tempfile
 import zipfile
 from dataclasses import dataclass
@@ -12,6 +13,7 @@ from PySide6.QtGui import QImage, QPainter, QTransform
 
 from editor.layers.types import LayerType
 from editor.project.project import Project
+from app.version import VERSION_INFO
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,6 +25,9 @@ class SCSExportResult:
 
 class SCSExporter:
     """Renders, validates and packages a conventional ETS2/ATS paintjob mod."""
+
+    def __init__(self, packer=None):
+        self.packer = packer
 
     def export(self, project: Project, destination: Path) -> SCSExportResult:
         self._validate_project(project)
@@ -51,8 +56,16 @@ class SCSExporter:
 
             files = {
                 "manifest.sii": self._manifest(project, slug).encode(),
-                "description.txt": f"Paintjob voor {project.vehicle_id}, gemaakt met ETS2 AI Skin Studio.\n".encode(),
+                "description.txt": f"Paintjob voor {project.vehicle_id}, gemaakt met TruckForge Studio.\n".encode(),
                 "mod_icon.jpg": icon.read_bytes(),
+                "truckforge-build.json": json.dumps({
+                    "product": VERSION_INFO.product_name,
+                    "version": VERSION_INFO.version,
+                    "build": VERSION_INFO.build,
+                    "vehicle_id": project.vehicle_id,
+                    "vehicle_kind": project.vehicle_kind,
+                    "game": project.game,
+                }, indent=2).encode(),
                 f"{texture}.dds": dds.read_bytes(),
                 f"{texture}.tobj": f"map 2d\n/{texture}.dds\n".encode(),
                 f"{texture}.mat": (
@@ -63,9 +76,17 @@ class SCSExporter:
             }
             self._validate_files(files, texture, definition)
             temporary_archive = destination.with_suffix(destination.suffix + ".tmp")
-            with zipfile.ZipFile(temporary_archive, "w", zipfile.ZIP_DEFLATED) as archive:
+            if self.packer is not None and self.packer.available:
+                package_root = root / "package"
                 for name, content in files.items():
-                    archive.writestr(name, content)
+                    path = package_root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(content)
+                self.packer.create(package_root, temporary_archive)
+            else:
+                with zipfile.ZipFile(temporary_archive, "w", zipfile.ZIP_DEFLATED) as archive:
+                    for name, content in files.items():
+                        archive.writestr(name, content)
             temporary_archive.replace(destination)
         return SCSExportResult(destination, texture, tuple(sorted(files)))
 
@@ -107,7 +128,7 @@ class SCSExporter:
     @staticmethod
     def _validate_files(files, texture, definition):
         required = {
-            "manifest.sii", "description.txt", "mod_icon.jpg",
+            "manifest.sii", "description.txt", "mod_icon.jpg", "truckforge-build.json",
             f"{texture}.dds", f"{texture}.tobj", f"{texture}.mat", definition,
         }
         missing = required.difference(files)
@@ -130,7 +151,7 @@ class SCSExporter:
         return (
             "SiiNunit\n{\nmod_package : .package_name {\n"
             f' package_version: "1.0"\n display_name: "{project.name}"\n'
-            f' author: "{project.author or "ETS2 AI Skin Studio"}"\n'
+            f' author: "{project.author or "TruckForge Studio"}"\n'
             ' category[]: "paint_job"\n icon: "mod_icon.jpg"\n'
             ' description_file: "description.txt"\n}\n}\n'
         )

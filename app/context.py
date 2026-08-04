@@ -27,6 +27,10 @@ from assets.scanner.service import AssetImportService
 from app.services.editor_workflow import EditorWorkflowService
 from assets.catalog_service import AssetCatalogService
 from editor.engine.save_service import ProjectSaveService
+from app.settings import ApplicationSettings
+from integrations.scs.packer import SCSPackerAdapter
+from validation.game_validation import GameValidationService
+from editor.engine.scs_exporter import SCSExporter
 
 
 class AppContext:
@@ -41,6 +45,10 @@ class AppContext:
 
         self.project = ProjectManager()
         self.project_root = (project_root or Path(__file__).resolve().parents[1]).resolve()
+        self.settings = ApplicationSettings()
+        self.scs_packer = SCSPackerAdapter(
+            self.settings.get("scs_packer_path"), self.project_root
+        )
         self.catalog = catalog or TemplateRepository(
             extension_dirs=(self.project_root / "asset_packs",)
         )
@@ -51,11 +59,17 @@ class AppContext:
             self.project, self.vehicle_selection
         )
         self.asset_catalog = AssetCatalogService(self.catalog, self.project_root)
-        self.save_service = ProjectSaveService(self.project)
+        self.save_service = ProjectSaveService(
+            self.project, exporter=SCSExporter(self.scs_packer)
+        )
+        self.game_validation = GameValidationService(
+            self.save_service, self.settings
+        )
         self.asset_import = AssetImportService(
             AssetScanner(),
             ScanCache(self.project_root / ".cache" / "asset_scanner"),
             DatabaseWriter(),
+            self.scs_packer,
         )
 
         # Managers
@@ -75,8 +89,6 @@ class AppContext:
         self.export = ExportEngine()
 
         self.render = None
-
-        self.settings = None
 
         self.branding = None
 

@@ -47,8 +47,8 @@ class ScanCache:
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             return None
 
-    def save(self, result: ScanResult) -> None:
-        path = self._path(Path(result.root), result.source)
+    def save(self, result: ScanResult, source_root: Path | None = None) -> None:
+        path = self._path(source_root or Path(result.root), result.source)
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(result.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
         temporary.replace(path)

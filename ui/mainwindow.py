@@ -39,6 +39,9 @@ from ui.importwizard import ImportWizard
 from assets.scanner.models import ImportSource
 from ui.assetmanager import AssetManagerDialog
 from ui.exportsettings import ExportSettingsDialog
+from app.version import VERSION_INFO
+from PySide6.QtWidgets import QMessageBox
+from app.diagnostics import diagnostic_report
 
 # =====================================================
 # ETS2
@@ -68,7 +71,7 @@ class MainWindow(QMainWindow):
         self.brand = BrandManager()
 
         self.setWindowTitle(
-            f"{self.brand.app_name} - {self.brand.version}"
+            f"{self.brand.app_name} {self.brand.version} — Build {self.brand.build}"
         )
         
         self.setWindowIcon(
@@ -272,12 +275,14 @@ class MainWindow(QMainWindow):
         self._menu_action(export_menu, "ATS .scs-mod...", None, self.export_project, "Exporteer het project als ATS-mod.")
         export_menu.addSeparator()
         self._menu_action(export_menu, "Afbeelding...", "Ctrl+Alt+S", self.export_image, "Exporteer als DDS, PNG of JPG.")
+        self._menu_action(export_menu, "Test mod...", "Ctrl+F5", self.test_mod,
+                          "Installeer de mod en controleer game.log.txt.")
 
         file_menu.addSeparator()
         self._menu_action(file_menu, "Projectinstellingen...", None, self.project_settings, "Wijzig voertuig-, canvas- en exportinstellingen.")
         self._menu_action(file_menu, "Voorkeuren...", None, self.preferences, "Wijzig algemene editorvoorkeuren.")
         file_menu.addSeparator()
-        self.action_exit = self._menu_action(file_menu, "Afsluiten", "Alt+F4", self.close, "Sluit ETS2 AI Skin Studio.")
+        self.action_exit = self._menu_action(file_menu, "Afsluiten", "Alt+F4", self.close, "Sluit TruckForge Studio.")
 
         # -------------------------------------------------
         # Overige menu's
@@ -309,7 +314,11 @@ class MainWindow(QMainWindow):
 
         menu_bar.addMenu("&Export")
 
-        menu_bar.addMenu("&Help")
+        help_menu = menu_bar.addMenu("&Help")
+        self._menu_action(help_menu, "Over TruckForge Studio", None, self.show_about,
+                          "Toon product-, versie- en buildinformatie.")
+        self._menu_action(help_menu, "Diagnostiek", None, self.show_diagnostics,
+                          "Toon versie-, build-, packer- en migratiestatus.")
 
     def _menu_action(self, menu, text, shortcut, callback, description):
         action = QAction(text, self)
@@ -338,7 +347,10 @@ class MainWindow(QMainWindow):
         self.set_status(f"Import voltooid: {result.truck_count} trucks, {result.trailer_count} trailers en {len(result.templates)} templates.")
 
     def open_asset_manager(self):
-        self.asset_manager = AssetManagerDialog(self.context.asset_catalog, self)
+        self.asset_manager = AssetManagerDialog(
+            self.context.asset_catalog, self.context.settings,
+            self.context.scs_packer, self,
+        )
         self.asset_manager.importRequested.connect(self.open_import_wizard)
         self.asset_manager.exec()
 
@@ -354,6 +366,31 @@ class MainWindow(QMainWindow):
     def export_image(self):
         self.set_status("Afbeeldingsexport wordt via de ExportEngine voorbereid.")
 
+    def test_mod(self):
+        project = self.context.project.current
+        if project is None:
+            self.set_status("Selecteer eerst een truck of trailer.")
+            return
+        try:
+            report = self.context.game_validation.test_mod(project, launch=True)
+            if report.game_ready:
+                title = "Game-ready"
+                message = "Structurele validatie en echte gametest zijn geslaagd."
+            elif not report.game_tested:
+                title = "Mod geïnstalleerd — gametest vereist"
+                message = (
+                    f"Mod: {report.installed_mod}\n\nStart de game, laad het profiel en sluit de game. "
+                    "Kies daarna opnieuw Test mod om game.log.txt te analyseren."
+                )
+            else:
+                title = "Gamevalidatie mislukt"
+                message = "\n".join(report.errors) or "Onbekende validatiefout."
+            QMessageBox.information(self, title, message)
+            self.set_status(title)
+        except Exception as error:
+            QMessageBox.critical(self, "Test mod mislukt", str(error))
+            self.set_status(f"Test mod mislukt: {error}")
+
     def project_settings(self):
         project = self.context.project.current
         if project is None:
@@ -363,6 +400,19 @@ class MainWindow(QMainWindow):
 
     def preferences(self):
         self.set_status("Voorkeuren zijn nog niet beschikbaar.")
+
+    def show_about(self):
+        QMessageBox.about(
+            self,
+            "Over TruckForge Studio",
+            f"{VERSION_INFO.product_name}\nVersie {VERSION_INFO.version}\n"
+            f"Build {VERSION_INFO.build}\n\nProfessionele ETS2/ATS paintjob-editor.",
+        )
+
+    def show_diagnostics(self):
+        QMessageBox.information(
+            self, "TruckForge Studio Diagnostiek", diagnostic_report(self.context)
+        )
     # =====================================================
     # Nieuwe ETS2 Skin
     # =====================================================
@@ -951,7 +1001,7 @@ class MainWindow(QMainWindow):
 
     def update_window_title(self):
 
-        title = f"{self.brand.app_name} - {self.brand.version}"
+        title = f"{self.brand.app_name} {self.brand.version} — Build {self.brand.build}"
 
         if self.has_project():
 
