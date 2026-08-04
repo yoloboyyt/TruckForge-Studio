@@ -60,7 +60,7 @@ class AIPanel(QWidget):
     def refresh_templates(self):
         self.template_box.clear()
         for entry in self.repository.templates(self.target()):
-            self.template_box.addItem(entry.get("name", entry["id"]), entry)
+            self.template_box.addItem(entry.name, entry)
 
     def _request(self):
         if not self.prompt.text().strip():
@@ -71,7 +71,7 @@ class AIPanel(QWidget):
             prompt=self.prompt.text().strip(), negative_prompt=self.negative_prompt.text().strip(),
             style=self.style.currentText(), seed=self.seed.value(), steps=self.steps.value(),
             cfg=self.cfg.value(), model="local-preview", target=self.target(),
-            template_id=(self.template_box.currentData() or {}).get("id", ""),
+            template_id=getattr(self.template_box.currentData(), "id", ""),
         ))
 
     def show_result(self, image):

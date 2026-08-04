@@ -1,28 +1,105 @@
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any, Iterable, Literal
+
+VehicleKind = Literal["truck", "trailer"]
+
+
+@dataclass(frozen=True, slots=True)
+class VehicleDefinition:
+    id: str
+    kind: VehicleKind
+    manufacturer: str
+    model: str
+    name: str
+    game: str
+    game_path: str
+    uv_template: str
+    preview: str
+    chassis: tuple[str, ...] = ()
+    cabins: tuple[str, ...] = ()
+    variants: tuple[str, ...] = ()
+    paintjobs: tuple[str, ...] = ()
+    dlc: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any], default_kind: VehicleKind) -> "VehicleDefinition":
+        required = ("id", "name", "game_path", "uv_template", "preview")
+        missing = [key for key in required if not raw.get(key)]
+        if missing:
+            raise ValueError(f"Voertuig mist verplichte velden {missing}: {raw.get('id', '<zonder id>')}")
+        kind = raw.get("kind", default_kind)
+        if kind not in ("truck", "trailer"):
+            raise ValueError(f"Ongeldig voertuigtype: {kind}")
+        return cls(
+            id=raw["id"], kind=kind, manufacturer=raw.get("manufacturer", "SCS Software"),
+            model=raw.get("model", raw["name"]), name=raw["name"], game=raw.get("game", "ETS2"),
+            game_path=raw["game_path"], uv_template=raw["uv_template"], preview=raw["preview"],
+            chassis=tuple(raw.get("chassis", ())), cabins=tuple(raw.get("cabins", ())),
+            variants=tuple(raw.get("variants", ())), paintjobs=tuple(raw.get("paintjobs", ())),
+            dlc=raw.get("dlc"), metadata=dict(raw.get("metadata", {})),
+        )
 
 
 class TemplateRepository:
-    """Loads truck and trailer metadata from editable JSON databases."""
+    """Merged, data-driven vehicle catalog supporting drop-in DLC/mod asset packs."""
 
-    def __init__(self, database_dir: Path | None = None):
-        self.database_dir = database_dir or Path(__file__).parent
-        self.trucks = self._load("truck_database.json")
-        self.trailers = self._load("trailer_database.json")
+    def __init__(self, database_dir: Path | None = None, extension_dirs: Iterable[Path] = ()):
+        self.database_dir = (database_dir or Path(__file__).parent).resolve()
+        self.extension_dirs = tuple(Path(path).resolve() for path in extension_dirs)
+        self._vehicles: dict[str, VehicleDefinition] = {}
+        self.reload()
 
-    def _load(self, filename: str) -> list[dict]:
-        path = self.database_dir / filename
-        with path.open("r", encoding="utf-8") as stream:
-            data = json.load(stream)
-        if not isinstance(data, list):
-            raise ValueError(f"Database moet een lijst bevatten: {path}")
-        return data
+    def reload(self) -> None:
+        vehicles: dict[str, VehicleDefinition] = {}
+        sources = (self.database_dir, *self.extension_dirs)
+        for directory in sources:
+            if not directory.exists():
+                continue
+            for path in sorted(directory.rglob("*.json")):
+                default_kind: VehicleKind = "trailer" if "trailer" in path.stem else "truck"
+                with path.open("r", encoding="utf-8") as stream:
+                    content = json.load(stream)
+                records = content.get("vehicles", []) if isinstance(content, dict) else content
+                if not isinstance(records, list):
+                    raise ValueError(f"Catalogus bevat geen lijst: {path}")
+                for raw in records:
+                    vehicle = VehicleDefinition.from_dict(raw, default_kind)
+                    if vehicle.id in vehicles:
+                        raise ValueError(f"Dubbel voertuig-id '{vehicle.id}' in {path}")
+                    vehicles[vehicle.id] = vehicle
+        self._vehicles = vehicles
 
-    def templates(self, target: str) -> list[dict]:
-        if target == "truck":
-            return list(self.trucks)
-        if target == "trailer":
-            return list(self.trailers)
-        return list(self.trucks) + list(self.trailers)
+    @property
+    def trucks(self) -> list[VehicleDefinition]:
+        return self.templates("truck")
+
+    @property
+    def trailers(self) -> list[VehicleDefinition]:
+        return self.templates("trailer")
+
+    def templates(self, target: str = "both") -> list[VehicleDefinition]:
+        result = self._vehicles.values()
+        if target in ("truck", "trailer"):
+            result = (vehicle for vehicle in result if vehicle.kind == target)
+        return sorted(result, key=lambda vehicle: (vehicle.manufacturer.casefold(), vehicle.name.casefold()))
+
+    def get(self, vehicle_id: str) -> VehicleDefinition | None:
+        return self._vehicles.get(vehicle_id)
+
+    def require(self, vehicle_id: str) -> VehicleDefinition:
+        vehicle = self.get(vehicle_id)
+        if vehicle is None:
+            raise KeyError(f"Onbekend voertuig: {vehicle_id}")
+        return vehicle
+
+    def asset_status(self, vehicle: VehicleDefinition, project_root: Path | None = None) -> dict[str, bool]:
+        root = project_root or self.database_dir.parents[1]
+        return {
+            "uv_template": (root / vehicle.uv_template).exists(),
+            "preview": (root / vehicle.preview).exists(),
+        }
