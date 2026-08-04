@@ -71,6 +71,8 @@ class SCSExportTests(unittest.TestCase):
 
         self.assertEqual(first.installed_mod, second.installed_mod)
         self.assertTrue(second.installed_mod.is_file())
+        backups = list((self.root / "Documents" / "TruckForge Studio" / "Backups").rglob("*.backup.zip"))
+        self.assertTrue(backups)
 
 
 if __name__ == "__main__":

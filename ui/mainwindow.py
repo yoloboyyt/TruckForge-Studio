@@ -42,6 +42,10 @@ from ui.exportsettings import ExportSettingsDialog
 from app.version import VERSION_INFO
 from PySide6.QtWidgets import QMessageBox
 from app.diagnostics import diagnostic_report
+from ui.firstrun import FirstRunSetupDialog
+from ui.gametestwizard import GameTestWizard
+from ui.validationmatrix import ValidationMatrixDialog
+from ui.errordialog import UserErrorDialog
 
 # =====================================================
 # ETS2
@@ -71,7 +75,7 @@ class MainWindow(QMainWindow):
         self.brand = BrandManager()
 
         self.setWindowTitle(
-            f"{self.brand.app_name} {self.brand.version} — Build {self.brand.build}"
+            f"{self.brand.app_name} {self.brand.release_version} — Build {self.brand.build}"
         )
         
         self.setWindowIcon(
@@ -277,6 +281,8 @@ class MainWindow(QMainWindow):
         self._menu_action(export_menu, "Afbeelding...", "Ctrl+Alt+S", self.export_image, "Exporteer als DDS, PNG of JPG.")
         self._menu_action(export_menu, "Test mod...", "Ctrl+F5", self.test_mod,
                           "Installeer de mod en controleer game.log.txt.")
+        self._menu_action(export_menu, "Validatiematrix...", None, self.show_validation_matrix,
+                          "Toon alle handmatige gamevalidatierecords.")
 
         file_menu.addSeparator()
         self._menu_action(file_menu, "Projectinstellingen...", None, self.project_settings, "Wijzig voertuig-, canvas- en exportinstellingen.")
@@ -307,6 +313,8 @@ class MainWindow(QMainWindow):
             settings_menu, "Voorkeuren...", None, self.preferences,
             "Wijzig algemene editorvoorkeuren.",
         )
+        self._menu_action(settings_menu, "Paden en back-ups...", None, self.open_setup,
+                          "Wijzig game-, mod-, packer-, project- en back-uppaden.")
 
         menu_bar.addMenu("&AI")
 
@@ -367,29 +375,10 @@ class MainWindow(QMainWindow):
         self.set_status("Afbeeldingsexport wordt via de ExportEngine voorbereid.")
 
     def test_mod(self):
-        project = self.context.project.current
-        if project is None:
-            self.set_status("Selecteer eerst een truck of trailer.")
-            return
-        try:
-            report = self.context.game_validation.test_mod(project, launch=True)
-            if report.game_ready:
-                title = "Game-ready"
-                message = "Structurele validatie en echte gametest zijn geslaagd."
-            elif not report.game_tested:
-                title = "Mod geïnstalleerd — gametest vereist"
-                message = (
-                    f"Mod: {report.installed_mod}\n\nStart de game, laad het profiel en sluit de game. "
-                    "Kies daarna opnieuw Test mod om game.log.txt te analyseren."
-                )
-            else:
-                title = "Gamevalidatie mislukt"
-                message = "\n".join(report.errors) or "Onbekende validatiefout."
-            QMessageBox.information(self, title, message)
-            self.set_status(title)
-        except Exception as error:
-            QMessageBox.critical(self, "Test mod mislukt", str(error))
-            self.set_status(f"Test mod mislukt: {error}")
+        GameTestWizard(self.context, self).exec()
+
+    def show_validation_matrix(self):
+        ValidationMatrixDialog(self.context.game_validation, self).exec()
 
     def project_settings(self):
         project = self.context.project.current
@@ -401,11 +390,17 @@ class MainWindow(QMainWindow):
     def preferences(self):
         self.set_status("Voorkeuren zijn nog niet beschikbaar.")
 
+    def open_setup(self):
+        if FirstRunSetupDialog(self.context.settings, self, first_run=False).exec():
+            value = self.context.settings.get("scs_packer_path")
+            from pathlib import Path
+            self.context.scs_packer.configured = Path(value) if value else None
+
     def show_about(self):
         QMessageBox.about(
             self,
             "Over TruckForge Studio",
-            f"{VERSION_INFO.product_name}\nVersie {VERSION_INFO.version}\n"
+            f"{VERSION_INFO.product_name}\nVersie {VERSION_INFO.release_version}\n"
             f"Build {VERSION_INFO.build}\n\nProfessionele ETS2/ATS paintjob-editor.",
         )
 
@@ -511,6 +506,12 @@ class MainWindow(QMainWindow):
             self.set_status(message)
         except Exception as error:
             self.set_status(f"Opslaan mislukt: {error}")
+            UserErrorDialog(
+                "Opslaan of exporteren mislukt", error,
+                diagnostic_report(self.context),
+                self.context.settings.directory,
+                self,
+            ).exec()
     # =====================================================
     # Layout
     # =====================================================
@@ -1001,7 +1002,7 @@ class MainWindow(QMainWindow):
 
     def update_window_title(self):
 
-        title = f"{self.brand.app_name} {self.brand.version} — Build {self.brand.build}"
+        title = f"{self.brand.app_name} {self.brand.release_version} — Build {self.brand.build}"
 
         if self.has_project():
 

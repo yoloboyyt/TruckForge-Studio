@@ -60,6 +60,8 @@ class ReleaseAndValidationTests(unittest.TestCase):
         context, project = self._context()
         self.assertEqual(VERSION_INFO.product_name, "TruckForge Studio")
         self.assertEqual(VERSION_INFO.version, "1.1.0")
+        self.assertEqual(VERSION_INFO.release_channel, "RC1")
+        self.assertEqual(VERSION_INFO.build, "20260804.2")
         self.assertEqual(project.version, VERSION_INFO.version)
         self.assertEqual(project.metadata["build_number"], VERSION_INFO.build)
 
@@ -133,7 +135,22 @@ class ReleaseAndValidationTests(unittest.TestCase):
         log.write_text("00:00:00.000 : TruckForge test loaded", encoding="utf-8")
         os.utime(log, (first.installed_mod.stat().st_mtime + 2,) * 2)
         second = validator.test_mod(project)
-        self.assertTrue(second.game_ready)
+        self.assertFalse(second.game_ready)
+        confirmations = {
+            "paintjob_visible": True, "uv_alignment": True,
+            "cabin_variant": True, "chassis_variant": True,
+            "colors": True, "transparency": True,
+            "thumbnail": True, "crash_free": True,
+        }
+        record = validator.certify(
+            project, second, confirmations, "1.58.1", "standard", "base",
+            "base-1.58", project.template, "official-game-assets",
+        )
+        self.assertEqual(record["status"], "Game-ready")
+        self.assertTrue(record["signature"])
+        self.assertEqual(validator.matrix()[0]["status"], "Game-ready")
+        Path(project.template).write_bytes(b"changed")
+        self.assertEqual(validator.matrix()[0]["status"], "Verouderd na wijziging")
         log.write_text("<ERROR> test.truck.ets2 missing tobj", encoding="utf-8")
         os.utime(log, (second.installed_mod.stat().st_mtime + 2,) * 2)
         third = validator.test_mod(project)

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 
 from assets.scanner.models import ScanResult
@@ -17,6 +19,12 @@ class DatabaseWriter:
 
     def write(self, result: ScanResult, output_directory: Path) -> dict[str, Path]:
         output_directory.mkdir(parents=True, exist_ok=True)
+        existing = [output_directory / name for name in self.FILENAMES.values() if (output_directory / name).is_file()]
+        if existing:
+            backup = output_directory / "Backups" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            backup.mkdir(parents=True, exist_ok=True)
+            for path in existing:
+                shutil.copy2(path, backup / path.name)
         datasets = {
             "trucks": [vehicle_record(item, result.root) for item in result.vehicles if item.kind == "truck"],
             "trailers": [vehicle_record(item, result.root) for item in result.vehicles if item.kind == "trailer"],

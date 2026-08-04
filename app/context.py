@@ -60,7 +60,7 @@ class AppContext:
         )
         self.asset_catalog = AssetCatalogService(self.catalog, self.project_root)
         self.save_service = ProjectSaveService(
-            self.project, exporter=SCSExporter(self.scs_packer)
+            self.project, exporter=SCSExporter(self.scs_packer), settings=self.settings
         )
         self.game_validation = GameValidationService(
             self.save_service, self.settings
