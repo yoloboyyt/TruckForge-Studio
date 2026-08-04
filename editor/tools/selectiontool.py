@@ -1,3 +1,5 @@
+from PySide6.QtCore import Qt
+
 from editor.tools.tool import Tool
 
 
@@ -7,7 +9,7 @@ class SelectionTool(Tool):
     def mouse_press(self, event, canvas):
         layer = canvas.layer_at(event.position().toPoint())
         if layer is None:
-            canvas.clear_selection()
+            if not event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+                canvas.clear_selection()
         else:
-            canvas.select_item(layer)
-
+            canvas.select_item(layer, append=bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier))

@@ -206,10 +206,13 @@ class Canvas(QWidget):
     def selected_item(self):
         return self.selected_layer()
 
-    def select_item(self, layer):
+    def select_item(self, layer, append=False):
         if self.project is None or not self.project.layers.contains(layer):
             return
-        self.context.selection.select(layer)
+        if append:
+            self.context.selection.add(layer)
+        else:
+            self.context.selection.select(layer)
         if layer.graphics_item:
             layer.graphics_item.setSelected(True)
         self.update_handles()

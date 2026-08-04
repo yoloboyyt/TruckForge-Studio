@@ -11,6 +11,7 @@ Version : 3.0.0
 from PySide6.QtCore import QPointF
 
 from editor.tools.tool import Tool
+from editor.managers.historymanager import TransformCommand, TransformState
 
 
 class MoveTool(Tool):
@@ -24,6 +25,7 @@ class MoveTool(Tool):
         self.start_mouse = QPointF()
 
         self.start_position = QPointF()
+        self.before = None
 
     # =====================================================
     # Mouse
@@ -44,6 +46,7 @@ class MoveTool(Tool):
         )
 
         self.start_position = layer.position
+        self.before = TransformState.capture(layer)
 
     def mouse_move(self, event, canvas):
 
@@ -67,6 +70,11 @@ class MoveTool(Tool):
         canvas.update_handles()
 
     def mouse_release(self, event, canvas):
-
+        layer = self.context.selection.current
+        if layer is not None and self.before is not None:
+            after = TransformState.capture(layer)
+            if after != self.before:
+                self.context.history.push(TransformCommand(layer, self.before, after, "Verplaats laag"))
         self.dragging = False
+        self.before = None
         canvas.update_handles()

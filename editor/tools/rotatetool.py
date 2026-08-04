@@ -3,6 +3,7 @@ import math
 from PySide6.QtCore import QPointF, Qt
 
 from editor.tools.tool import Tool
+from editor.managers.historymanager import TransformCommand, TransformState
 from editor.core.handles import RotateHandle
 
 
@@ -16,6 +17,7 @@ class RotateTool(Tool):
         self.center = QPointF()
         self.start_angle = 0.0
         self.start_rotation = 0.0
+        self.before = None
 
     @staticmethod
     def _angle(point, center):
@@ -37,6 +39,7 @@ class RotateTool(Tool):
         self.center = item.sceneBoundingRect().center()
         self.start_angle = self._angle(mouse, self.center)
         self.start_rotation = layer.rotation
+        self.before = TransformState.capture(layer)
         self.dragging = True
 
     def mouse_move(self, event, canvas):
@@ -50,6 +53,11 @@ class RotateTool(Tool):
         canvas.update_handles()
 
     def mouse_release(self, event, canvas):
+        if self.layer is not None and self.before is not None:
+            after = TransformState.capture(self.layer)
+            if after != self.before:
+                self.context.history.push(TransformCommand(self.layer, self.before, after, "Draai laag"))
         self.dragging = False
         self.layer = None
+        self.before = None
         canvas.update_handles()

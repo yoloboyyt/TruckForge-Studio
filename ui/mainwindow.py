@@ -297,7 +297,15 @@ class MainWindow(QMainWindow):
         # Overige menu's
         # -------------------------------------------------
 
-        menu_bar.addMenu("&Bewerken")
+        edit_menu = menu_bar.addMenu("&Bewerken")
+        self.action_undo = QAction("Ongedaan maken", self)
+        self.action_undo.setShortcut("Ctrl+Z")
+        self.action_undo.triggered.connect(self.undo)
+        self.action_redo = QAction("Opnieuw", self)
+        self.action_redo.setShortcuts(["Ctrl+Y", "Ctrl+Shift+Z"])
+        self.action_redo.triggered.connect(self.redo)
+        edit_menu.addAction(self.action_undo)
+        edit_menu.addAction(self.action_redo)
 
         menu_bar.addMenu("&AI")
 
@@ -989,3 +997,14 @@ class MainWindow(QMainWindow):
         }
 
         """)
+    def undo(self):
+        command = self.context.history.undo()
+        if command:
+            self.canvas.update_handles(); self.update_property_panel()
+            self.set_status(f"Ongedaan gemaakt: {command.description}")
+
+    def redo(self):
+        command = self.context.history.redo()
+        if command:
+            self.canvas.update_handles(); self.update_property_panel()
+            self.set_status(f"Opnieuw uitgevoerd: {command.description}")

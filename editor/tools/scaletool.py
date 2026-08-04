@@ -3,6 +3,7 @@ from PySide6.QtGui import QTransform
 
 from editor.core.handles import HandleType, ResizeHandle
 from editor.tools.tool import Tool
+from editor.managers.historymanager import TransformCommand, TransformState
 
 
 class ScaleTool(Tool):
@@ -27,6 +28,7 @@ class ScaleTool(Tool):
         self.start_scale_x = 1.0
         self.start_scale_y = 1.0
         self.keep_aspect = False
+        self.before = None
 
     def mouse_press(self, event, canvas):
         mouse = canvas.viewport.mapToScene(event.position().toPoint())
@@ -43,6 +45,7 @@ class ScaleTool(Tool):
         self.keep_aspect = bool(
             event.modifiers() & Qt.KeyboardModifier.ShiftModifier
         )
+        self.before = TransformState.capture(layer)
         self.dragging = True
 
     def mouse_move(self, event, canvas):
@@ -94,8 +97,13 @@ class ScaleTool(Tool):
         canvas.update_handles()
 
     def mouse_release(self, event, canvas):
+        if self.layer is not None and self.before is not None:
+            after = TransformState.capture(self.layer)
+            if after != self.before:
+                self.context.history.push(TransformCommand(self.layer, self.before, after, "Schaal laag"))
         self.dragging = False
         self.layer = None
         self.handle_type = None
         self.keep_aspect = False
+        self.before = None
         canvas.update_handles()
