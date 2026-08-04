@@ -78,6 +78,10 @@ class BrandManager:
         return VERSION_INFO.build
 
     @property
+    def release_version(self):
+        return VERSION_INFO.release_version
+
+    @property
     def company(self):
 
         return self.nested("app", "company", self.get("company", ""))

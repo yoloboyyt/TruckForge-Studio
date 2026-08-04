@@ -2,6 +2,34 @@
 
 All notable changes to TruckForge Studio are documented here.
 
+## [1.1.0 RC1] - 2026-08-04 — Build 20260804.2
+
+### Added
+
+- Professional five-step manual game-test wizard for ETS2 and ATS.
+- Signed local validation records with build, game, vehicle, variant, asset and SHA-256 data.
+- Validation matrix with game-ready, failed and stale-after-change states.
+- First-run setup for game, mod, packer, project, temporary and backup locations.
+- Automatic pre-export backups and database snapshots.
+- User-focused error dialog with diagnostics copy and log-folder actions.
+- Reproducible Windows portable, installer, wheel and checksum build pipeline.
+
+### Changed
+
+- Release presentation is now `TruckForge Studio 1.1.0 RC1`.
+- Build number increased to `20260804.2` while the product version remains 1.1.0.
+- Test Mod now requires all manual confirmations and exact environment metadata.
+
+### Validation
+
+- Game-ready records are invalidated when the template hash changes.
+- Full product compatibility remains unclaimed until a genuine ETS2 truck and trailer pass in-game testing.
+
+### Known limitations
+
+- RC1 has not been certified against a genuine ETS2 truck and trailer in this environment.
+- The official SCS Game Archive Packer remains a separately installed external dependency.
+
 ## [1.1.0] - 2026-08-04 — Build 20260804.1
 
 ### Added

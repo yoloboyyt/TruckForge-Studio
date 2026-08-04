@@ -61,6 +61,7 @@ class SCSExporter:
                 "truckforge-build.json": json.dumps({
                     "product": VERSION_INFO.product_name,
                     "version": VERSION_INFO.version,
+                    "release_channel": VERSION_INFO.release_channel,
                     "build": VERSION_INFO.build,
                     "vehicle_id": project.vehicle_id,
                     "vehicle_kind": project.vehicle_kind,

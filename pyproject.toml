@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["PySide6", "Pillow", "numpy", "opencv-python", "imageio", "imagecodecs", "PyYAML", "watchdog", "openai"]
 
 [tool.setuptools.dynamic]
-version = {attr = "app.version.APP_VERSION"}
+version = {attr = "app.version.PACKAGE_VERSION"}
 
 [tool.setuptools.packages.find]
 where = ["."]

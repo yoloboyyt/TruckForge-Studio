@@ -9,12 +9,18 @@ from pathlib import Path
 class VersionInfo:
     product_name: str
     version: str
+    release_channel: str
     build: str
     schema_version: int
 
     @property
     def display(self) -> str:
-        return f"{self.product_name} {self.version} — Build {self.build}"
+        channel = f" {self.release_channel}" if self.release_channel else ""
+        return f"{self.product_name} {self.version}{channel} — Build {self.build}"
+
+    @property
+    def release_version(self) -> str:
+        return f"{self.version} {self.release_channel}".strip()
 
 
 def load_version() -> VersionInfo:
@@ -27,3 +33,4 @@ VERSION_INFO = load_version()
 PRODUCT_NAME = VERSION_INFO.product_name
 APP_VERSION = VERSION_INFO.version
 BUILD_NUMBER = VERSION_INFO.build
+PACKAGE_VERSION = APP_VERSION + VERSION_INFO.release_channel.lower()

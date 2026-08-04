@@ -12,7 +12,7 @@ def main():
     metadata = {
         **version,
         "entry_point": "main.py",
-        "artifact_name": f"TruckForge-Studio-{version['version']}-{version['build']}",
+        "artifact_name": f"TruckForge-Studio-{version['version']}-{version['release_channel']}-{version['build']}",
     }
     path = output / "build-metadata.json"
     path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")

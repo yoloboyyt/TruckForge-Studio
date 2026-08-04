@@ -43,7 +43,7 @@ class Sidebar(QWidget):
 
         layout.addWidget(title)
 
-        version = QLabel(f"Versie {VERSION_INFO.version}\nBuild {VERSION_INFO.build}")
+        version = QLabel(f"Versie {VERSION_INFO.release_version}\nBuild {VERSION_INFO.build}")
 
         version.setObjectName("SidebarVersion")
 
