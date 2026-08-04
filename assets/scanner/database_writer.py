@@ -18,8 +18,8 @@ class DatabaseWriter:
     def write(self, result: ScanResult, output_directory: Path) -> dict[str, Path]:
         output_directory.mkdir(parents=True, exist_ok=True)
         datasets = {
-            "trucks": [vars_compatible(item) for item in result.vehicles if item.kind == "truck"],
-            "trailers": [vars_compatible(item) for item in result.vehicles if item.kind == "trailer"],
+            "trucks": [vehicle_record(item) for item in result.vehicles if item.kind == "truck"],
+            "trailers": [vehicle_record(item) for item in result.vehicles if item.kind == "trailer"],
             "templates": [vars_compatible(item) for item in result.templates],
             "paintjobs": [vars_compatible(item) for item in result.paintjobs],
             "materials": [vars_compatible(item) for item in result.materials],
@@ -36,3 +36,9 @@ class DatabaseWriter:
 def vars_compatible(instance):
     from dataclasses import asdict
     return asdict(instance)
+
+
+def vehicle_record(vehicle):
+    record = vars_compatible(vehicle)
+    record["name"] = vehicle.model or vehicle.id
+    return record

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from dataclasses import dataclass
 
 from assets.scanner.cache import ScanCache
 from assets.scanner.database_writer import DatabaseWriter
@@ -30,3 +31,14 @@ class AssetImportService:
 
     def generate_databases(self, result: ScanResult, output_directory: Path):
         return self.writer.write(result, output_directory)
+
+    def import_assets(self, source_path: Path, source: ImportSource, output_directory: Path, use_cache=True):
+        result = self.scan(source_path, source, use_cache)
+        databases = self.generate_databases(result, output_directory)
+        return ImportOutcome(result, databases)
+
+
+@dataclass(frozen=True, slots=True)
+class ImportOutcome:
+    result: ScanResult
+    databases: dict[str, Path]

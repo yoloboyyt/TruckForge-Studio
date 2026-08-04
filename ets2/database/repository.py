@@ -28,7 +28,7 @@ class VehicleDefinition:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any], default_kind: VehicleKind) -> "VehicleDefinition":
-        required = ("id", "name", "game_path", "uv_template", "preview")
+        required = ("id", "name", "game_path")
         missing = [key for key in required if not raw.get(key)]
         if missing:
             raise ValueError(f"Voertuig mist verplichte velden {missing}: {raw.get('id', '<zonder id>')}")
@@ -38,7 +38,7 @@ class VehicleDefinition:
         return cls(
             id=raw["id"], kind=kind, manufacturer=raw.get("manufacturer", "SCS Software"),
             model=raw.get("model", raw["name"]), name=raw["name"], game=raw.get("game", "ETS2"),
-            game_path=raw["game_path"], uv_template=raw["uv_template"], preview=raw["preview"],
+            game_path=raw["game_path"], uv_template=raw.get("uv_template", ""), preview=raw.get("preview", ""),
             chassis=tuple(raw.get("chassis", ())), cabins=tuple(raw.get("cabins", ())),
             variants=tuple(raw.get("variants", ())), paintjobs=tuple(raw.get("paintjobs", ())),
             dlc=raw.get("dlc"), metadata=dict(raw.get("metadata", {})),
@@ -61,10 +61,16 @@ class TemplateRepository:
             if not directory.exists():
                 continue
             for path in sorted(directory.rglob("*.json")):
+                if path.name in (
+                    "template_database.json",
+                    "paintjob_database.json",
+                    "material_database.json",
+                ):
+                    continue
                 default_kind: VehicleKind = "trailer" if "trailer" in path.stem else "truck"
                 with path.open("r", encoding="utf-8") as stream:
                     content = json.load(stream)
-                records = content.get("vehicles", []) if isinstance(content, dict) else content
+                records = (content.get("vehicles") or content.get("records") or []) if isinstance(content, dict) else content
                 if not isinstance(records, list):
                     raise ValueError(f"Catalogus bevat geen lijst: {path}")
                 for raw in records:
@@ -100,6 +106,12 @@ class TemplateRepository:
     def asset_status(self, vehicle: VehicleDefinition, project_root: Path | None = None) -> dict[str, bool]:
         root = project_root or self.database_dir.parents[1]
         return {
-            "uv_template": (root / vehicle.uv_template).exists(),
-            "preview": (root / vehicle.preview).exists(),
+            "uv_template": bool(vehicle.uv_template) and (root / vehicle.uv_template).exists(),
+            "preview": bool(vehicle.preview) and (root / vehicle.preview).exists(),
         }
+
+    def add_extension_directory(self, directory: Path) -> None:
+        directory = directory.resolve()
+        if directory not in self.extension_dirs:
+            self.extension_dirs = (*self.extension_dirs, directory)
+        self.reload()

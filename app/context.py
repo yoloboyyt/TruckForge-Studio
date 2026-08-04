@@ -20,6 +20,10 @@ from pathlib import Path
 from app.services.vehicle_selection import VehicleSelectionService
 from ets2.database.repository import TemplateRepository
 from editor.engine.export_engine import ExportEngine
+from assets.scanner.cache import ScanCache
+from assets.scanner.database_writer import DatabaseWriter
+from assets.scanner.scanner import AssetScanner
+from assets.scanner.service import AssetImportService
 
 
 class AppContext:
@@ -39,6 +43,11 @@ class AppContext:
         )
         self.vehicle_selection = VehicleSelectionService(
             self.catalog, self.project, self.project_root
+        )
+        self.asset_import = AssetImportService(
+            AssetScanner(),
+            ScanCache(self.project_root / ".cache" / "asset_scanner"),
+            DatabaseWriter(),
         )
 
         # Managers

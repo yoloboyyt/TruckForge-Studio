@@ -35,6 +35,8 @@ from ai.manager import AIManager
 from editor.layers.layer_factory import LayerFactory
 from editor.layers.types import LayerType
 from ui.assetbrowser import AssetBrowser
+from ui.importwizard import ImportWizard
+from assets.scanner.models import ImportSource
 
 # =====================================================
 # ETS2
@@ -243,62 +245,35 @@ class MainWindow(QMainWindow):
     # =====================================================
 
     def create_menu(self):
-
         menu_bar = self.menuBar()
-
-        # -------------------------------------------------
-        # Bestand
-        # -------------------------------------------------
-
         file_menu = menu_bar.addMenu("&Bestand")
 
-        self.action_new_skin = QAction(
-            "Nieuwe ETS2 Skin",
-            self,
-        )
+        self.action_new_skin = self._menu_action(file_menu, "Nieuw project...", "Ctrl+N", self.new_skin, "Maak een nieuw ETS2- of ATS-paintjobproject.")
+        self.action_open_project = self._menu_action(file_menu, "Project openen...", "Ctrl+O", self.open_project, "Open een bestaand Skin Studio-project.")
+        self.recent_menu = file_menu.addMenu("Recente projecten")
+        self.recent_menu.setEnabled(False)
+        file_menu.addSeparator()
+        self.action_save = self._menu_action(file_menu, "Opslaan", "Ctrl+S", self.save_project, "Sla het huidige project op.")
+        self.action_save_as = self._menu_action(file_menu, "Opslaan als...", "Ctrl+Shift+S", self.save_project_as, "Sla het project onder een andere naam op.")
 
-        self.action_open = QAction(
-            "Open afbeelding...",
-            self,
-        )
+        import_menu = file_menu.addMenu("Importeren")
+        self._menu_action(import_menu, "ETS2-assets...", None, lambda: self.open_import_wizard(ImportSource.ETS2), "Scan een ETS2-installatie of uitgepakte assets.")
+        self._menu_action(import_menu, "ATS-assets...", None, lambda: self.open_import_wizard(ImportSource.ATS), "Scan een ATS-installatie of uitgepakte assets.")
+        self._menu_action(import_menu, "Paint Job Packer-project...", None, lambda: self.open_import_wizard(ImportSource.PAINT_JOB_PACKER), "Importeer een Paint Job Packer-project.")
+        import_menu.addSeparator()
+        self._menu_action(import_menu, "Afbeelding als laag...", "Ctrl+I", self.open_image, "Importeer een afbeelding in de laagstapel.")
 
-        self.action_save = QAction(
-            "Opslaan",
-            self,
-        )
-
-        self.action_exit = QAction(
-            "Afsluiten",
-            self,
-        )
-
-        self.action_new_skin.triggered.connect(
-            self.new_skin
-        )
-
-        self.action_open.triggered.connect(
-            self.open_image
-        )
-
-        self.action_save.triggered.connect(
-            self.save_project
-        )
-
-        self.action_exit.triggered.connect(
-            self.close
-        )
-
-        file_menu.addAction(self.action_new_skin)
+        export_menu = file_menu.addMenu("Exporteren")
+        self._menu_action(export_menu, "ETS2 .scs-mod...", None, self.export_project, "Exporteer het project als ETS2-mod.")
+        self._menu_action(export_menu, "ATS .scs-mod...", None, self.export_project, "Exporteer het project als ATS-mod.")
+        export_menu.addSeparator()
+        self._menu_action(export_menu, "Afbeelding...", "Ctrl+Alt+S", self.export_image, "Exporteer als DDS, PNG of JPG.")
 
         file_menu.addSeparator()
-
-        file_menu.addAction(self.action_open)
-
-        file_menu.addAction(self.action_save)
-
+        self._menu_action(file_menu, "Projectinstellingen...", None, self.project_settings, "Wijzig voertuig-, canvas- en exportinstellingen.")
+        self._menu_action(file_menu, "Voorkeuren...", None, self.preferences, "Wijzig algemene editorvoorkeuren.")
         file_menu.addSeparator()
-
-        file_menu.addAction(self.action_exit)
+        self.action_exit = self._menu_action(file_menu, "Afsluiten", "Alt+F4", self.close, "Sluit ETS2 AI Skin Studio.")
 
         # -------------------------------------------------
         # Overige menu's
@@ -321,6 +296,48 @@ class MainWindow(QMainWindow):
         menu_bar.addMenu("&Export")
 
         menu_bar.addMenu("&Help")
+
+    def _menu_action(self, menu, text, shortcut, callback, description):
+        action = QAction(text, self)
+        if shortcut:
+            action.setShortcut(shortcut)
+        action.setStatusTip(description)
+        action.setToolTip(description + (f" Sneltoets: {shortcut}" if shortcut else ""))
+        action.triggered.connect(callback)
+        menu.addAction(action)
+        return action
+
+    def open_import_wizard(self, source=None):
+        output = self.context.project_root / "generated_databases"
+        wizard = ImportWizard(self.context.asset_import, output, self, source)
+        wizard.importCompleted.connect(self.assets_imported)
+        wizard.exec()
+
+    def assets_imported(self, outcome):
+        output = next(iter(outcome.databases.values())).parent
+        self.context.catalog.add_extension_directory(output)
+        self.asset_browser.refresh()
+        self.ai_panel.refresh_templates()
+        result = outcome.result
+        self.set_status(f"Import voltooid: {result.truck_count} trucks, {result.trailer_count} trailers en {len(result.templates)} templates.")
+
+    def open_project(self):
+        self.set_status("Project openen wordt in de project-serializerstap toegevoegd.")
+
+    def save_project_as(self):
+        self.save_project()
+
+    def export_project(self):
+        self.set_status("Selecteer eerst een voertuig en projectpad voor SCS-export.")
+
+    def export_image(self):
+        self.set_status("Afbeeldingsexport wordt via de ExportEngine voorbereid.")
+
+    def project_settings(self):
+        self.set_status("Projectinstellingen zijn nog niet beschikbaar.")
+
+    def preferences(self):
+        self.set_status("Voorkeuren zijn nog niet beschikbaar.")
     # =====================================================
     # Nieuwe ETS2 Skin
     # =====================================================
