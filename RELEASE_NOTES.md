@@ -1,6 +1,6 @@
 # TruckForge Studio 1.1.0 RC1
 
-Build `20260805.1` completes the game and asset connection workflow. It adds multi-library Steam discovery, validated ETS2/ATS paths, separate user and mod locations, safe template libraries, a game-scoped hierarchical Asset Browser, an actionable dashboard, cached cancellable scans and backed-up settings migration.
+Build `20260804.3` completes the game and asset connection workflow. It adds multi-library Steam discovery, validated ETS2/ATS paths, separate user and mod locations, safe template libraries, a game-scoped hierarchical Asset Browser, an actionable dashboard, per-file incremental cancellable scans and backed-up settings migration.
 
 The release continues to include the guided manual game-test workflow, signed hash-bound validation records, automatic recovery backups and reproducible Windows distribution artifacts from build `20260804.2`.
 
