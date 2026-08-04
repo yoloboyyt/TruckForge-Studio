@@ -2,6 +2,16 @@
 
 All notable changes to TruckForge Studio are documented here.
 
+## [1.1.0 RC1] - 2026-08-05 — Build 20260805.1
+
+- Added validated ETS2/ATS discovery across multiple Steam libraries and safe manual game linking.
+- Added separate game, documents, mod, packer, template-library, project, cache, build and backup locations.
+- Added deterministic PNG/DDS template matching and explicit missing-template actions.
+- Rebuilt the Asset Browser around a central game selector and scoped asset categories.
+- Replaced duplicate vehicle navigation with a status/action dashboard.
+- Added cached background scanning with live counters, cancellation and reindex actions.
+- Added schema-backed settings migration with a pre-migration backup.
+
 ## [1.1.0 RC1] - 2026-08-04 — Build 20260804.2
 
 ### Added

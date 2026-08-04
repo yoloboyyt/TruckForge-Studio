@@ -1,6 +1,8 @@
 # TruckForge Studio 1.1.0 RC1
 
-Build `20260804.2` consolidates every repository change since the original 1.0.0 branding version. It adds a guided manual game-test workflow, signed hash-bound validation records, a validation matrix, first-run configuration, automatic recovery backups and reproducible Windows distribution artifacts to the existing editor, asset and SCS-export foundation.
+Build `20260805.1` completes the game and asset connection workflow. It adds multi-library Steam discovery, validated ETS2/ATS paths, separate user and mod locations, safe template libraries, a game-scoped hierarchical Asset Browser, an actionable dashboard, cached cancellable scans and backed-up settings migration.
+
+The release continues to include the guided manual game-test workflow, signed hash-bound validation records, automatic recovery backups and reproducible Windows distribution artifacts from build `20260804.2`.
 
 TruckForge Studio does not ship fictitious UV templates. Import genuine ETS2/ATS assets before designing for vehicles whose templates are not installed.
 
