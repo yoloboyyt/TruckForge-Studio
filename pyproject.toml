@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truckforge-studio"
+dynamic = ["version"]
+description = "Professional ETS2 and ATS paintjob editor"
+requires-python = ">=3.11"
+dependencies = ["PySide6", "Pillow", "numpy", "opencv-python", "imageio", "imagecodecs", "PyYAML", "watchdog", "openai"]
+
+[tool.setuptools.dynamic]
+version = {attr = "app.version.APP_VERSION"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "assets*", "branding*", "editor*", "ets2*", "integrations*", "ui*", "validation*"]
+
+[tool.setuptools.package-data]
+app = ["version.json"]
+branding = ["*.json", "*.qss", "*.png", "*.ico"]

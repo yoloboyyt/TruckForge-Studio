@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to TruckForge Studio are documented here.
+
+## [1.1.0] - 2026-08-04 — Build 20260804.1
+
+### Added
+
+- Direct truck and trailer click-to-design workflow with centered canvas and layers.
+- Modular AI provider foundation and headless-safe local preview generation.
+- Asset Import Wizard for ETS2, ATS, Paint Job Packer and extracted asset folders.
+- Cached asset scanner and generated truck, trailer, template, paintjob and material databases.
+- Asset Manager with installation status for games, templates, previews, paintjobs and AI assets.
+- Project serialization with self-contained raster layer storage.
+- DXT5 DDS, TOBJ, MAT, SII, manifest, thumbnail and SCS generation.
+- Auto Export to configurable ETS2 and ATS mod directories.
+- Official SCS Game Archive Packer adapter with automatic detection and HashFS v2 extraction path.
+- Test Mod workflow with game.log.txt analysis and per-variant validation results.
+
+### Changed
+
+- Product branding changed from ETS2 AI Skin Studio to TruckForge Studio.
+- Default project directory changed to `Documents/TruckForge Studio/Projects/`.
+- Vehicle selection now activates with one click when the correct template is installed.
+- Version and build metadata now come from one central source.
+
+### Fixed
+
+- Local AI preview no longer crashes in headless test environments.
+- Imported asset paths remain valid outside the application repository.
+- Re-selecting the active vehicle no longer destroys design layers.
+
+### Performance
+
+- Asset lists load lazily and preview images use a bounded LRU cache.
+- Scanner results and extracted archive locations are fingerprinted and cached.
+
+### Validation
+
+- Export validates DDS signatures and DDS–TOBJ–MAT references before packaging.
+- Game-ready status requires structural validation and a newer clean game log.
+- Regression coverage includes ETS2 truck/trailer workflows and ATS-ready data paths.
+
+### Migration
+
+- Legacy projects under `Documents/ETS2 AI Skin Studio/Projects/` are discovered read-only.
+- User data is never moved or copied automatically.
+
+### Known limitations
+
+- Built-in vehicles only show a correct UV template when the genuine asset is installed or imported.
+- The official SCS Game Archive Packer must be installed separately unless its licence explicitly permits redistribution.
+- Final in-game compatibility still depends on the selected game version and genuine vehicle assets.
