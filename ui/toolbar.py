@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from PySide6.QtCore import QEasingCurve, QSize, Qt, QVariantAnimation, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import QFrame, QGraphicsOpacityEffect, QHBoxLayout, QToolButton, QWidget
+from PySide6.QtWidgets import QComboBox, QFrame, QGraphicsOpacityEffect, QHBoxLayout, QLabel, QToolButton, QWidget
 
 from ui.icons import IconLibrary
 
@@ -60,6 +60,7 @@ class AnimatedToolButton(QToolButton):
 class ToolBar(QWidget):
     toolChanged = Signal(str)
     descriptionChanged = Signal(str)
+    gameChanged = Signal(object)
 
     def __init__(self, theme="dark"):
         super().__init__()
@@ -72,6 +73,17 @@ class ToolBar(QWidget):
 
     def _build(self):
         layout = QHBoxLayout(self); layout.setContentsMargins(8, 6, 8, 6); layout.setSpacing(6)
+        layout.addWidget(QLabel("Game:"))
+        self.game_selector = QComboBox()
+        self.game_selector.addItem("Select", None)
+        self.game_selector.addItem("Euro Truck Simulator 2", "ETS2")
+        self.game_selector.addItem("American Truck Simulator", "ATS")
+        self.game_selector.setMinimumWidth(220)
+        self.game_selector.currentIndexChanged.connect(
+            lambda: self.gameChanged.emit(self.game_selector.currentData())
+        )
+        layout.addWidget(self.game_selector)
+        self._separator(layout)
         for index, spec in enumerate(TOOLS):
             if index in (1, 8, 10): self._separator(layout)
             button = AnimatedToolButton(spec.description, self)
@@ -91,6 +103,10 @@ class ToolBar(QWidget):
                 shortcut.activated.connect(lambda name=spec.name: self.button_clicked(name))
                 self.shortcuts.append(shortcut)
         layout.addStretch()
+
+    def set_game(self, game):
+        index = self.game_selector.findData(game)
+        self.game_selector.setCurrentIndex(index if index >= 0 else 0)
 
     @staticmethod
     def _separator(layout):

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
 
@@ -9,6 +11,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QStatusBar,
     QDockWidget,
+    QStackedWidget,
 )
 
 # =====================================================
@@ -24,7 +27,6 @@ from branding.manager import BrandManager
 # UI
 # =====================================================
 
-from ui.sidebar import Sidebar
 from ui.toolbar import ToolBar
 from ui.propertypanel import PropertyPanel
 from ui.layerpanel import LayerPanel
@@ -42,10 +44,12 @@ from ui.exportsettings import ExportSettingsDialog
 from app.version import VERSION_INFO
 from PySide6.QtWidgets import QMessageBox
 from app.diagnostics import diagnostic_report
-from ui.firstrun import FirstRunSetupDialog
 from ui.gametestwizard import GameTestWizard
 from ui.validationmatrix import ValidationMatrixDialog
 from ui.errordialog import UserErrorDialog
+from ui.dashboard import Dashboard
+from ui.gameconnection import GameConnectionWizard
+from ui.steamhelp import SteamHelpDialog
 
 # =====================================================
 # ETS2
@@ -101,6 +105,7 @@ class MainWindow(QMainWindow):
 
         self.context = AppContext()
         self.project = Project()
+        self.active_game = None
 
         self.template_manager = TemplateManager()
 
@@ -164,9 +169,15 @@ class MainWindow(QMainWindow):
         self.ai_dock = dock
 
     def create_asset_dock(self):
-        self.asset_browser = AssetBrowser(self.context.catalog, self.context.project_root)
+        self.asset_browser = AssetBrowser(
+            self.context.catalog, self.context.project_root, self.context.settings
+        )
         self.asset_browser.vehicleActivated.connect(self.select_catalog_vehicle)
         self.asset_browser.importRequested.connect(self.open_import_wizard)
+        self.asset_browser.templateLibraryRequested.connect(self.add_template_library)
+        self.asset_browser.looseTemplateRequested.connect(self.import_loose_template)
+        self.asset_browser.assetManagerRequested.connect(self.open_asset_manager)
+        self.asset_browser.rescanRequested.connect(self.rescan_assets)
         dock = QDockWidget("Asset Browser", self)
         dock.setObjectName("AssetBrowserDock")
         dock.setWidget(self.asset_browser)
@@ -182,6 +193,8 @@ class MainWindow(QMainWindow):
         try:
             result = self.context.editor_workflow.select_vehicle(vehicle_id)
             self.canvas.set_project(result.project)
+            self.workspace_stack.setCurrentWidget(self.canvas)
+            self.toolbar.set_game(result.selection.vehicle.game.upper())
             self.canvas.fit_project()
             self.canvas.select_item(result.background)
             self.ai_panel.select_template(vehicle_id)
@@ -315,10 +328,17 @@ class MainWindow(QMainWindow):
         )
         self._menu_action(settings_menu, "Paden en back-ups...", None, self.open_setup,
                           "Wijzig game-, mod-, packer-, project- en back-uppaden.")
+        game_assets_menu = settings_menu.addMenu("Game & Assets")
+        self._menu_action(game_assets_menu, "Gamemappen...", None, self.open_game_connection,
+                          "Koppel en valideer ETS2- en ATS-installatiemappen.")
+        self._menu_action(game_assets_menu, "Hoe vind ik mijn gamemap via Steam?", None, self.show_steam_help,
+                          "Toon stapsgewijze Steam-uitleg.")
+        self._menu_action(game_assets_menu, "Templatebibliotheken...", None, self.add_template_library,
+                          "Koppel een map met echte UV-templates.")
+        self._menu_action(game_assets_menu, "Opnieuw scannen", None, self.rescan_assets,
+                          "Scan gekoppelde game-assets en templates opnieuw.")
 
         menu_bar.addMenu("&AI")
-
-        menu_bar.addMenu("&ETS2")
 
         menu_bar.addMenu("&Export")
 
@@ -360,7 +380,20 @@ class MainWindow(QMainWindow):
             self.context.scs_packer, self,
         )
         self.asset_manager.importRequested.connect(self.open_import_wizard)
+        self.asset_manager.scanRequested.connect(self.asset_manager_scan)
         self.asset_manager.exec()
+
+    def asset_manager_scan(self, action):
+        if action == "cache":
+            removed = self.context.asset_import.cache.clear()
+            self.set_status(f"Assetcache vernieuwd: {removed} cachebestanden verwijderd.")
+        elif action in ("templates", "previews", "links"):
+            reports = self.context.template_libraries.scan_all(force=action != "previews")
+            linked = sum(len(report.linked) for report in reports)
+            self.asset_browser.refresh(); self.dashboard.refresh()
+            self.set_status(f"Templatescan voltooid: {linked} koppelingen.")
+        else:
+            self.rescan_assets()
 
     def open_project(self):
         self.set_status("Project openen wordt in de project-serializerstap toegevoegd.")
@@ -391,10 +424,82 @@ class MainWindow(QMainWindow):
         self.set_status("Voorkeuren zijn nog niet beschikbaar.")
 
     def open_setup(self):
-        if FirstRunSetupDialog(self.context.settings, self, first_run=False).exec():
-            value = self.context.settings.get("scs_packer_path")
-            from pathlib import Path
-            self.context.scs_packer.configured = Path(value) if value else None
+        self.open_game_connection()
+
+    def set_active_game(self, game):
+        self.active_game = game
+        if hasattr(self, "asset_browser"):
+            self.asset_browser.set_game(game)
+            if not game:
+                self.asset_dock.hide()
+        self.set_status(f"Game geselecteerd: {game}" if game else "Selecteer ETS2 of ATS.")
+
+    def open_game_connection(self):
+        wizard = GameConnectionWizard(self.context, self)
+        if wizard.exec():
+            for game in ("ETS2", "ATS"):
+                connection = self.context.game_connections.linked(game)
+                if connection and connection.valid:
+                    self.toolbar.set_game(game)
+                    break
+            self.dashboard.refresh()
+
+    def show_steam_help(self):
+        SteamHelpDialog(self.context.game_connections.discovery, self).exec()
+
+    def add_template_library(self):
+        directory = QFileDialog.getExistingDirectory(self, "Templatebibliotheek koppelen")
+        if not directory:
+            return
+        try:
+            report = self.context.template_libraries.add_library(directory)
+            self.asset_browser.refresh()
+            self.ai_panel.refresh_templates()
+            self.dashboard.refresh()
+            self.set_status(
+                f"Templatescan: {report.examined} onderzocht, {len(report.linked)} gekoppeld, "
+                f"{len(report.pending)} vereist bevestiging."
+            )
+        except Exception as error:
+            UserErrorDialog("Templatebibliotheek koppelen mislukt", error,
+                            diagnostic_report(self.context), Path(directory), self).exec()
+
+    def import_loose_template(self, vehicle_id):
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "Losse template importeren", "", "UV-templates (*.png *.dds)"
+        )
+        if not filename:
+            return
+        try:
+            self.context.template_libraries.link_template(vehicle_id, filename)
+            self.asset_browser.refresh()
+            self.set_status(f"Template handmatig gekoppeld aan {vehicle_id}.")
+        except Exception as error:
+            UserErrorDialog("Template koppelen mislukt", error,
+                            diagnostic_report(self.context), Path(filename).parent, self).exec()
+
+    def rescan_assets(self):
+        if not self.active_game:
+            self.set_status("Selecteer eerst ETS2 of ATS.")
+            return
+        connection = self.context.game_connections.linked(self.active_game)
+        if not connection or not connection.valid:
+            self.open_game_connection()
+            return
+        wizard = ImportWizard(
+            self.context.asset_import,
+            self.context.project_root / "generated_databases",
+            self,
+            ImportSource.ETS2 if self.active_game == "ETS2" else ImportSource.ATS,
+        )
+        wizard.location_page.path.setText(str(connection.path))
+        wizard.importCompleted.connect(self.assets_imported)
+        wizard.exec()
+        for report in self.context.template_libraries.scan_all(force=True):
+            self.set_status(
+                f"Herindexering voltooid: {report.examined} templates, "
+                f"{len(report.linked)} koppelingen, {len(report.warnings)} waarschuwingen."
+            )
 
     def show_about(self):
         QMessageBox.about(
@@ -413,6 +518,15 @@ class MainWindow(QMainWindow):
     # =====================================================
 
     def new_skin(self):
+
+        if not self.active_game:
+            self.set_status("Selecteer eerst Euro Truck Simulator 2 of American Truck Simulator.")
+            return
+        self.asset_browser.set_game(self.active_game)
+        self.asset_dock.show()
+        self.asset_dock.raise_()
+        self.set_status("Kies een truck of trailer; het project start direct.")
+        return
 
         dialog = NewSkinDialog(self)
 
@@ -544,20 +658,6 @@ class MainWindow(QMainWindow):
         )
 
         # -------------------------------------------------
-        # Sidebar
-        # -------------------------------------------------
-
-        self.sidebar = Sidebar()
-
-        self.sidebar.setFixedWidth(
-            260
-        )
-
-        main_layout.addWidget(
-            self.sidebar
-        )
-
-        # -------------------------------------------------
         # Midden
         # -------------------------------------------------
 
@@ -590,6 +690,7 @@ class MainWindow(QMainWindow):
         self.toolbar.descriptionChanged.connect(
             lambda description: self.set_status(description or "Klaar")
         )
+        self.toolbar.gameChanged.connect(self.set_active_game)
 
         center_layout.addWidget(
             self.toolbar
@@ -601,11 +702,18 @@ class MainWindow(QMainWindow):
 
         self.canvas = Canvas(self.context)
         self.canvas.layerChanged.connect(lambda layer: self.refresh_layers())
-
-        center_layout.addWidget(
-            self.canvas,
-            1,
-        )
+        self.dashboard = Dashboard(self.context)
+        self.dashboard.newProjectRequested.connect(self.new_skin)
+        self.dashboard.openProjectRequested.connect(self.open_project)
+        self.dashboard.scanRequested.connect(self.rescan_assets)
+        self.dashboard.gameConnectRequested.connect(self.open_game_connection)
+        self.dashboard.templateLibraryRequested.connect(self.add_template_library)
+        self.dashboard.assetManagerRequested.connect(self.open_asset_manager)
+        self.workspace_stack = QStackedWidget()
+        self.workspace_stack.addWidget(self.dashboard)
+        self.workspace_stack.addWidget(self.canvas)
+        self.workspace_stack.setCurrentWidget(self.dashboard)
+        center_layout.addWidget(self.workspace_stack, 1)
 
         main_layout.addWidget(
             center,

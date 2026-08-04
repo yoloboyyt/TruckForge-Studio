@@ -11,6 +11,7 @@ from assets.catalog_service import AssetCatalogService
 
 class AssetManagerDialog(QDialog):
     importRequested = Signal()
+    scanRequested = Signal(str)
 
     def __init__(self, service: AssetCatalogService, settings=None, packer=None, parent=None):
         super().__init__(parent)
@@ -38,6 +39,17 @@ class AssetManagerDialog(QDialog):
         packer_row.addWidget(browse)
         packer_row.addWidget(save)
         layout.addLayout(packer_row)
+        scan_grid = QGridLayout()
+        for index, (label, action) in enumerate((
+            ("Scan game-assets", "game"), ("Scan templates", "templates"),
+            ("Scan previews", "previews"), ("Cache vernieuwen", "cache"),
+            ("Ontbrekende koppelingen herstellen", "links"),
+            ("Volledige herindexering", "full"),
+        )):
+            button = QPushButton(label)
+            button.clicked.connect(lambda checked=False, value=action: self.scanRequested.emit(value))
+            scan_grid.addWidget(button, index // 2, index % 2)
+        layout.addLayout(scan_grid)
         layout.addStretch()
         import_button = QPushButton("Importeer ETS2/ATS Assets...")
         import_button.clicked.connect(self.importRequested)

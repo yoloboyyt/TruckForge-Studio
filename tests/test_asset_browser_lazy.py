@@ -20,10 +20,12 @@ class AssetBrowserLazyTests(unittest.TestCase):
     def test_list_is_loaded_only_when_shown(self):
         browser = AssetBrowser(TemplateRepository())
         self.assertFalse(browser.is_loaded)
-        self.assertEqual(browser.list.count(), 0)
+        self.assertEqual(browser.tree.topLevelItemCount(), 0)
         browser.show(); self.app.processEvents()
         self.assertTrue(browser.is_loaded)
-        self.assertGreater(browser.list.count(), 0)
+        self.assertEqual(browser.tree.topLevelItemCount(), 0)
+        browser.set_game("ETS2")
+        self.assertGreater(browser.tree.topLevelItemCount(), 0)
         browser.close()
 
     def test_preview_cache_is_bounded(self):

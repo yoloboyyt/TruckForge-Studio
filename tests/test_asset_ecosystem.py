@@ -44,13 +44,13 @@ class AssetEcosystemTests(unittest.TestCase):
         browser = AssetBrowser(repository, self.root)
         activated = []
         browser.vehicleActivated.connect(activated.append)
-        browser.refresh()
-        item = browser.list.item(0)
-        browser.list.setCurrentItem(item)
-        browser._activate(item)
+        browser.set_game("ETS2")
+        item = browser.tree.topLevelItem(0).child(0)
+        browser.tree.setCurrentItem(item)
+        browser._item_clicked(item, 0)
 
-        self.assertIn("Template niet geïnstalleerd", browser.details.text())
-        self.assertFalse(browser.import_button.isHidden())
+        self.assertIn("UV-template ontbreekt", browser.details.text())
+        self.assertFalse(browser.loose_button.isHidden())
         self.assertEqual(activated, [])
 
     def test_scanned_record_links_real_template_without_code_change(self):
