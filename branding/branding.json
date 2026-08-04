@@ -1,0 +1,37 @@
+{
+  "app": {
+    "name": "YOLO Inc. ETS2 Builder",
+    "version": "1.0.0",
+    "author": "YOLO Inc.",
+    "company": "YOLO Inc.",
+    "website": "https://yolo-inc.local",
+    "support": "support@yolo-inc.local"
+  },
+  "branding": {
+    "theme": "dark",
+    "primaryColor": "#D4AF37",
+    "secondaryColor": "#000000",
+    "accentColor": "#FFFFFF",
+    "font": "Segoe UI",
+    "logo": "assets/logo.png",
+    "icon": "assets/icon.ico",
+    "banner": "assets/banner.png"
+  },
+  "ui": {
+    "windowTitle": "YOLO Inc. ETS2 Builder",
+    "windowWidth": 1280,
+    "windowHeight": 720,
+    "borderRadius": 10,
+    "animations": true
+  },
+  "mod": {
+    "defaultAuthor": "YOLO Inc.",
+    "defaultVersion": "1.0",
+    "defaultCategory": "Paint Job",
+    "defaultOutput": "Documents/Euro Truck Simulator 2/mod"
+  },
+  "credits": {
+    "copyright": "© 2026 YOLO Inc. All Rights Reserved.",
+    "license": "Proprietary"
+  }
+}

@@ -1,0 +1,11 @@
+QMainWindow, QWidget { background: #202020; color: #eeeeee; font-family: "Segoe UI"; }
+QMenuBar, QMenu, QStatusBar, QDockWidget::title { background: #171717; color: #eeeeee; }
+QMenuBar::item:selected, QMenu::item:selected { background: #D4AF37; color: #111111; }
+QPushButton { background: #303030; border: 1px solid #555555; border-radius: 4px; padding: 5px; }
+QPushButton:hover { border-color: #D4AF37; }
+QPushButton:pressed { background: #D4AF37; color: #111111; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QListWidget { background: #171717; border: 1px solid #4b4b4b; border-radius: 3px; padding: 4px; }
+QProgressBar { background: #171717; border: 1px solid #4b4b4b; text-align: center; }
+QProgressBar::chunk { background: #D4AF37; }
+QGroupBox { border: 1px solid #4b4b4b; margin-top: 8px; padding-top: 8px; }
+QGroupBox::title { color: #D4AF37; }
