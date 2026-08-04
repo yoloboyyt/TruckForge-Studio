@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "YOLO Inc. ETS2 Builder",
-    "version": "1.0.0",
+    "name": "TruckForge Studio",
+    "version": "1.1.0",
     "author": "YOLO Inc.",
     "company": "YOLO Inc.",
     "website": "https://yolo-inc.local",
@@ -18,7 +18,7 @@
     "banner": "assets/banner.png"
   },
   "ui": {
-    "windowTitle": "YOLO Inc. ETS2 Builder",
+    "windowTitle": "TruckForge Studio",
     "windowWidth": 1280,
     "windowHeight": 720,
     "borderRadius": 10,

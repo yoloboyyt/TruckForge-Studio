@@ -26,7 +26,7 @@ class ProjectSaveService:
 
     def save(self, project: Project) -> SaveResult:
         slug = SCSExporter._token(project.name)
-        project_root = self.documents / "ETS2 AI Skin Studio" / "Projects" / slug
+        project_root = self.documents / "TruckForge Studio" / "Projects" / slug
         project_file = self.serializer.save(project, project_root / f"{slug}.ets2skin")
         export = self.exporter.export(project, project_root / "exports" / f"{slug}.scs")
         installed = None

@@ -1,4 +1,5 @@
 import json
+from app.version import VERSION_INFO
 
 from pathlib import Path
 
@@ -65,12 +66,16 @@ class BrandManager:
     @property
     def app_name(self):
 
-        return self.nested("app", "name", self.get("app_name", "ETS2 AI Skin Studio"))
+        return VERSION_INFO.product_name
 
     @property
     def version(self):
 
-        return self.nested("app", "version", self.get("version", "0.1"))
+        return VERSION_INFO.version
+
+    @property
+    def build(self):
+        return VERSION_INFO.build
 
     @property
     def company(self):

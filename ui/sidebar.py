@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
 )
+from app.version import VERSION_INFO
 
 
 class Sidebar(QWidget):
@@ -36,13 +37,13 @@ class Sidebar(QWidget):
         # Logo
         # -----------------------------------------
 
-        title = QLabel("ETS2 AI Studio")
+        title = QLabel(VERSION_INFO.product_name)
 
         title.setObjectName("SidebarTitle")
 
         layout.addWidget(title)
 
-        version = QLabel("Version 0.2 Alpha")
+        version = QLabel(f"Versie {VERSION_INFO.version}\nBuild {VERSION_INFO.build}")
 
         version.setObjectName("SidebarVersion")
 

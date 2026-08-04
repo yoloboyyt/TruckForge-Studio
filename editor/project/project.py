@@ -17,6 +17,7 @@ from datetime import datetime
 from uuid import uuid4
 
 from editor.managers.layermanager import LayerManager
+from app.version import APP_VERSION, BUILD_NUMBER
 
 
 @dataclass(slots=True)
@@ -30,7 +31,7 @@ class Project:
 
     name: str = "Untitled"
 
-    version: str = "3.0.0"
+    version: str = APP_VERSION
 
     author: str = ""
 
@@ -71,3 +72,7 @@ class Project:
     # =====================================================
 
     metadata: dict = field(default_factory=dict)
+
+    def __post_init__(self):
+        self.metadata.setdefault("application_version", APP_VERSION)
+        self.metadata.setdefault("build_number", BUILD_NUMBER)
