@@ -76,7 +76,10 @@ class TemplateRepository:
                 for raw in records:
                     vehicle = VehicleDefinition.from_dict(raw, default_kind)
                     if vehicle.id in vehicles:
-                        raise ValueError(f"Dubbel voertuig-id '{vehicle.id}' in {path}")
+                        if vehicle.metadata.get("source_format"):
+                            vehicle = self._merge(vehicles[vehicle.id], vehicle)
+                        else:
+                            raise ValueError(f"Dubbel voertuig-id '{vehicle.id}' in {path}")
                     vehicles[vehicle.id] = vehicle
         self._vehicles = vehicles
 
@@ -115,3 +118,22 @@ class TemplateRepository:
         if directory not in self.extension_dirs:
             self.extension_dirs = (*self.extension_dirs, directory)
         self.reload()
+
+    @staticmethod
+    def _merge(base: VehicleDefinition, imported: VehicleDefinition) -> VehicleDefinition:
+        from dataclasses import replace
+        metadata = dict(base.metadata)
+        metadata.update(imported.metadata)
+        return replace(
+            base,
+            kind=imported.kind,
+            game=imported.game or base.game,
+            game_path=imported.game_path or base.game_path,
+            uv_template=imported.uv_template or base.uv_template,
+            preview=imported.preview or base.preview,
+            chassis=imported.chassis or base.chassis,
+            cabins=imported.cabins or base.cabins,
+            variants=imported.variants or base.variants,
+            paintjobs=imported.paintjobs or base.paintjobs,
+            metadata=metadata,
+        )

@@ -37,6 +37,7 @@ from editor.layers.types import LayerType
 from ui.assetbrowser import AssetBrowser
 from ui.importwizard import ImportWizard
 from assets.scanner.models import ImportSource
+from ui.assetmanager import AssetManagerDialog
 
 # =====================================================
 # ETS2
@@ -155,8 +156,9 @@ class MainWindow(QMainWindow):
         self.ai_dock = dock
 
     def create_asset_dock(self):
-        self.asset_browser = AssetBrowser(self.context.catalog)
+        self.asset_browser = AssetBrowser(self.context.catalog, self.context.project_root)
         self.asset_browser.vehicleActivated.connect(self.select_catalog_vehicle)
+        self.asset_browser.importRequested.connect(self.open_import_wizard)
         dock = QDockWidget("Asset Browser", self)
         dock.setObjectName("AssetBrowserDock")
         dock.setWidget(self.asset_browser)
@@ -290,6 +292,16 @@ class MainWindow(QMainWindow):
         edit_menu.addAction(self.action_undo)
         edit_menu.addAction(self.action_redo)
 
+        settings_menu = menu_bar.addMenu("&Instellingen")
+        self._menu_action(
+            settings_menu, "Asset Manager...", None, self.open_asset_manager,
+            "Bekijk en beheer geïnstalleerde ETS2-, ATS-, template- en paintjobassets.",
+        )
+        self._menu_action(
+            settings_menu, "Voorkeuren...", None, self.preferences,
+            "Wijzig algemene editorvoorkeuren.",
+        )
+
         menu_bar.addMenu("&AI")
 
         menu_bar.addMenu("&ETS2")
@@ -319,8 +331,15 @@ class MainWindow(QMainWindow):
         self.context.catalog.add_extension_directory(output)
         self.asset_browser.refresh()
         self.ai_panel.refresh_templates()
+        if hasattr(self, "asset_manager"):
+            self.asset_manager.refresh()
         result = outcome.result
         self.set_status(f"Import voltooid: {result.truck_count} trucks, {result.trailer_count} trailers en {len(result.templates)} templates.")
+
+    def open_asset_manager(self):
+        self.asset_manager = AssetManagerDialog(self.context.asset_catalog, self)
+        self.asset_manager.importRequested.connect(self.open_import_wizard)
+        self.asset_manager.exec()
 
     def open_project(self):
         self.set_status("Project openen wordt in de project-serializerstap toegevoegd.")

@@ -41,6 +41,7 @@ def vars_compatible(instance):
 def vehicle_record(vehicle, source_root):
     record = vars_compatible(vehicle)
     record["name"] = vehicle.model or vehicle.id
+    record["variants"] = [vehicle.variant] if vehicle.variant else []
     for field in ("uv_template", "preview"):
         value = record.get(field)
         if value and not Path(value).is_absolute():
