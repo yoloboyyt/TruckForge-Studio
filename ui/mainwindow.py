@@ -38,6 +38,7 @@ from ui.assetbrowser import AssetBrowser
 from ui.importwizard import ImportWizard
 from assets.scanner.models import ImportSource
 from ui.assetmanager import AssetManagerDialog
+from ui.exportsettings import ExportSettingsDialog
 
 # =====================================================
 # ETS2
@@ -348,13 +349,17 @@ class MainWindow(QMainWindow):
         self.save_project()
 
     def export_project(self):
-        self.set_status("Selecteer eerst een voertuig en projectpad voor SCS-export.")
+        self.save_project()
 
     def export_image(self):
         self.set_status("Afbeeldingsexport wordt via de ExportEngine voorbereid.")
 
     def project_settings(self):
-        self.set_status("Projectinstellingen zijn nog niet beschikbaar.")
+        project = self.context.project.current
+        if project is None:
+            self.set_status("Selecteer eerst een truck of trailer.")
+            return
+        ExportSettingsDialog(project, self).exec()
 
     def preferences(self):
         self.set_status("Voorkeuren zijn nog niet beschikbaar.")
@@ -444,10 +449,18 @@ class MainWindow(QMainWindow):
     # =====================================================
 
     def save_project(self):
-
-        self.set_status(
-            "Opslaan komt binnenkort."
-        )
+        project = self.context.project.current
+        if project is None:
+            self.set_status("Selecteer eerst een truck of trailer.")
+            return
+        try:
+            result = self.context.save_service.save(project)
+            message = f"Project en SCS opgeslagen: {result.export.archive}"
+            if result.installed_mod:
+                message += f" | Auto Export: {result.installed_mod}"
+            self.set_status(message)
+        except Exception as error:
+            self.set_status(f"Opslaan mislukt: {error}")
     # =====================================================
     # Layout
     # =====================================================

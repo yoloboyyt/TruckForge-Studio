@@ -26,6 +26,7 @@ from assets.scanner.scanner import AssetScanner
 from assets.scanner.service import AssetImportService
 from app.services.editor_workflow import EditorWorkflowService
 from assets.catalog_service import AssetCatalogService
+from editor.engine.save_service import ProjectSaveService
 
 
 class AppContext:
@@ -50,6 +51,7 @@ class AppContext:
             self.project, self.vehicle_selection
         )
         self.asset_catalog = AssetCatalogService(self.catalog, self.project_root)
+        self.save_service = ProjectSaveService(self.project)
         self.asset_import = AssetImportService(
             AssetScanner(),
             ScanCache(self.project_root / ".cache" / "asset_scanner"),
