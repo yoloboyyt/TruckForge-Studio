@@ -1,15 +1,17 @@
-from PySide6.QtCore import QSize, Qt, Signal
-from PySide6.QtGui import QIcon
+from PySide6.QtCore import QEvent, QSize, Qt, Signal
+from PySide6.QtGui import QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QHBoxLayout,
     QLabel,
     QListWidget,
     QListWidgetItem,
-    QPushButton,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
+
+from ui.icons import IconLibrary
 
 
 class LayerPanel(QWidget):
@@ -22,10 +24,13 @@ class LayerPanel(QWidget):
     duplicateRequested = Signal(object)
     moveUpRequested = Signal(object)
     moveDownRequested = Signal(object)
+    descriptionChanged = Signal(str)
 
     def __init__(self):
         super().__init__()
         self._updating = False
+        self.icons = IconLibrary("dark")
+        self.shortcuts = []
         self.build_ui()
 
     def build_ui(self):
@@ -50,11 +55,11 @@ class LayerPanel(QWidget):
 
         buttons = QHBoxLayout()
         buttons.setSpacing(3)
-        self.add_btn = self._button("+", "Afbeelding als nieuwe laag toevoegen")
-        self.delete_btn = self._button("−", "Geselecteerde laag verwijderen")
-        self.duplicate_btn = self._button("▣", "Geselecteerde laag dupliceren")
-        self.up_btn = self._button("▲", "Laag omhoog verplaatsen")
-        self.down_btn = self._button("▼", "Laag omlaag verplaatsen")
+        self.add_btn = self._button("plus", "Nieuwe laag", "Afbeelding als nieuwe laag toevoegen", "Insert")
+        self.delete_btn = self._button("minus", "Laag verwijderen", "Geselecteerde laag verwijderen", "Delete")
+        self.duplicate_btn = self._button("duplicate", "Laag dupliceren", "Maak een onafhankelijke kopie van de laag", "Ctrl+J")
+        self.up_btn = self._button("up", "Laag omhoog", "Verplaats de laag omhoog in de stapel", "Ctrl+]")
+        self.down_btn = self._button("down", "Laag omlaag", "Verplaats de laag omlaag in de stapel", "Ctrl+[")
         for button in (self.add_btn, self.delete_btn, self.duplicate_btn, self.up_btn, self.down_btn):
             buttons.addWidget(button)
         layout.addLayout(buttons)
@@ -67,12 +72,27 @@ class LayerPanel(QWidget):
         self.up_btn.clicked.connect(lambda: self._emit_current(self.moveUpRequested))
         self.down_btn.clicked.connect(lambda: self._emit_current(self.moveDownRequested))
 
-    @staticmethod
-    def _button(text, tooltip):
-        button = QPushButton(text)
+    def _button(self, icon, label, description, shortcut):
+        button = QToolButton()
+        button.setIcon(self.icons.icon(icon))
+        button.setIconSize(QSize(22, 22))
         button.setFixedSize(34, 30)
-        button.setToolTip(tooltip)
+        native = QKeySequence(shortcut).toString(QKeySequence.SequenceFormat.NativeText)
+        button.setToolTip(f"<b>{label}</b><br>{description}<br><small>Sneltoets: {native}</small>")
+        button.setAccessibleName(label); button.setAccessibleDescription(description)
+        button.setProperty("description", description)
+        button.installEventFilter(self)
+        key = QShortcut(QKeySequence(shortcut), self); key.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        key.activated.connect(button.click); self.shortcuts.append(key)
         return button
+
+    def eventFilter(self, watched, event):
+        description = watched.property("description") if hasattr(watched, "property") else None
+        if description and event.type() == QEvent.Type.Enter:
+            self.descriptionChanged.emit(description)
+        elif description and event.type() == QEvent.Type.Leave:
+            self.descriptionChanged.emit("")
+        return super().eventFilter(watched, event)
 
     def _emit_current(self, signal):
         layer = self.current_layer()

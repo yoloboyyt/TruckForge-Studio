@@ -4,6 +4,10 @@ QMenuBar::item:selected, QMenu::item:selected { background: #D4AF37; color: #111
 QPushButton { background: #303030; border: 1px solid #555555; border-radius: 4px; padding: 5px; }
 QPushButton:hover { border-color: #D4AF37; }
 QPushButton:pressed { background: #D4AF37; color: #111111; }
+QToolButton { background: #2a2a2a; border: 1px solid #3b3b3b; border-radius: 5px; padding: 4px; color: #eeeeee; }
+QToolButton:hover { background: #353535; border-color: #8d762f; }
+QToolButton:checked { background: #3b3218; border-color: #D4AF37; color: #D4AF37; }
+QToolButton:disabled { background: #252525; border-color: #343434; color: #686868; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QListWidget { background: #171717; border: 1px solid #4b4b4b; border-radius: 3px; padding: 4px; }
 QProgressBar { background: #171717; border: 1px solid #4b4b4b; text-align: center; }
 QProgressBar::chunk { background: #D4AF37; }

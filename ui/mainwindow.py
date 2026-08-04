@@ -147,6 +147,9 @@ class MainWindow(QMainWindow):
         dock.setMinimumWidth(380)
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dock)
         dock.hide()
+        dock.visibilityChanged.connect(
+            lambda visible: self.toolbar.set_panel_active("ai", visible)
+        )
         self.ai_dock = dock
 
     def create_asset_dock(self):
@@ -484,6 +487,9 @@ class MainWindow(QMainWindow):
         self.toolbar.toolChanged.connect(
             self.tool_changed
         )
+        self.toolbar.descriptionChanged.connect(
+            lambda description: self.set_status(description or "Klaar")
+        )
 
         center_layout.addWidget(
             self.toolbar
@@ -558,6 +564,9 @@ class MainWindow(QMainWindow):
         # -------------------------------------------------
 
         self.layer_panel = LayerPanel()
+        self.layer_panel.descriptionChanged.connect(
+            lambda description: self.set_status(description or "Klaar")
+        )
 
         right_layout.addWidget(
             self.layer_panel,

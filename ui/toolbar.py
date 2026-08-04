@@ -1,65 +1,110 @@
-from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton, QWidget
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from PySide6.QtCore import QEasingCurve, QSize, Qt, QVariantAnimation, Signal
+from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtWidgets import QFrame, QGraphicsOpacityEffect, QHBoxLayout, QToolButton, QWidget
+
+from ui.icons import IconLibrary
+
+
+@dataclass(frozen=True, slots=True)
+class ToolSpec:
+    name: str
+    icon: str
+    label: str
+    description: str
+    shortcut: str = ""
+    checkable: bool = False
+    wide: bool = False
+
+
+TOOLS = (
+    ToolSpec("asset_browser", "folder", "Asset Browser", "Open of sluit de Asset Browser", "Ctrl+Shift+A", True, True),
+    ToolSpec("selection", "cursor", "Selecteren", "Selecteer één of meerdere lagen", "V", True),
+    ToolSpec("move", "move", "Verplaatsen", "Verplaats de geselecteerde laag", "M", True),
+    ToolSpec("scale", "scale", "Schalen", "Schaal met de acht selectiepunten", "S", True),
+    ToolSpec("rotate", "rotate", "Draaien", "Draai met het ronde selectiepunt", "R", True),
+    ToolSpec("paint", "brush", "Penseel", "Teken met de primaire of secundaire kleur", "B", True),
+    ToolSpec("fill", "fill", "Vullen", "Vul een aaneengesloten kleurvlak", "F", True),
+    ToolSpec("eraser", "eraser", "Gum", "Maak pixels transparant", "E", True),
+    ToolSpec("open", "open", "Openen", "Open een afbeelding als nieuwe laag", "Ctrl+O"),
+    ToolSpec("save", "save", "Opslaan", "Sla het huidige project op", "Ctrl+S"),
+    ToolSpec("ai", "robot", "AI Builder", "Open of sluit de AI Builder", "Ctrl+Alt+A", True),
+)
+
+
+class AnimatedToolButton(QToolButton):
+    descriptionRequested = Signal(str)
+
+    def __init__(self, description: str, parent=None):
+        super().__init__(parent)
+        self.description = description
+        self.effect = QGraphicsOpacityEffect(self); self.effect.setOpacity(.9); self.setGraphicsEffect(self.effect)
+        self.animation = QVariantAnimation(self)
+        self.animation.setDuration(120)
+        self.animation.setEasingCurve(QEasingCurve.Type.OutCubic)
+        self.animation.valueChanged.connect(lambda value: self.effect.setOpacity(float(value)))
+
+    def _animate(self, end):
+        self.animation.stop(); self.animation.setStartValue(self.effect.opacity()); self.animation.setEndValue(end); self.animation.start()
+
+    def enterEvent(self, event):
+        self._animate(1.0); self.descriptionRequested.emit(self.description); super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self._animate(.9); self.descriptionRequested.emit(""); super().leaveEvent(event)
 
 
 class ToolBar(QWidget):
     toolChanged = Signal(str)
+    descriptionChanged = Signal(str)
 
-    def __init__(self):
+    def __init__(self, theme="dark"):
         super().__init__()
         self.setObjectName("TopToolBar")
+        self.icons = IconLibrary(theme)
         self.buttons = {}
+        self.shortcuts = []
         self._build()
         self.highlight("selection")
 
     def _build(self):
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
-        layout.setSpacing(6)
-        self.add_button(layout, "📁  Asset Browser", "asset_browser", width=166)
-        self._separator(layout)
-        for icon, name, tip in (
-            ("🖱", "selection", "Selecteren"), ("✋", "move", "Verplaatsen"),
-            ("◩", "scale", "Schalen"), ("↻", "rotate", "Draaien"),
-            ("🖌", "paint", "Penseel"), ("▧", "fill", "Vullen"), ("⌫", "eraser", "Gum"),
-        ):
-            self.add_button(layout, icon, name, tooltip=tip)
-        self._separator(layout)
-        self.add_button(layout, "📂", "open", tooltip="Afbeelding openen")
-        self.add_button(layout, "💾", "save", tooltip="Opslaan")
-        self._separator(layout)
-        self.add_button(layout, "🤖", "ai", tooltip="AI Builder")
+        layout = QHBoxLayout(self); layout.setContentsMargins(8, 6, 8, 6); layout.setSpacing(6)
+        for index, spec in enumerate(TOOLS):
+            if index in (1, 8, 10): self._separator(layout)
+            button = AnimatedToolButton(spec.description, self)
+            button.setIcon(self.icons.icon(spec.icon)); button.setIconSize(QSize(24, 24))
+            button.setText(spec.label if spec.wide else "")
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon if spec.wide else Qt.ToolButtonStyle.ToolButtonIconOnly)
+            button.setFixedSize(166 if spec.wide else 40, 38); button.setCheckable(spec.checkable)
+            shortcut_text = QKeySequence(spec.shortcut).toString(QKeySequence.SequenceFormat.NativeText) if spec.shortcut else ""
+            button.setToolTip(f"<b>{spec.label}</b><br>{spec.description}" + (f"<br><small>Sneltoets: {shortcut_text}</small>" if shortcut_text else ""))
+            button.setAccessibleName(spec.label); button.setAccessibleDescription(spec.description)
+            button.clicked.connect(lambda checked=False, name=spec.name: self.button_clicked(name))
+            button.descriptionRequested.connect(self.descriptionChanged)
+            layout.addWidget(button); self.buttons[spec.name] = button
+            if spec.shortcut:
+                shortcut = QShortcut(QKeySequence(spec.shortcut), self)
+                shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
+                shortcut.activated.connect(lambda name=spec.name: self.button_clicked(name))
+                self.shortcuts.append(shortcut)
         layout.addStretch()
 
     @staticmethod
     def _separator(layout):
-        separator = QFrame(); separator.setFrameShape(QFrame.Shape.VLine); layout.addWidget(separator)
+        separator=QFrame(); separator.setFrameShape(QFrame.Shape.VLine); separator.setStyleSheet("color:#555;"); layout.addWidget(separator)
 
-    def add_button(self, layout, text, name, width=38, tooltip=""):
-        button = QPushButton(text)
-        button.setFixedSize(width, 38)
-        button.setToolTip(tooltip or text)
-        button.clicked.connect(lambda checked=False, tool=name: self.button_clicked(tool))
-        layout.addWidget(button)
-        self.buttons[name] = button
-
-    def button_clicked(self, tool_name):
-        if tool_name not in ("asset_browser", "ai", "open", "save"):
-            self.highlight(tool_name)
-        self.toolChanged.emit(tool_name)
+    def button_clicked(self, name):
+        if name not in ("asset_browser", "ai", "open", "save"):
+            self.highlight(name)
+        self.toolChanged.emit(name)
 
     def set_panel_active(self, name, active):
         button = self.buttons.get(name)
-        if button:
-            button.setStyleSheet(
-                "QPushButton{background:#3b3218;color:#D4AF37;border:1px solid #D4AF37;border-radius:5px;font-size:14px;font-weight:bold;}"
-                if active else
-                "QPushButton{background:#2A2A2A;color:white;border:1px solid #3b3b3b;border-radius:5px;font-size:14px;} QPushButton:hover{border-color:#D4AF37;}"
-            )
+        if button: button.setChecked(active)
 
     def highlight(self, active_tool):
-        normal = "QPushButton{background:#2A2A2A;color:white;border:1px solid #3b3b3b;border-radius:5px;font-size:15px;} QPushButton:hover{border-color:#D4AF37;}"
-        selected = "QPushButton{background:#3b3218;color:#D4AF37;border:1px solid #D4AF37;border-radius:5px;font-size:15px;font-weight:bold;}"
-        for name, button in self.buttons.items():
-            if name not in ("asset_browser", "ai", "open", "save"):
-                button.setStyleSheet(selected if name == active_tool else normal)
+        for name in ("selection", "move", "scale", "rotate", "paint", "fill", "eraser"):
+            self.buttons[name].setChecked(name == active_tool)
