@@ -5,7 +5,7 @@ from app.version import APP_VERSION, PRODUCT_NAME
 from branding.manager import BrandManager
 from PySide6.QtWidgets import QSplashScreen
 from PySide6.QtCore import QTimer
-from ui.firstrun import FirstRunSetupDialog
+from ui.gameconnection import GameConnectionWizard
 
 
 def main():
@@ -30,8 +30,9 @@ def main():
     window.show()
     if splash:
         splash.finish(window)
-    if not window.context.settings.get("first_run_completed", False):
-        QTimer.singleShot(0, lambda: FirstRunSetupDialog(window.context.settings, window).exec())
+    linked = [window.context.game_connections.linked(game) for game in ("ETS2", "ATS")]
+    if not any(connection and connection.valid for connection in linked):
+        QTimer.singleShot(0, lambda: GameConnectionWizard(window.context, window).exec())
 
     return app.exec()
 

@@ -52,3 +52,10 @@ class ScanCache:
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(result.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
         temporary.replace(path)
+
+    def clear(self) -> int:
+        removed = 0
+        for path in self.directory.glob("*.json"):
+            path.unlink()
+            removed += 1
+        return removed

@@ -31,6 +31,9 @@ from app.settings import ApplicationSettings
 from integrations.scs.packer import SCSPackerAdapter
 from validation.game_validation import GameValidationService
 from editor.engine.scs_exporter import SCSExporter
+from integrations.steam.discovery import SteamGameDiscovery
+from app.services.game_connection import GameConnectionService
+from assets.template_library import TemplateLibraryService
 
 
 class AppContext:
@@ -59,6 +62,10 @@ class AppContext:
             self.project, self.vehicle_selection
         )
         self.asset_catalog = AssetCatalogService(self.catalog, self.project_root)
+        self.template_libraries = TemplateLibraryService(
+            self.settings, self.catalog,
+            self.project_root / "asset_packs" / "template_libraries",
+        )
         self.save_service = ProjectSaveService(
             self.project, exporter=SCSExporter(self.scs_packer), settings=self.settings
         )
@@ -70,6 +77,10 @@ class AppContext:
             ScanCache(self.project_root / ".cache" / "asset_scanner"),
             DatabaseWriter(),
             self.scs_packer,
+        )
+        self.game_connections = GameConnectionService(
+            self.settings, SteamGameDiscovery(), self.asset_import,
+            self.project_root / "generated_databases",
         )
 
         # Managers

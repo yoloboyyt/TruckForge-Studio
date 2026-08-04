@@ -24,6 +24,7 @@ from assets.scanner.service import AssetImportService, ImportOutcome
 class ImportWorker(QObject):
     completed = Signal(object)
     failed = Signal(str)
+    progress = Signal(object)
 
     def __init__(self, service, source_path, source, output_directory):
         super().__init__()
@@ -36,7 +37,9 @@ class ImportWorker(QObject):
     def run(self):
         try:
             outcome = self.service.import_assets(
-                self.source_path, self.source, self.output_directory
+                self.source_path, self.source, self.output_directory,
+                progress=self.progress.emit,
+                cancelled=lambda: QThread.currentThread().isInterruptionRequested(),
             )
             self.completed.emit(outcome)
         except Exception as error:
@@ -131,12 +134,24 @@ class ScanPage(QWizardPage):
         self.worker = ImportWorker(self.service, path, source, self.output_directory)
         self.worker.moveToThread(self.thread)
         self.thread.started.connect(self.worker.run)
+        self.worker.progress.connect(self._progress)
         self.worker.completed.connect(self._completed)
         self.worker.failed.connect(self._failed)
         self.worker.completed.connect(self.thread.quit)
         self.worker.failed.connect(self.thread.quit)
         self.thread.finished.connect(self.worker.deleteLater)
         self.thread.start()
+
+    @Slot(object)
+    def _progress(self, data):
+        self.summary.setText(
+            f"Huidige stap: {data['step']}\n"
+            f"Onderzochte bestanden: {data['files']}\n"
+            f"Gevonden voertuigen: {data['vehicles']}\n"
+            f"Gevonden templates: {data['templates']}\n"
+            f"Waarschuwingen: {data['warnings']}\n\n"
+            "Gebruik Annuleren om de scan veilig te stoppen."
+        )
 
     def isComplete(self):
         return self.outcome is not None
@@ -190,3 +205,11 @@ class ImportWizard(QWizard):
             index = self.source_page.source.findData(initial_source)
             if index >= 0:
                 self.source_page.source.setCurrentIndex(index)
+
+    def reject(self):
+        thread = self.scan_page.thread
+        if thread is not None and thread.isRunning():
+            thread.requestInterruption()
+            thread.quit()
+            thread.wait(3000)
+        super().reject()

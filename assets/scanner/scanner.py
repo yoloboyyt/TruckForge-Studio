@@ -11,6 +11,10 @@ from assets.scanner.models import (
 )
 
 
+class ScanCancelled(RuntimeError):
+    """Raised when a caller safely interrupts an asset scan."""
+
+
 class AssetScanner:
     """Scans extracted SCS assets and compatible JSON projects without hardcoded vehicles."""
 
@@ -22,7 +26,7 @@ class AssetScanner:
     MASK = re.compile(r"paint_job_mask\s*:\s*\"([^\"]+)\"", re.IGNORECASE)
     SUITABLE = re.compile(r"suitable_for\[\]\s*:\s*\"([^\"]+)\"", re.IGNORECASE)
 
-    def scan(self, root: Path, source: ImportSource, fingerprint: str) -> ScanResult:
+    def scan(self, root: Path, source: ImportSource, fingerprint: str, progress=None, cancelled=None) -> ScanResult:
         root = root.resolve()
         result = ScanResult(str(root), source.value, fingerprint)
         if root.is_file():
@@ -31,12 +35,15 @@ class AssetScanner:
             for directory, names, files in os.walk(root):
                 names[:] = sorted(name for name in names if not name.startswith(".") and name not in {"__pycache__", "node_modules"})
                 for name in sorted(files):
+                    if cancelled and cancelled():
+                        raise ScanCancelled("Assetscan geannuleerd.")
                     path = Path(directory) / name
                     if path.suffix.lower() in self.EXTENSIONS or name.lower() == "manifest.sii":
                         self._scan_file(path, root, source, result)
+                        if progress:
+                            progress({"step":"Bestanden analyseren","files":result.files_scanned,"vehicles":len(result.vehicles),"templates":len(result.templates),"warnings":len(result.warnings)})
         self._finalize(result)
         return result
-
     def _scan_file(self, path: Path, root: Path, source: ImportSource, result: ScanResult):
         result.files_scanned += 1
         relative = relative_posix(path, root) if path != root else path.name

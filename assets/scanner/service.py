@@ -18,7 +18,7 @@ class AssetImportService:
         self.writer = writer
         self.packer = packer
 
-    def scan(self, source_path: Path, source: ImportSource, use_cache=True) -> ScanResult:
+    def scan(self, source_path: Path, source: ImportSource, use_cache=True, progress=None, cancelled=None) -> ScanResult:
         source_path = source_path.resolve()
         if not source_path.exists(): raise FileNotFoundError(source_path)
         original_source = source_path
@@ -29,7 +29,7 @@ class AssetImportService:
         if use_cache:
             cached = self.cache.load(original_source, source.value, fingerprint)
             if cached is not None: return cached
-        result = self.scanner.scan(source_path, source, fingerprint)
+        result = self.scanner.scan(source_path, source, fingerprint, progress, cancelled)
         self.cache.save(result, original_source)
         return result
 
@@ -60,8 +60,8 @@ class AssetImportService:
     def generate_databases(self, result: ScanResult, output_directory: Path):
         return self.writer.write(result, output_directory)
 
-    def import_assets(self, source_path: Path, source: ImportSource, output_directory: Path, use_cache=True):
-        result = self.scan(source_path, source, use_cache)
+    def import_assets(self, source_path: Path, source: ImportSource, output_directory: Path, use_cache=True, progress=None, cancelled=None):
+        result = self.scan(source_path, source, use_cache, progress, cancelled)
         databases = self.generate_databases(result, output_directory)
         return ImportOutcome(result, databases)
 
