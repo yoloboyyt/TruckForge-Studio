@@ -1,0 +1,38 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from assets.scanner.models import ScanResult
+
+
+class DatabaseWriter:
+    FILENAMES = {
+        "trucks": "truck_database.json",
+        "trailers": "trailer_database.json",
+        "templates": "template_database.json",
+        "paintjobs": "paintjob_database.json",
+        "materials": "material_database.json",
+    }
+
+    def write(self, result: ScanResult, output_directory: Path) -> dict[str, Path]:
+        output_directory.mkdir(parents=True, exist_ok=True)
+        datasets = {
+            "trucks": [vars_compatible(item) for item in result.vehicles if item.kind == "truck"],
+            "trailers": [vars_compatible(item) for item in result.vehicles if item.kind == "trailer"],
+            "templates": [vars_compatible(item) for item in result.templates],
+            "paintjobs": [vars_compatible(item) for item in result.paintjobs],
+            "materials": [vars_compatible(item) for item in result.materials],
+        }
+        written = {}
+        for key, records in datasets.items():
+            path = output_directory / self.FILENAMES[key]
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text(json.dumps({"schema_version": 1, "source": result.root, "records": records}, indent=2, ensure_ascii=False), encoding="utf-8")
+            temporary.replace(path); written[key] = path
+        return written
+
+
+def vars_compatible(instance):
+    from dataclasses import asdict
+    return asdict(instance)

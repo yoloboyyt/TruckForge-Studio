@@ -38,3 +38,10 @@ Backups/
 exports/
 output/
 *.scs
+
+# Temporary external reference checkouts
+.tmp_reference/
+
+# Generated asset scanner databases and cache
+.cache/
+generated_databases/
