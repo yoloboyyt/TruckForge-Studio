@@ -2,6 +2,15 @@
 
 All notable changes to TruckForge Studio are documented here.
 
+## [1.1.0 RC1] - 2026-08-05 — Build 20260804.4
+
+- Added separate Paint Job Packer metadata and Carsmaniac UV-template providers.
+- Added safe local directory and ZIP imports without automatic downloads or scraping.
+- Added PNG/PSD detection, PSD flattening, duplicate detection and guarded confidence matching.
+- Added source provenance with location, version/commit, date, SHA-256, scan time and license information.
+- Added provider controls to missing-template actions, first-run setup and Asset Manager.
+- Added incremental external-source change checks while preserving existing catalog records.
+
 ## [1.1.0 RC1] - 2026-08-05 — Build 20260804.3
 
 - Added validated ETS2/ATS discovery across multiple Steam libraries and safe manual game linking.
