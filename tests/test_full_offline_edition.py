@@ -91,5 +91,17 @@ class FullOfflineEditionTests(unittest.TestCase):
         self.assertEqual(integration._matches("ETS2","T"),[])
         self.assertEqual(integration._matches("ETS2","Renault T")[0][0],100)
 
+    def test_missing_game_catalog_gets_safe_template_only_record(self):
+        self.png(self.ats,"Peterbilt 389/Template.png")
+        self.indexer.scan_and_stage("ATS",self.ats,self.staging)
+        self.indexer.scan_and_stage("ETS2",self.ets2,self.staging)
+        resources_root=self.root/"staging/resources"; (resources_root/"templates/manifest.json").write_text('{"edition":"full"}',encoding="utf-8")
+        database=self.root/"empty-database"; database.mkdir()
+        repository=TemplateRepository(database); output=self.root/"catalog"
+        BuiltinTemplateIntegration(BuiltinTemplateResources(resources_root),repository,output).materialize()
+        linked=TemplateRepository(database,(output,)).trucks[0]
+        self.assertEqual(linked.game,"ATS"); self.assertTrue(linked.metadata["template_only"])
+        self.assertTrue(Path(linked.uv_template).is_file())
+
 
 if __name__=="__main__": unittest.main()

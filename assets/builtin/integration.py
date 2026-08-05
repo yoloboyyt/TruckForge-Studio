@@ -27,7 +27,10 @@ class BuiltinTemplateIntegration:
                     vehicle = matches[0][1]; template = self._preferred(templates)
                     records[vehicle.kind].append(self._record(vehicle, template)); exact += 1
                 elif matches and matches[0][0] >= 80: review += 1
-                else: unmatched += 1
+                else:
+                    template = self._preferred(templates)
+                    kind = "trailer" if template["vehicle_type"] == "trailer" else "truck"
+                    records[kind].append(self._standalone(game, model, kind, template)); unmatched += 1
         self.output.mkdir(parents=True, exist_ok=True)
         for kind in ("truck", "trailer"):
             (self.output / f"{kind}_database.json").write_text(
@@ -53,6 +56,17 @@ class BuiltinTemplateIntegration:
                 "uv_template": str(self.resources.resolve(template["resource_path"])), "preview": "",
                 "metadata": {"source_format": "builtin_carsmaniac", "template_source": "Built-in Carsmaniac",
                              "template_priority": 60, "confidence_score": 100, "read_only": True,
+                             "resource_identifier": template["internal_identifier"], "sha256": template["sha256"]}}
+
+    def _standalone(self, game, model, kind, template):
+        identifier = f"carsmaniac.{game.lower()}.{template['internal_identifier']}"
+        return {"id": identifier, "kind": kind, "game": game, "name": model,
+                "manufacturer": template["manufacturer"], "model": model,
+                "game_path": f"template-only/{game.lower()}/{template['internal_identifier']}",
+                "uv_template": str(self.resources.resolve(template["resource_path"])), "preview": "",
+                "metadata": {"source_format": "builtin_carsmaniac", "template_source": "Built-in Carsmaniac",
+                             "template_priority": 60, "confidence_score": 100, "read_only": True,
+                             "template_only": True, "export_vehicle_id_unresolved": True,
                              "resource_identifier": template["internal_identifier"], "sha256": template["sha256"]}}
 
     @staticmethod
