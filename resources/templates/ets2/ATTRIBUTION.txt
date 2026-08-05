@@ -1,0 +1,3 @@
+ETS2 template pack created by Carsmaniac.
+Used with permission. Carsmaniac retains ownership of the original template assets.
+https://github.com/Carsmaniac/paintjob-packer

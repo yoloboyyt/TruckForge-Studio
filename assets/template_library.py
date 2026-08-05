@@ -88,7 +88,7 @@ class TemplateLibraryService:
     def _write_catalog(self,output,matches):
         by_kind={"truck":[],"trailer":[]}
         for match in matches:
-            vehicle=self.repository.require(match.vehicle_id); record={"id":vehicle.id,"kind":vehicle.kind,"game":vehicle.game,"name":vehicle.name,"game_path":vehicle.game_path,"uv_template":match.path,"preview":vehicle.preview,"metadata":{"source_format":"template_library","match_confidence":match.confidence,"match_reason":match.reason}}
+            vehicle=self.repository.require(match.vehicle_id); priority=80 if match.confidence=="confirmed" else 50; record={"id":vehicle.id,"kind":vehicle.kind,"game":vehicle.game,"name":vehicle.name,"game_path":vehicle.game_path,"uv_template":match.path,"preview":vehicle.preview,"metadata":{"source_format":"template_library","template_source":"Manual Link" if priority==80 else "External Library","template_priority":priority,"match_confidence":match.confidence,"match_reason":match.reason}}
             by_kind[vehicle.kind].append(record)
         for kind,records in by_kind.items():
             path=output/f"{kind}_database.json"

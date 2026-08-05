@@ -1,0 +1,7 @@
+{
+  "windows": {"status": "buildable-and-tested-on-windows", "formats": ["setup.exe", "portable.zip"]},
+  "macos": {"status": "configuration-only; must build and test on macOS", "formats": ["app", "dmg"]},
+  "linux": {"status": "configuration-only; must build and test on Linux", "formats": ["AppImage", "tar.gz"]},
+  "resource_layout": "resources/templates/{ets2,ats}/{files,index.json,ATTRIBUTION.txt}",
+  "path_format": "POSIX-relative"
+}

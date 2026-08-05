@@ -23,6 +23,7 @@ dist/
 .env.*
 !.env.example
 *.local.json
+local.full-build.json
 
 # IDE and operating-system files
 .idea/
@@ -45,3 +46,10 @@ output/
 # Generated asset scanner databases and cache
 .cache/
 generated_databases/
+
+# Generated/licensed Full Offline assets are staged locally, never committed
+resources/templates/ets2/files/
+resources/templates/ats/files/
+resources/templates/ets2/index.json
+resources/templates/ats/index.json
+resources/templates/manifest.json

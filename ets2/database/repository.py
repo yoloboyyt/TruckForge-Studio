@@ -124,12 +124,15 @@ class TemplateRepository:
         from dataclasses import replace
         metadata = dict(base.metadata)
         metadata.update(imported.metadata)
+        base_priority = int(base.metadata.get("template_priority", 10))
+        imported_priority = int(imported.metadata.get("template_priority", 50))
+        preferred_template = imported.uv_template if imported.uv_template and imported_priority >= base_priority else base.uv_template
         return replace(
             base,
             kind=imported.kind,
             game=imported.game or base.game,
             game_path=imported.game_path or base.game_path,
-            uv_template=imported.uv_template or base.uv_template,
+            uv_template=preferred_template,
             preview=imported.preview or base.preview,
             chassis=imported.chassis or base.chassis,
             cabins=imported.cabins or base.cabins,
