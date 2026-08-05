@@ -61,7 +61,7 @@ class ReleaseAndValidationTests(unittest.TestCase):
         self.assertEqual(VERSION_INFO.product_name, "TruckForge Studio")
         self.assertEqual(VERSION_INFO.version, "1.1.0")
         self.assertEqual(VERSION_INFO.release_channel, "RC1")
-        self.assertEqual(VERSION_INFO.build, "20260804.4")
+        self.assertEqual(VERSION_INFO.build, "20260804.5")
         self.assertEqual(project.version, VERSION_INFO.version)
         self.assertEqual(project.metadata["build_number"], VERSION_INFO.build)
 

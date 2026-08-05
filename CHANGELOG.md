@@ -2,6 +2,16 @@
 
 All notable changes to TruckForge Studio are documented here.
 
+## [1.1.0 RC1] - 2026-08-05 — Build 20260804.5
+
+- Added Standard and Full Offline distribution profiles for Windows.
+- Added deterministic, read-only ETS2/ATS Carsmaniac resource indexes with NFC Unicode support.
+- Added packaged PNG templates and retained PSD source assets without storing licensed packs in Git.
+- Added safe junk filtering, validation, SHA-256 provenance and isolated local staging.
+- Added built-in template discovery, safe confidence matching and template-only ATS catalog records.
+- Added Carsmaniac attribution throughout About, Credits, Asset Manager, installer and distribution metadata.
+- Added reproducible macOS/Linux packaging configuration; those platforms remain unbuilt and untested in this Windows environment.
+
 ## [1.1.0 RC1] - 2026-08-05 — Build 20260804.4
 
 - Added separate Paint Job Packer metadata and Carsmaniac UV-template providers.
