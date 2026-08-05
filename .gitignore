@@ -24,6 +24,8 @@ dist/
 !.env.example
 *.local.json
 local.full-build.json
+ets2_templates.txt
+ats_templates.txt
 
 # IDE and operating-system files
 .idea/

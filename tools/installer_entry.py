@@ -16,16 +16,19 @@ def main():
         return 0
     print("ETS2 and ATS template packs created by Carsmaniac. Used with permission. Carsmaniac retains ownership of the original template assets.")
     bundle = next(iter(bundle_root.glob("TruckForge-Studio-*-portable.zip")), None)
-    if bundle is None:
-        print("Installatiepakket bevat geen portable ZIP.", file=sys.stderr)
-        return 1
+    payload_directory = bundle_root / "payload"
+    if bundle is None and not payload_directory.is_dir():
+        print("Installatiepakket bevat geen payload.", file=sys.stderr); return 1
     target = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "TruckForge Studio"
     backup = target.with_name("TruckForge Studio.backup")
     try:
         if backup.exists(): shutil.rmtree(backup)
         if target.exists(): target.replace(backup)
         target.mkdir(parents=True)
-        with zipfile.ZipFile(bundle) as archive: archive.extractall(target)
+        if payload_directory.is_dir():
+            shutil.copytree(payload_directory, target, dirs_exist_ok=True)
+        else:
+            with zipfile.ZipFile(bundle) as archive: archive.extractall(target)
         if backup.exists(): shutil.rmtree(backup)
         print(f"TruckForge Studio geïnstalleerd in {target}")
         print("De officiële SCS Game Archive Packer moet apart worden geïnstalleerd voor HashFS v2.")
