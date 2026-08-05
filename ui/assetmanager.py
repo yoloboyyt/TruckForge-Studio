@@ -12,6 +12,8 @@ from assets.catalog_service import AssetCatalogService
 class AssetManagerDialog(QDialog):
     importRequested = Signal()
     scanRequested = Signal(str)
+    paintJobPackerRequested = Signal()
+    carsmaniacRequested = Signal()
 
     def __init__(self, service: AssetCatalogService, settings=None, packer=None, parent=None):
         super().__init__(parent)
@@ -50,6 +52,36 @@ class AssetManagerDialog(QDialog):
             button.clicked.connect(lambda checked=False, value=action: self.scanRequested.emit(value))
             scan_grid.addWidget(button, index // 2, index % 2)
         layout.addLayout(scan_grid)
+        sources = QGridLayout()
+        for row, (label, key) in enumerate((
+            ("Paint Job Packer-data", "paintjob_packer"),
+            ("Carsmaniac UV-templates", "carsmaniac"),
+            ("Game-assets", "game_assets"),
+            ("Gebruikerstemplates", "template_libraries"),
+        )):
+            records = [item for item in (settings.get("external_sources", []) if settings else [])
+                       if str(item.get("key", "")).startswith(key)]
+            sources.addWidget(QLabel(label), row, 0)
+            sources.addWidget(QLabel("gekoppeld" if records else "niet gekoppeld"), row, 1)
+        layout.addLayout(sources)
+        external = settings.get("external_sources", []) if settings else []
+        pjp_record = next((item for item in external if item.get("key") == "paintjob_packer"), {})
+        cars_records = [item for item in external if str(item.get("key", "")).startswith("carsmaniac:")]
+        summary = QLabel(
+            f"Voertuigen gevonden: {pjp_record.get('vehicles_found', 0)}\n"
+            f"Carsmaniac-templates: {sum(item.get('templates_found', 0) for item in cars_records)}\n"
+            f"Exact gekoppeld: {sum(item.get('exact_linked', 0) for item in cars_records)}\n"
+            f"Bevestiging vereist: {sum(item.get('confirmation_required', 0) for item in cars_records)}\n"
+            f"Ontbrekend/niet gekoppeld: {sum(item.get('unmatched', 0) for item in cars_records)}"
+        )
+        layout.addWidget(summary)
+        pjp = QPushButton("Paint Job Packer koppelen")
+        pjp.clicked.connect(self.paintJobPackerRequested)
+        carsmaniac = QPushButton("Carsmaniac Template Pack koppelen")
+        carsmaniac.clicked.connect(self.carsmaniacRequested)
+        changed = QPushButton("Controleren op gewijzigde bronbestanden")
+        changed.clicked.connect(lambda: self.scanRequested.emit("external_sources"))
+        layout.addWidget(pjp); layout.addWidget(carsmaniac); layout.addWidget(changed)
         layout.addStretch()
         import_button = QPushButton("Importeer ETS2/ATS Assets...")
         import_button.clicked.connect(self.importRequested)

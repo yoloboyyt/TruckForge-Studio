@@ -65,20 +65,20 @@ class ConnectionPage(QWizardPage):
 
 
 class AssetLocationsPage(QWizardPage):
-    FIELD_LABELS=(("ets2_documents","ETS2-documentenmap"),("ats_documents","ATS-documentenmap"),("ets2_mod_directory","ETS2-modmap"),("ats_mod_directory","ATS-modmap"),("scs_packer_path","Officiële SCS Game Archive Packer"),("template_libraries","Templatebibliotheken (; gescheiden)"),("project_directory","Projectmap"),("cache_directory","Cachemap"),("temporary_build_directory","Tijdelijke buildmap"),("backup_directory","Back-upmap"))
+    FIELD_LABELS=(("ets2_documents","ETS2-documentenmap"),("ats_documents","ATS-documentenmap"),("ets2_mod_directory","ETS2-modmap"),("ats_mod_directory","ATS-modmap"),("scs_packer_path","Officiële SCS Game Archive Packer"),("template_libraries","Templatebibliotheken (; gescheiden)"),("carsmaniac_template_paths","Carsmaniac Template Packs (; gescheiden)"),("paintjob_packer_paths","Paint Job Packer-map (; gescheiden)"),("project_directory","Projectmap"),("cache_directory","Cachemap"),("temporary_build_directory","Tijdelijke buildmap"),("backup_directory","Back-upmap"))
     def __init__(self,context):
         super().__init__(); self.context=context; self.setTitle("Game, assets en opslag"); form=QFormLayout(self); self.fields={}; self.statuses={}
         for key,label in self.FIELD_LABELS:
-            value=context.settings.get(key,[] if key=="template_libraries" else ""); text=";".join(value) if isinstance(value,list) else str(value); field=QLineEdit(text); browse=QPushButton("Bladeren..."); browse.clicked.connect(lambda checked=False,k=key,f=field:self._browse(k,f)); status=QLabel(); field.textChanged.connect(lambda text,k=key,s=status:self._status(k,text,s)); row=QHBoxLayout(); row.addWidget(field,1); row.addWidget(browse); row.addWidget(status); form.addRow(label,row); self.fields[key]=field; self.statuses[key]=status; self._status(key,text,status)
+            value=context.settings.get(key,[] if key in ("template_libraries","carsmaniac_template_paths","paintjob_packer_paths") else ""); text=";".join(value) if isinstance(value,list) else str(value); field=QLineEdit(text); browse=QPushButton("Bladeren..."); browse.clicked.connect(lambda checked=False,k=key,f=field:self._browse(k,f)); status=QLabel(); field.textChanged.connect(lambda text,k=key,s=status:self._status(k,text,s)); row=QHBoxLayout(); row.addWidget(field,1); row.addWidget(browse); row.addWidget(status); form.addRow(label,row); self.fields[key]=field; self.statuses[key]=status; self._status(key,text,status)
         self.backups=QCheckBox("Automatische back-ups"); self.backups.setChecked(bool(context.settings.get("automatic_backups",True))); form.addRow("Back-ups",self.backups)
     def _browse(self,key,field):
         if key=="scs_packer_path": value=QFileDialog.getOpenFileName(self,"Selecteer scs_packer")[0]
         else:value=QFileDialog.getExistingDirectory(self,"Selecteer map")
         if value:
-            if key=="template_libraries" and field.text().strip():field.setText(field.text()+";"+value)
+            if key in ("template_libraries","carsmaniac_template_paths","paintjob_packer_paths") and field.text().strip():field.setText(field.text()+";"+value)
             else:field.setText(value)
     def _status(self,key,text,label):
-        values=[item.strip() for item in text.split(";") if item.strip()] if key=="template_libraries" else [text.strip()] if text.strip() else []
+        values=[item.strip() for item in text.split(";") if item.strip()] if key in ("template_libraries","carsmaniac_template_paths","paintjob_packer_paths") else [text.strip()] if text.strip() else []
         if not values: label.setText("ℹ Optioneel" if key in ("scs_packer_path","template_libraries") else "⚠ Niet ingesteld")
         elif all(Path(value).exists() for value in values): label.setText("✓ Gevonden")
         else: label.setText("✕ Ongeldig")
@@ -88,8 +88,16 @@ class GameConnectionWizard(QWizard):
     def __init__(self,context,parent=None):
         super().__init__(parent); self.context=context; self.setWindowTitle("Koppel je Truck Simulator"); self.resize(850,620); self.connection=ConnectionPage(context); self.locations=AssetLocationsPage(context); self.addPage(self.connection); self.addPage(self.locations)
     def accept(self):
-        values={key:field.text().strip() for key,field in self.locations.fields.items()}; values["template_libraries"]=[item.strip() for item in values["template_libraries"].split(";") if item.strip()]; values["automatic_backups"]=self.locations.backups.isChecked(); values["first_run_completed"]=True; values["game_connection_deferred"]=False; self.context.settings.set_many(values); packer=values.get("scs_packer_path"); self.context.scs_packer.configured=Path(packer) if packer else None
+        values={key:field.text().strip() for key,field in self.locations.fields.items()};
+        for key in ("template_libraries","carsmaniac_template_paths","paintjob_packer_paths"): values[key]=[item.strip() for item in values[key].split(";") if item.strip()]
+        values["automatic_backups"]=self.locations.backups.isChecked(); values["first_run_completed"]=True; values["game_connection_deferred"]=False; self.context.settings.set_many(values); packer=values.get("scs_packer_path"); self.context.scs_packer.configured=Path(packer) if packer else None
         for library in values["template_libraries"]:
             try:self.context.template_libraries.add_library(library)
+            except ValueError:pass
+        for library in values["carsmaniac_template_paths"]:
+            try:self.context.carsmaniac_template_provider.connect(library)
+            except ValueError:pass
+        for directory in values["paintjob_packer_paths"]:
+            try:self.context.paintjob_packer_provider.connect(directory)
             except ValueError:pass
         super().accept()

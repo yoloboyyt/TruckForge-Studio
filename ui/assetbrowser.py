@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 
 
 class AssetBrowser(QWidget):
-    vehicleActivated=Signal(str); importRequested=Signal(); templateLibraryRequested=Signal(); looseTemplateRequested=Signal(str); assetManagerRequested=Signal(); rescanRequested=Signal()
+    vehicleActivated=Signal(str); importRequested=Signal(); templateLibraryRequested=Signal(); carsmaniacRequested=Signal(); paintJobPackerRequested=Signal(); looseTemplateRequested=Signal(str); assetManagerRequested=Signal(); rescanRequested=Signal()
     CACHE_LIMIT=24
     CATEGORIES=("🚛 Trucks","🚚 Trailers","🎨 Paintjobs","📁 Templates","🖼 Assets","⭐ Favorieten","🕘 Recent")
 
@@ -19,9 +19,9 @@ class AssetBrowser(QWidget):
         layout=QVBoxLayout(self); self.welcome=QLabel("Selecteer eerst ETS2 of ATS in de centrale Game-selector."); self.welcome.setWordWrap(True); layout.addWidget(self.welcome)
         row=QHBoxLayout(); self.navigation=QListWidget(); self.navigation.addItems(self.CATEGORIES); self.navigation.setFixedWidth(135); self.tree=QTreeWidget(); self.tree.setHeaderLabels(("Asset","Status")); row.addWidget(self.navigation); row.addWidget(self.tree,1); layout.addLayout(row,1)
         self.preview=QLabel("Selecteer een asset"); self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter); self.preview.setMinimumHeight(130); self.details=QLabel(); self.details.setWordWrap(True); layout.addWidget(self.preview); layout.addWidget(self.details)
-        actions=QHBoxLayout(); self.library_button=QPushButton("Templatebibliotheek koppelen"); self.loose_button=QPushButton("Losse template importeren"); self.manager_button=QPushButton("Asset Manager openen"); self.retry_button=QPushButton("Opnieuw zoeken");
-        for button in (self.library_button,self.loose_button,self.manager_button,self.retry_button): actions.addWidget(button); button.hide()
-        layout.addLayout(actions); self.navigation.currentRowChanged.connect(self._category_changed); self.tree.itemClicked.connect(self._item_clicked); self.tree.currentItemChanged.connect(self._show_current); self.library_button.clicked.connect(self.templateLibraryRequested); self.loose_button.clicked.connect(self._loose); self.manager_button.clicked.connect(self.assetManagerRequested); self.retry_button.clicked.connect(self.rescanRequested)
+        actions=QHBoxLayout(); self.carsmaniac_button=QPushButton("Carsmaniac Template Pack koppelen"); self.library_button=QPushButton("Templatebibliotheek koppelen"); self.loose_button=QPushButton("Losse template importeren"); self.pjp_button=QPushButton("Paint Job Packer koppelen"); self.retry_button=QPushButton("Opnieuw zoeken");
+        for button in (self.carsmaniac_button,self.library_button,self.loose_button,self.pjp_button,self.retry_button): actions.addWidget(button); button.hide()
+        layout.addLayout(actions); self.navigation.currentRowChanged.connect(self._category_changed); self.tree.itemClicked.connect(self._item_clicked); self.tree.currentItemChanged.connect(self._show_current); self.carsmaniac_button.clicked.connect(self.carsmaniacRequested); self.library_button.clicked.connect(self.templateLibraryRequested); self.loose_button.clicked.connect(self._loose); self.pjp_button.clicked.connect(self.paintJobPackerRequested); self.retry_button.clicked.connect(self.rescanRequested)
 
     @property
     def is_loaded(self): return self._loaded
@@ -73,7 +73,7 @@ class AssetBrowser(QWidget):
         if vehicle and self._available(vehicle.uv_template):
             self._remember(vehicle.id); self.vehicleActivated.emit(vehicle.id)
     def _show_current(self,current,previous):
-        for button in (self.library_button,self.loose_button,self.manager_button,self.retry_button):button.hide()
+        for button in (self.carsmaniac_button,self.library_button,self.loose_button,self.pjp_button,self.retry_button):button.hide()
         if current is None:return
         vehicle=current.data(0,Qt.ItemDataRole.UserRole)
         if not vehicle:return
@@ -83,7 +83,7 @@ class AssetBrowser(QWidget):
         available=self._available(vehicle.uv_template)
         if available:self.details.setText(f"{vehicle.name}\n{vehicle.game_path}\nTemplate beschikbaar")
         else:
-            self.details.setText("Voertuig gevonden, maar UV-template ontbreekt.\nEr wordt nooit automatisch een vermoedelijk verkeerde template gebruikt."); self.library_button.show(); self.loose_button.show(); self.manager_button.show(); self.retry_button.show()
+            self.details.setText("Voertuig gevonden, maar UV-template ontbreekt.\nEr wordt nooit automatisch een vermoedelijk verkeerde template gebruikt."); self.carsmaniac_button.show(); self.library_button.show(); self.loose_button.show(); self.pjp_button.show(); self.retry_button.show()
     def _loose(self):
         item=self.tree.currentItem(); vehicle=item.data(0,Qt.ItemDataRole.UserRole) if item else None
         if vehicle:self.looseTemplateRequested.emit(vehicle.id)

@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QAction, QDesktopServices
 
 from PySide6.QtWidgets import (
     QMainWindow,
@@ -175,6 +175,8 @@ class MainWindow(QMainWindow):
         self.asset_browser.vehicleActivated.connect(self.select_catalog_vehicle)
         self.asset_browser.importRequested.connect(self.open_import_wizard)
         self.asset_browser.templateLibraryRequested.connect(self.add_template_library)
+        self.asset_browser.carsmaniacRequested.connect(self.add_carsmaniac_template_pack)
+        self.asset_browser.paintJobPackerRequested.connect(self.add_paintjob_packer)
         self.asset_browser.looseTemplateRequested.connect(self.import_loose_template)
         self.asset_browser.assetManagerRequested.connect(self.open_asset_manager)
         self.asset_browser.rescanRequested.connect(self.rescan_assets)
@@ -381,12 +383,19 @@ class MainWindow(QMainWindow):
         )
         self.asset_manager.importRequested.connect(self.open_import_wizard)
         self.asset_manager.scanRequested.connect(self.asset_manager_scan)
+        self.asset_manager.paintJobPackerRequested.connect(self.add_paintjob_packer)
+        self.asset_manager.carsmaniacRequested.connect(self.add_carsmaniac_template_pack)
         self.asset_manager.exec()
 
     def asset_manager_scan(self, action):
         if action == "cache":
             removed = self.context.asset_import.cache.clear()
             self.set_status(f"Assetcache vernieuwd: {removed} cachebestanden verwijderd.")
+        elif action == "external_sources":
+            pjp = self.context.paintjob_packer_provider.check_for_changes()
+            packs = self.context.carsmaniac_template_provider.check_for_changes()
+            self.context.catalog.reload(); self.asset_browser.refresh(); self.dashboard.refresh()
+            self.set_status(f"Externe bronnen bijgewerkt: {1 if pjp else 0} PJP, {len(packs)} templatepacks.")
         elif action in ("templates", "previews", "links"):
             reports = self.context.template_libraries.scan_all(force=action != "previews")
             linked = sum(len(report.linked) for report in reports)
@@ -463,6 +472,52 @@ class MainWindow(QMainWindow):
         except Exception as error:
             UserErrorDialog("Templatebibliotheek koppelen mislukt", error,
                             diagnostic_report(self.context), Path(directory), self).exec()
+
+    def add_carsmaniac_template_pack(self):
+        choice = QMessageBox(self)
+        choice.setWindowTitle("Carsmaniac Template Pack koppelen")
+        choice.setText("Kies een lokale templatemap of een reeds gedownload ZIP-archief. Er wordt niets automatisch gedownload.")
+        folder = choice.addButton("Templatemap", QMessageBox.ButtonRole.AcceptRole)
+        archive = choice.addButton("ZIP importeren", QMessageBox.ButtonRole.ActionRole)
+        choice.addButton(QMessageBox.StandardButton.Cancel); choice.exec()
+        if choice.clickedButton() == folder:
+            source = QFileDialog.getExistingDirectory(self, "Carsmaniac Template Pack")
+            operation = self.context.carsmaniac_template_provider.connect
+        elif choice.clickedButton() == archive:
+            source = QFileDialog.getOpenFileName(self, "Carsmaniac Template Pack", "", "ZIP (*.zip)")[0]
+            operation = self.context.carsmaniac_template_provider.import_zip
+        else: return
+        if not source: return
+        try:
+            report = operation(source); self.context.catalog.reload(); self.asset_browser.refresh(); self.dashboard.refresh()
+            self.set_status(f"Carsmaniac: {report.templates} templates, {len(report.exact)} exact, {len(report.confirmation_required)} bevestiging vereist, {len(report.duplicates)} duplicaten.")
+        except Exception as error:
+            UserErrorDialog("Template Pack importeren mislukt", error, diagnostic_report(self.context), Path(source).parent, self).exec()
+
+    def add_paintjob_packer(self):
+        choice = QMessageBox(self); choice.setWindowTitle("Paint Job Packer koppelen")
+        choice.setText("Koppel alleen lokale brondata. Voertuigdefinities zijn geen UV-templates.")
+        folder = choice.addButton("Lokale map", QMessageBox.ButtonRole.AcceptRole)
+        archive = choice.addButton("Repository-ZIP", QMessageBox.ButtonRole.ActionRole)
+        search = choice.addButton("Installatie zoeken", QMessageBox.ButtonRole.ActionRole)
+        github = choice.addButton("GitHub-bron bekijken", QMessageBox.ButtonRole.HelpRole)
+        choice.addButton(QMessageBox.StandardButton.Cancel); choice.exec(); clicked = choice.clickedButton()
+        if clicked == github:
+            QDesktopServices.openUrl(QUrl(self.context.paintjob_packer_provider.REPOSITORY_URL)); return
+        if clicked == folder:
+            source=QFileDialog.getExistingDirectory(self,"Paint Job Packer-map"); operation=self.context.paintjob_packer_provider.connect
+        elif clicked == archive:
+            source=QFileDialog.getOpenFileName(self,"Paint Job Packer repository-ZIP","","ZIP (*.zip)")[0]; operation=self.context.paintjob_packer_provider.import_zip
+        elif clicked == search:
+            found=self.context.paintjob_packer_provider.find_existing(); source=str(found[0]) if found else ""; operation=self.context.paintjob_packer_provider.connect
+            if not source: self.set_status("Geen bestaande Paint Job Packer-installatie gevonden."); return
+        else: return
+        if not source:return
+        try:
+            report=operation(source); self.context.catalog.add_extension_directory(self.context.paintjob_packer_provider.output_root / "database"); self.asset_browser.refresh(); self.dashboard.refresh()
+            self.set_status(f"Paint Job Packer: {report.vehicles} voertuigen, {report.paintjobs} paintjobs; bronvermelding opgeslagen.")
+        except Exception as error:
+            UserErrorDialog("Paint Job Packer koppelen mislukt",error,diagnostic_report(self.context),Path(source).parent,self).exec()
 
     def import_loose_template(self, vehicle_id):
         filename, _ = QFileDialog.getOpenFileName(

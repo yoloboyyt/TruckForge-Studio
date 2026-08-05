@@ -34,6 +34,7 @@ from editor.engine.scs_exporter import SCSExporter
 from integrations.steam.discovery import SteamGameDiscovery
 from app.services.game_connection import GameConnectionService
 from assets.template_library import TemplateLibraryService
+from assets.providers import CarsmaniacTemplatePackProvider, PaintJobPackerProvider
 
 
 class AppContext:
@@ -81,6 +82,13 @@ class AppContext:
         self.game_connections = GameConnectionService(
             self.settings, SteamGameDiscovery(), self.asset_import,
             self.project_root / "generated_databases",
+        )
+        self.paintjob_packer_provider = PaintJobPackerProvider(
+            self.settings, self.asset_import, self.project_root / "asset_packs" / "paintjob_packer"
+        )
+        self.carsmaniac_template_provider = CarsmaniacTemplatePackProvider(
+            self.settings, self.catalog, self.template_libraries,
+            self.project_root / "asset_packs" / "carsmaniac_templates",
         )
 
         # Managers
