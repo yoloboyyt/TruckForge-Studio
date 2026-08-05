@@ -35,6 +35,7 @@ from integrations.steam.discovery import SteamGameDiscovery
 from app.services.game_connection import GameConnectionService
 from assets.template_library import TemplateLibraryService
 from assets.providers import CarsmaniacTemplatePackProvider, PaintJobPackerProvider
+from assets.builtin import BuiltinTemplateIntegration, BuiltinTemplateResources
 
 
 class AppContext:
@@ -56,6 +57,12 @@ class AppContext:
         self.catalog = catalog or TemplateRepository(
             extension_dirs=(self.project_root / "asset_packs",)
         )
+        self.builtin_templates = BuiltinTemplateResources()
+        self.builtin_template_status = BuiltinTemplateIntegration(
+            self.builtin_templates, self.catalog, self.settings.directory / "builtin-catalog"
+        ).materialize()
+        if self.builtin_templates.available:
+            self.catalog.add_extension_directory(self.settings.directory / "builtin-catalog")
         self.vehicle_selection = VehicleSelectionService(
             self.catalog, self.project, self.project_root
         )
