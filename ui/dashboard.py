@@ -14,6 +14,9 @@ class Dashboard(QWidget):
             item=self.status.takeAt(0)
             if item.widget():item.widget().deleteLater()
         row=0
+        for game in ("ETS2", "ATS"):
+            available = self.context.builtin_templates.available and bool(self.context.builtin_templates.load_index(game).get("records"))
+            self.status.addWidget(QLabel(f"Built-in {game} templates"),row,0); self.status.addWidget(QLabel("beschikbaar" if available else "niet inbegrepen (Standard)"),row,1); row+=1
         for game in ("ETS2","ATS"):
             connection=self.context.game_connections.linked(game); self.status.addWidget(QLabel(f"{game}-status"),row,0); self.status.addWidget(QLabel("✓ Gekoppeld" if connection and connection.valid else "⚠ Niet gekoppeld"),row,1); row+=1
         for status in self.asset_catalog.statuses():

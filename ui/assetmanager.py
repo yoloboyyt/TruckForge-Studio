@@ -15,11 +15,12 @@ class AssetManagerDialog(QDialog):
     paintJobPackerRequested = Signal()
     carsmaniacRequested = Signal()
 
-    def __init__(self, service: AssetCatalogService, settings=None, packer=None, parent=None):
+    def __init__(self, service: AssetCatalogService, settings=None, packer=None, parent=None, context=None):
         super().__init__(parent)
         self.service = service
         self.settings = settings
         self.packer = packer
+        self.context = context
         self.setWindowTitle("Asset Manager")
         self.setMinimumSize(560, 420)
         layout = QVBoxLayout(self)
@@ -75,6 +76,9 @@ class AssetManagerDialog(QDialog):
             f"Ontbrekend/niet gekoppeld: {sum(item.get('unmatched', 0) for item in cars_records)}"
         )
         layout.addWidget(summary)
+        builtin = QLabel(self._builtin_summary())
+        builtin.setWordWrap(True)
+        layout.addWidget(builtin)
         pjp = QPushButton("Paint Job Packer koppelen")
         pjp.clicked.connect(self.paintJobPackerRequested)
         carsmaniac = QPushButton("Carsmaniac Template Pack koppelen")
@@ -90,6 +94,20 @@ class AssetManagerDialog(QDialog):
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
         self.refresh()
+
+    def _builtin_summary(self):
+        credit = "ETS2 and ATS template packs created by Carsmaniac. Used with permission. Carsmaniac retains ownership of the original template assets."
+        if self.context is None or not self.context.builtin_templates.available:
+            return f"Built-in Carsmaniac Templates\nStatus: niet inbegrepen (Standard Edition)\n{credit}"
+        lines=["Built-in Carsmaniac Templates", credit]
+        totals={"files":0,"png":0,"psd":0,"trucks":set(),"trailers":set(),"accessories":0}
+        for game in ("ETS2","ATS"):
+            index=self.context.builtin_templates.load_index(game); records=index.get("records",[]); lines.append(f"{game}-bestanden: {len(records)}")
+            totals["files"]+=len(records); totals["png"]+=sum(x["file_type"]=="png" for x in records); totals["psd"]+=sum(x["file_type"]=="psd" for x in records); totals["accessories"]+=sum(x["classification"]=="accessory_template" for x in records)
+            totals["trucks"].update(x["model"] for x in records if x["vehicle_type"]=="truck"); totals["trailers"].update(x["model"] for x in records if x["vehicle_type"]=="trailer")
+        status=self.context.builtin_template_status
+        lines.extend((f"Trucks: {len(totals['trucks'])} | Trailers: {len(totals['trailers'])} | Accessoires: {totals['accessories']}",f"PNG: {totals['png']} | PSD: {totals['psd']}",f"Exact gekoppeld: {status['exact']} | Controle vereist: {status['review']} | Niet gekoppeld: {status['unmatched']}","Indexversie: 1"))
+        return "\n".join(lines)
 
     def refresh(self):
         while self.grid.count():

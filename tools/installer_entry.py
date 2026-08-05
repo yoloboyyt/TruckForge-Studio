@@ -14,6 +14,7 @@ def main():
     if "--version" in sys.argv:
         print(f"{version['product_name']} {version['version']} {version['release_channel']} Installer — Build {version['build']}")
         return 0
+    print("ETS2 and ATS template packs created by Carsmaniac. Used with permission. Carsmaniac retains ownership of the original template assets.")
     bundle = next(iter(bundle_root.glob("TruckForge-Studio-*-portable.zip")), None)
     if bundle is None:
         print("Installatiepakket bevat geen portable ZIP.", file=sys.stderr)

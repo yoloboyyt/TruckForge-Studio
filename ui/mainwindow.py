@@ -50,6 +50,8 @@ from ui.errordialog import UserErrorDialog
 from ui.dashboard import Dashboard
 from ui.gameconnection import GameConnectionWizard
 from ui.steamhelp import SteamHelpDialog
+from ui.credits import CreditsDialog
+from assets.builtin.indexer import ATTRIBUTION
 
 # =====================================================
 # ETS2
@@ -345,6 +347,8 @@ class MainWindow(QMainWindow):
         menu_bar.addMenu("&Export")
 
         help_menu = menu_bar.addMenu("&Help")
+        self._menu_action(help_menu, "Credits", None, lambda: CreditsDialog(self).exec(),
+                          "Credits en derde-partij-attributie")
         self._menu_action(help_menu, "Over TruckForge Studio", None, self.show_about,
                           "Toon product-, versie- en buildinformatie.")
         self._menu_action(help_menu, "Diagnostiek", None, self.show_diagnostics,
@@ -379,7 +383,7 @@ class MainWindow(QMainWindow):
     def open_asset_manager(self):
         self.asset_manager = AssetManagerDialog(
             self.context.asset_catalog, self.context.settings,
-            self.context.scs_packer, self,
+            self.context.scs_packer, self, self.context,
         )
         self.asset_manager.importRequested.connect(self.open_import_wizard)
         self.asset_manager.scanRequested.connect(self.asset_manager_scan)
@@ -561,7 +565,8 @@ class MainWindow(QMainWindow):
             self,
             "Over TruckForge Studio",
             f"{VERSION_INFO.product_name}\nVersie {VERSION_INFO.release_version}\n"
-            f"Build {VERSION_INFO.build}\n\nProfessionele ETS2/ATS paintjob-editor.",
+            f"Build {VERSION_INFO.build}\n\nProfessionele ETS2/ATS paintjob-editor.\n\n{ATTRIBUTION}\n"
+            "https://github.com/Carsmaniac/paintjob-packer",
         )
 
     def show_diagnostics(self):
