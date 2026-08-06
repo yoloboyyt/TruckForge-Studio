@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "daf.xf105",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "DAF XF 105",
+      "game_path": "vehicle/truck/daf.xf",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF105\\Cabin C (Space).png",
+      "preview": "assets/previews/trucks/daf_xf105.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "iveco.s_way",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "Iveco S-Way",
+      "game_path": "vehicle/truck/iveco.s_way",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Iveco S-Way\\Iveco S-Way.png",
+      "preview": "assets/previews/trucks/iveco_s_way.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "man.tgx_euro6",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "MAN TGX Euro 6",
+      "game_path": "vehicle/truck/man.tgx_euro6",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Cabin C (XL).png",
+      "preview": "assets/previews/trucks/man_tgx_euro6.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "renault.t",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "Renault Trucks T",
+      "game_path": "vehicle/truck/renault.t",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Cabin B (Sleeper).png",
+      "preview": "assets/previews/trucks/renault_t.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "scania.r_2009",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "Scania R 2009",
+      "game_path": "vehicle/truck/scania.r",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Streamline Cabin C (Normal).png",
+      "preview": "assets/previews/trucks/scania_r_2009.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "scania.s_2016",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "Scania S 2016",
+      "game_path": "vehicle/truck/scania.s",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania S 2024e\\Scania S 2024e.png",
+      "preview": "assets/previews/trucks/scania_s_2016.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "volvo.fh5",
+      "kind": "truck",
+      "game": "ETS2",
+      "name": "Volvo FH Series 5",
+      "game_path": "vehicle/truck/volvo.fh5",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Cabin C (Sleeper).png",
+      "preview": "assets/previews/trucks/volvo_fh5.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    }
+  ]
+}

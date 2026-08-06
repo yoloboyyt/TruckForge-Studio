@@ -1,0 +1,1779 @@
+{
+  "examined": 718,
+  "linked": [
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF\\Accessories\\Chassis Cover - Diva (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF\\Accessories\\Chassis Cover - Diva (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF\\Cabin A (Super Space).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF\\Cabin B (Space Aero).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF\\Cabin C (Space).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF Electric\\Accessories\\._Mirrors.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF Electric\\Accessories\\._Sideskirts.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF Electric\\Accessories\\Mirrors.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF Electric\\Accessories\\Sideskirts.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF Electric\\DAF XF Electric.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF105\\Accessories\\Chassis Cover - Diva.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF105\\Cabin A (Super Space).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF105\\Cabin B (Space Cab Plus).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "daf.xf105",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF105\\Cabin C (Space).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "iveco.s_way",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Iveco S-Way\\Accessories\\._Sideskirts.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "iveco.s_way",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Iveco S-Way\\Accessories\\Sideskirts.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "iveco.s_way",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Iveco S-Way\\Iveco S-Way.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\._Chassis Front - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\._Chassis Front - Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\._Chassis Front - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\._Chassis Mid - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\._Chassis Rear - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\Chassis Front - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\Chassis Front - Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\Chassis Front - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\Chassis Mid - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Accessories\\Chassis Rear - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.coolliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Krone Cool Liner.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\._Chassis Front (Double) - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\._Chassis Front - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\._Chassis Front - Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\._Chassis Front - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\._Chassis Mid - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\._Chassis Rear - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\Chassis Front (Double) - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\Chassis Front - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\Chassis Front - Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\Chassis Front - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\Chassis Mid - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Accessories\\Chassis Rear - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Body (Double).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Body (Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Body - TIR (Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Body - TIR.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner & Paper Liner\\Body.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\._Chassis Front - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\._Chassis Front - Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\._Chassis Front - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\._Chassis Mid - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\._Chassis Rear - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\Chassis Front - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\Chassis Front - Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\Chassis Front - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\Chassis Mid - Simple Side Skirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Accessories\\Chassis Rear - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Body (Low).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "krone.profiliner",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Body.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Main Mirrors - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender - Paint (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender - Paint (6x2 Long & 6x4).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender - Paint (6x2 Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender - Paint (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender Top - Paint (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender Top - Paint (6x2 Long & 6x4).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender Top - Paint (6x2 Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Rear Fender Top - Paint (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Sideskirts - Paint (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Sideskirts - Paint (6x2 Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Sideskirts - Paint (6x2 Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Sideskirts - Paint (6x4).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Accessories\\Sideskirts - Paint (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Cabin A (XXL).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Cabin B (XLX).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "man.tgx_euro6",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\MAN TGX Euro 6\\Cabin C (XL).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Bull Bar - Hawk.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Bull Bar - Joker.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Bull Bar - Racing.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Chassis Cover (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Chassis Cover (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Chassis Cover (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Headlight Guard (Evolution).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Headlight Guard (Standard).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Lower Grille Guard - Mirage.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Lower Grille Guard - Pride.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Rear Bumper - Racing.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Rear Fender (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Rear Fender (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Rear Fender (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Rear Mudflaps (Standard).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Rear Mudflaps (Wide).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirt Bars.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Basic (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Basic (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Basic (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Satin (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Satin (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Satin (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Stock (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Stock (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Accessories\\Sideskirts - Stock (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Cabin A (High Sleeper).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "renault.t",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Renault T\\Cabin B (Sleeper).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Chassis Cover - Diva (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Chassis Cover - Diva (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Chassis Cover - Diva (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Front Logo - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Front Mirror - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Front Mudflaps.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Main Mirrors - Paint Luxury.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Main Mirrors - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Bumper - Centurion.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Bumper - Diva.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Bumper - Duty Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Bumper - Paint & Chariot.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Exhaust - Wing Master V8.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Fender - Paint (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Fender - Paint (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Fender - Paint (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Rear Fender - Paint (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Side Mirror - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint & Stock I (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint & Stock I (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint & Stock I (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint & Stock II (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint & Stock II (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint & Stock II (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sideskirts - Paint (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sun Visor - Paint Luxury.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sun Visor - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sun Visor - Ranger.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sun Visor - Stock II.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\Accessories\\Sun Visor - Stock.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\R Cabin 8x4 (High Roof).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\R Cabin A (High Roof).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\R Cabin B (Normal Roof).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\S Cabin 8x4 (High Roof).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\S Cabin A (High Roof).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R & S\\S Cabin B (Normal Roof).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Accessories\\Chassis Cover - Diva (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Accessories\\Chassis Cover - Diva (6x Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Accessories\\Chassis Cover - Diva (6x Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Accessories\\Rear Bumper - Diva (R 2009).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Accessories\\Rear Bumper - Diva (Streamline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Accessories\\Rear Bumper - Thor.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\R 2009 Cabin 8x4 (Topline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\R 2009 Cabin A (Topline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\R 2009 Cabin B (Highline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\R 2009 Cabin C (Normal).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Streamline Cabin 8x4 (Topline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Streamline Cabin A (Topline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Streamline Cabin B (Highline).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.r_2009",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania R 2009 & Streamline\\Streamline Cabin C (Normal).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.s_2016",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania S 2024e\\Accessories\\._Rear Fenders.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.s_2016",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania S 2024e\\Accessories\\Rear Fenders.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scania.s_2016",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Scania S 2024e\\Scania S 2024e.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Chassis Front - Thermo Box Cooler.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Front Sideskirt (Double 2 Axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Front Sideskirt (Double 3 Axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Front Sideskirt - Painted Box 2x.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Front Sideskirt - Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Front Sideskirt - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Front Sideskirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Mid Sideskirt (Spread Rear Axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Mid Sideskirt - Painted Box (Spread Rear Axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Mid Sideskirt - Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Mid Sideskirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Bumper - Exclusive (B-Double).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Bumper - Exclusive (Double).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Bumper - Exclusive.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Sideskirt (Double).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Sideskirt - Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Sideskirt - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Rear Sideskirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Trailer Front - Thermo Box Cooler.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Trailer Front - Toolbox.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Accessories\\Trailer Rear - Wind Deflector.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Curtainsider B-Double.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Curtainsider Double.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Curtainsider Long.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Dry Freighter B-Double.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Dry Freighter Double.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.box",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Dry Freighter Long.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Chassis Front (Left) - Sideskirts + Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Chassis Front (Right) - Sideskirts + Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Chassis Front - Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Chassis Front - Sideskirts + Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Chassis Front - Sideskirts.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Chassis Front - Simple Side Protection + Painted Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Rear Fender (2 Axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Accessories\\Rear Fender (3 Axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Body - Aluminium (Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Body - Aluminium.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Body - Steel (Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.dumper",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Body - Steel.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Bumper (Panel).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Bumper (Stock).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Fender (Multiple).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Fender (Panel).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Fender (Single).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Sideskirts - Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Rear Sideskirts - Sideskirt.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Sideskirts (3x Box).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Sideskirts (Box).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Sideskirts (Full Protection).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Sideskirts (Simple + Box).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Accessories\\Trailer Sides - Covers and Fans.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Body - Belly Livestock.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Body - Livestock.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Trailer Front - Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Trailer Front - Toolbox Paint.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "scs.livestock",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Trailer Rear.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Chassis Cover (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Chassis Cover (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Exhaust - Diva.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Front Mirror.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Mirrors.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Rear Bumper - Chariot.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Rear Bumper - Diva.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Rear Bumper - Thor.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Rear Fender Top.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Rear Fender.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Side Deflectors (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sideskirt (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sideskirt (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sideskirt - Chromed (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sideskirt - Chromed (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sideskirt - Fender.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sun Visor - Luxury.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sun Visor - Painted.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sun Visor - Samurai.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\._Sun Visor - Stock.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Chassis Cover (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Chassis Cover (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Exhaust - Diva.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Front Mirror.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Mirrors.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Rear Bumper - Chariot.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Rear Bumper - Diva.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Rear Bumper - Thor.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Rear Fender Top.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Rear Fender.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Side Deflectors (8x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sideskirt (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sideskirt (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sideskirt - Chromed (4x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sideskirt - Chromed (6x).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sideskirt - Fender.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sun Visor - Luxury.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sun Visor - Painted.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sun Visor - Samurai.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Accessories\\Sun Visor - Stock.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Cabin A (Globetrotter XL).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Cabin B (Globetrotter).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "volvo.fh5",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Volvo FH5\\Cabin C (Sleeper).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.curtain_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Accessories\\Rear Bumper.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.curtain_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Accessories\\Sideskirts (Long).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.curtain_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Accessories\\Sideskirts (Short).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.curtain_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Accessories\\Sideskirts - Pallet Box.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.curtain_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Body (Curtain and Side Boards).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.curtain_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Body (Curtain).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Rear Bumper.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Sideskirts (Long, 2 axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Sideskirts (Long, 3 axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Sideskirts (Short, 2 axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Sideskirts (Short, 3 axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Sideskirts - Pallet Box (2 axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Accessories\\Sideskirts - Pallet Box (3 axles).png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    },
+    {
+      "vehicle_id": "wielton.dry_master",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Body.png",
+      "confidence": "exact",
+      "reason": "Interne vehicle-id of alias"
+    }
+  ],
+  "pending": [
+    {
+      "vehicle_id": "iveco.hiway",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Iveco Stralis Hi-Way\\Iveco Stralis Hi-Way.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Chassis Cover - Diva (4x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Chassis Cover - Diva (6x Long).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Chassis Cover - Diva (6x Short).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Bumper - Centurion.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Bumper - Diva.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Bumper - Thor.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Fender - Paint (4x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Fender - Paint (6x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Fender - Paint (8x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Fender Top - Paint (4x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Fender Top - Paint (6x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Rear Fender Top - Paint (8x).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Stoneguard - Extra.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Sun Visor - Samurai (UK).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Sun Visor - Samurai.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Sun Visor - Titan (UK).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Sun Visor - Titan.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Sun Visor - Viking (UK).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Accessories\\Sun Visor - Viking.png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Cabin 8x4 (GigaSpace).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Cabin A (GigaSpace).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Cabin B (BigSpace).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    },
+    {
+      "vehicle_id": "mercedes.actros2014",
+      "path": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Mercedes-Benz New Actros\\Cabin C (StreamSpace).png",
+      "confidence": "confirmation_required",
+      "reason": "Merk en model lijken overeen te komen"
+    }
+  ],
+  "warnings": [],
+  "from_cache": false
+}

@@ -44,6 +44,7 @@ from ui.exportsettings import ExportSettingsDialog
 from app.version import VERSION_INFO
 from PySide6.QtWidgets import QMessageBox
 from app.diagnostics import diagnostic_report
+from app.developer_diagnostics import DeveloperDiagnosticsService, diagnostics as debug_diagnostics
 from ui.gametestwizard import GameTestWizard
 from ui.validationmatrix import ValidationMatrixDialog
 from ui.errordialog import UserErrorDialog
@@ -51,6 +52,9 @@ from ui.dashboard import Dashboard
 from ui.gameconnection import GameConnectionWizard
 from ui.steamhelp import SteamHelpDialog
 from ui.credits import CreditsDialog
+from ui.studio_shell import StudioShell
+from ui.design_system import studio_stylesheet
+from ui.statusbar import StudioStatusBar
 from assets.builtin.indexer import ATTRIBUTION
 
 # =====================================================
@@ -94,8 +98,8 @@ class MainWindow(QMainWindow):
         )
 
         self.setMinimumSize(
-            1400,
-            850,
+            1100,
+            700,
         )
 
         self.template_loader = TemplateLoader()
@@ -140,6 +144,7 @@ class MainWindow(QMainWindow):
 
         self.create_ai_dock()
         self.create_asset_dock()
+        self.start_empty_document()
         
     # =====================================================
     # Build UI
@@ -155,6 +160,17 @@ class MainWindow(QMainWindow):
 
         # Layout
         self.create_layout()
+
+    def start_empty_document(self):
+        """Open directly in a normal, editable untitled document."""
+        self.workspace_stack.setCurrentWidget(self.canvas)
+        project = self.context.project.create()
+        project.metadata["canvas_size"] = [1024, 1024]
+        self.new_layer()
+        self.context.history.clear()
+        project.modified = False
+        self.canvas.fit_project()
+        self.set_status("Klaar — sleep een afbeelding naar het canvas of begin met tekenen.")
 
     def create_ai_dock(self):
         self.ai_panel = AIPanel(self.context.catalog, self.ai_manager.available_providers())
@@ -204,8 +220,17 @@ class MainWindow(QMainWindow):
             self.ai_panel.select_template(vehicle_id)
             self.refresh_ui()
             self.update_window_title()
+            kind = result.selection.vehicle.kind.lower()
+            DeveloperDiagnosticsService.log(
+                "GAME", "Trailer geselecteerd" if kind == "trailer" else "Truck geselecteerd",
+                vehicle=result.selection.vehicle.id,
+            )
+            DeveloperDiagnosticsService.log(
+                "ASSETS", "Template geladen", template=result.selection.vehicle.uv_template
+            )
             self.set_status(f"{result.selection.vehicle.name}: canvas klaar om te ontwerpen.")
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Voertuig selecteren mislukt", error=error)
             self.set_status(str(error))
 
     def generate_ai_layer(self, request):
@@ -234,6 +259,7 @@ class MainWindow(QMainWindow):
             self.refresh_ui()
             self.set_status("AI-laag gegenereerd.")
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "AI-generatie mislukt", error=error)
             self.ai_panel.show_error(str(error))
             self.set_status(f"AI-fout: {error}")
         
@@ -242,8 +268,10 @@ class MainWindow(QMainWindow):
     # =====================================================
 
     def create_statusbar(self):
-
-        self.status = QStatusBar()
+        self.status = StudioStatusBar(self)
+        screen = self.screen()
+        if screen is not None:
+            self.status.set_dpi(screen.logicalDotsPerInch())
 
         self.status.showMessage(
             "Klaar"
@@ -320,6 +348,32 @@ class MainWindow(QMainWindow):
         self.action_redo.triggered.connect(self.redo)
         edit_menu.addAction(self.action_undo)
         edit_menu.addAction(self.action_redo)
+        edit_menu.addSeparator()
+        self.action_copy = self._menu_action(
+            edit_menu, "Kopiëren", "Ctrl+C", self.copy_layers,
+            "Kopieer de geselecteerde lagen naar het interne objectclipboard.",
+        )
+        self.action_cut = self._menu_action(
+            edit_menu, "Knippen", "Ctrl+X", self.cut_layers,
+            "Knip de geselecteerde lagen als één ongedaan te maken actie.",
+        )
+        self.action_paste = self._menu_action(
+            edit_menu, "Plakken", "Ctrl+V", self.paste_layers,
+            "Plak het objectclipboard als nieuwe geselecteerde lagen.",
+        )
+        self.action_paste_in_place = self._menu_action(
+            edit_menu, "Op oorspronkelijke positie plakken", "Ctrl+Shift+V",
+            self.paste_layers_in_place,
+            "Plak lagen zonder positie-offset.",
+        )
+        self.action_duplicate = self._menu_action(
+            edit_menu, "Dupliceren", "Ctrl+D", self.duplicate_selected_layers,
+            "Dupliceer alle geselecteerde lagen als één actie.",
+        )
+        self.action_delete = self._menu_action(
+            edit_menu, "Verwijderen", "Delete", self.delete_selected_layers,
+            "Verwijder alle geselecteerde lagen als één actie.",
+        )
 
         settings_menu = menu_bar.addMenu("&Instellingen")
         self._menu_action(
@@ -347,12 +401,67 @@ class MainWindow(QMainWindow):
         menu_bar.addMenu("&Export")
 
         help_menu = menu_bar.addMenu("&Help")
+        if DeveloperDiagnosticsService.rc_mode_enabled():
+            self._create_developer_menu(help_menu)
+        help_menu.addSeparator()
         self._menu_action(help_menu, "Credits", None, lambda: CreditsDialog(self).exec(),
                           "Credits en derde-partij-attributie")
         self._menu_action(help_menu, "Over TruckForge Studio", None, self.show_about,
                           "Toon product-, versie- en buildinformatie.")
         self._menu_action(help_menu, "Diagnostiek", None, self.show_diagnostics,
                           "Toon versie-, build-, packer- en migratiestatus.")
+
+    def _create_developer_menu(self, help_menu):
+        developer_menu = help_menu.addMenu("Developer")
+        logs_menu = developer_menu.addMenu("Logs")
+        self._menu_action(logs_menu, "Open Session Logs", None, self.open_log_directory,
+                          "Open de tijdelijke RC-logmap.")
+        self._menu_action(logs_menu, "Open Crash Logs", None, self.open_crash_reports,
+                          "Open de map met crashrapporten.")
+        self._menu_action(logs_menu, "Open Diagnostics", None,
+                          self.open_diagnostics_directory, "Open diagnostische rapporten.")
+        logs_menu.addSeparator()
+        self._menu_action(logs_menu, "Archive Current Session", None,
+                          self.archive_current_session, "Archiveer de huidige testsessie veilig.")
+        self._menu_action(logs_menu, "Start New Test Session", None,
+                          self.start_new_test_session, "Archiveer en start een nieuwe testsessie.")
+        self._menu_action(logs_menu, "Clear Session Logs", None,
+                          self.clear_session_logs, "Archiveer alle sessielogs.")
+        self._menu_action(logs_menu, "Clear Crash Logs", None,
+                          self.clear_crash_logs, "Archiveer alle crashlogs.")
+        self._menu_action(logs_menu, "Clear Diagnostics", None,
+                          self.clear_diagnostics, "Archiveer diagnostische rapporten.")
+        self._menu_action(logs_menu, "Clear All RC Logs", None,
+                          self.clear_all_rc_logs, "Archiveer alle RC-logs en rapporten.")
+        logs_menu.addSeparator()
+        self._menu_action(logs_menu, "Permanently delete archived logs", None,
+                          self.permanently_delete_archived_logs,
+                          "Verwijder gearchiveerde logs definitief na bevestiging.")
+        self._menu_action(developer_menu, "Open Development Folder", None,
+                          self.open_development_directory,
+                          "Open de gegenereerde RC-ontwikkeldocumentatie.")
+        self._menu_action(developer_menu, "Export Diagnostics ZIP", None,
+                          self.export_diagnostic_report,
+                          "Maak een ZIP met logs, crashlogs en systeeminformatie.")
+        developer_menu.addSeparator()
+        self._menu_action(developer_menu, "RC Status", None, self.show_rc_status,
+                          "Open de actuele RC-status.")
+        self._menu_action(developer_menu, "Open Bugs", None, self.show_open_bugs,
+                          "Open het centrale bugregister.")
+        self._menu_action(developer_menu, "Performance", None, self.show_performance,
+                          "Open de geregistreerde performance-informatie.")
+        self._menu_action(developer_menu, "Build Information", None,
+                          self.show_build_information, "Toon build- en runtime-informatie.")
+        self._menu_action(developer_menu, "Git Information", None,
+                          self.show_git_information, "Toon actuele Git-informatie.")
+        debug = debug_diagnostics()
+        self.action_debug_logging = QAction("Debug Logging Aan/Uit", self)
+        self.action_debug_logging.setCheckable(True)
+        self.action_debug_logging.setChecked(debug.enabled if debug else False)
+        self.action_debug_logging.setEnabled(debug.rc_mode if debug else False)
+        self.action_debug_logging.triggered.connect(self.toggle_debug_logging)
+        developer_menu.addSeparator()
+        developer_menu.addAction(self.action_debug_logging)
 
     def _menu_action(self, menu, text, shortcut, callback, description):
         action = QAction(text, self)
@@ -365,6 +474,7 @@ class MainWindow(QMainWindow):
         return action
 
     def open_import_wizard(self, source=None):
+        DeveloperDiagnosticsService.log("PROJECT", "Import", source=getattr(source, "value", source))
         output = self.context.project_root / "generated_databases"
         wizard = ImportWizard(self.context.asset_import, output, self, source)
         wizard.importCompleted.connect(self.assets_imported)
@@ -378,6 +488,8 @@ class MainWindow(QMainWindow):
         if hasattr(self, "asset_manager"):
             self.asset_manager.refresh()
         result = outcome.result
+        DeveloperDiagnosticsService.log("ASSETS", "Offline assets geladen", trucks=result.truck_count,
+                     trailers=result.trailer_count, templates=len(result.templates))
         self.set_status(f"Import voltooid: {result.truck_count} trucks, {result.trailer_count} trailers en {len(result.templates)} templates.")
 
     def open_asset_manager(self):
@@ -409,15 +521,19 @@ class MainWindow(QMainWindow):
             self.rescan_assets()
 
     def open_project(self):
+        DeveloperDiagnosticsService.log("PROJECT", "Project geopend aangevraagd")
         self.set_status("Project openen wordt in de project-serializerstap toegevoegd.")
 
     def save_project_as(self):
+        DeveloperDiagnosticsService.log("PROJECT", "Opslaan als")
         self.save_project()
 
     def export_project(self):
+        DeveloperDiagnosticsService.log("PROJECT", "Export")
         self.save_project()
 
     def export_image(self):
+        DeveloperDiagnosticsService.log("PROJECT", "Export", type="image")
         self.set_status("Afbeeldingsexport wordt via de ExportEngine voorbereid.")
 
     def test_mod(self):
@@ -441,6 +557,8 @@ class MainWindow(QMainWindow):
 
     def set_active_game(self, game):
         self.active_game = game
+        if game:
+            DeveloperDiagnosticsService.log("GAME", f"{game} geselecteerd")
         if hasattr(self, "asset_browser"):
             self.asset_browser.set_game(game)
             if not game:
@@ -474,6 +592,7 @@ class MainWindow(QMainWindow):
                 f"{len(report.pending)} vereist bevestiging."
             )
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Templatebibliotheek koppelen mislukt", error=error)
             UserErrorDialog("Templatebibliotheek koppelen mislukt", error,
                             diagnostic_report(self.context), Path(directory), self).exec()
 
@@ -496,6 +615,7 @@ class MainWindow(QMainWindow):
             report = operation(source); self.context.catalog.reload(); self.asset_browser.refresh(); self.dashboard.refresh()
             self.set_status(f"Carsmaniac: {report.templates} templates, {len(report.exact)} exact, {len(report.confirmation_required)} bevestiging vereist, {len(report.duplicates)} duplicaten.")
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Template Pack importeren mislukt", error=error)
             UserErrorDialog("Template Pack importeren mislukt", error, diagnostic_report(self.context), Path(source).parent, self).exec()
 
     def add_paintjob_packer(self):
@@ -521,6 +641,7 @@ class MainWindow(QMainWindow):
             report=operation(source); self.context.catalog.add_extension_directory(self.context.paintjob_packer_provider.output_root / "database"); self.asset_browser.refresh(); self.dashboard.refresh()
             self.set_status(f"Paint Job Packer: {report.vehicles} voertuigen, {report.paintjobs} paintjobs; bronvermelding opgeslagen.")
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Paint Job Packer koppelen mislukt", error=error)
             UserErrorDialog("Paint Job Packer koppelen mislukt",error,diagnostic_report(self.context),Path(source).parent,self).exec()
 
     def import_loose_template(self, vehicle_id):
@@ -534,6 +655,7 @@ class MainWindow(QMainWindow):
             self.asset_browser.refresh()
             self.set_status(f"Template handmatig gekoppeld aan {vehicle_id}.")
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Template koppelen mislukt", error=error)
             UserErrorDialog("Template koppelen mislukt", error,
                             diagnostic_report(self.context), Path(filename).parent, self).exec()
 
@@ -573,6 +695,134 @@ class MainWindow(QMainWindow):
         QMessageBox.information(
             self, "TruckForge Studio Diagnostiek", diagnostic_report(self.context)
         )
+
+    def open_log_directory(self):
+        debug = debug_diagnostics()
+        if debug is None:
+            self.set_status("Debug logging is niet geïnitialiseerd.")
+            return
+        debug.log_dir.mkdir(parents=True, exist_ok=True)
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(debug.log_dir)))
+        DeveloperDiagnosticsService.log("SESSION", "Logmap geopend")
+
+    def open_development_directory(self):
+        directory = self.context.project_root / "docs" / "development"
+        directory.mkdir(parents=True, exist_ok=True)
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(directory)))
+        DeveloperDiagnosticsService.log("SESSION", "Development folder geopend")
+
+    def open_crash_reports(self):
+        self.open_log_directory()
+
+    def open_diagnostics_directory(self):
+        debug = debug_diagnostics()
+        if debug is None:
+            return
+        debug.reports_dir.mkdir(parents=True, exist_ok=True)
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(debug.reports_dir)))
+
+    def archive_current_session(self):
+        self._run_log_operation("archive_current_session", "Huidige sessie gearchiveerd")
+
+    def start_new_test_session(self):
+        self._run_log_operation("start_new_test_session", "Nieuwe testsessie gestart")
+
+    def clear_session_logs(self):
+        self._run_log_operation("clear_session_logs", "Sessielogs veilig gearchiveerd")
+
+    def clear_crash_logs(self):
+        self._run_log_operation("clear_crash_logs", "Crashlogs veilig gearchiveerd")
+
+    def clear_diagnostics(self):
+        self._run_log_operation("clear_diagnostics", "Diagnostiek veilig gearchiveerd")
+
+    def clear_all_rc_logs(self):
+        self._run_log_operation("clear_all_rc_logs", "Alle RC-logs veilig gearchiveerd")
+
+    def _run_log_operation(self, method_name, completed_message):
+        debug = debug_diagnostics()
+        if debug is None:
+            self.set_status("RC-diagnostiek is niet geïnitialiseerd.")
+            return
+        destination = getattr(debug, method_name)()
+        if destination is None:
+            self.set_status("Geen bestanden om te archiveren.")
+            return
+        self.set_status(f"{completed_message}: {destination}")
+
+    def permanently_delete_archived_logs(self):
+        debug = debug_diagnostics()
+        if debug is None:
+            return
+        answer = QMessageBox.question(
+            self,
+            "Gearchiveerde logs definitief verwijderen",
+            "Alle bestanden onder logs/archive worden definitief verwijderd. "
+            "Dit kan niet ongedaan worden gemaakt. Doorgaan?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        removed = debug.permanently_delete_archived_logs()
+        self.set_status(
+            "Gearchiveerde logs definitief verwijderd."
+            if removed else "Geen gearchiveerde logs gevonden."
+        )
+
+    def show_rc_status(self):
+        self._open_development_file("codex_status.md")
+
+    def show_open_bugs(self):
+        self._open_development_file("BUGS.md")
+
+    def show_performance(self):
+        self._open_development_file("performance.md")
+
+    def show_build_information(self):
+        debug = debug_diagnostics()
+        if debug is None:
+            return
+        details = debug.build_information()
+        QMessageBox.information(
+            self, "Build Information",
+            "\n".join(f"{key}: {value}" for key, value in details.items()),
+        )
+
+    def show_git_information(self):
+        debug = debug_diagnostics()
+        if debug is None:
+            return
+        details = debug.git_information()
+        QMessageBox.information(
+            self, "Git Information",
+            "\n".join(f"{key}: {value}" for key, value in details.items()),
+        )
+
+    def _open_development_file(self, filename):
+        path = self.context.project_root / "docs" / "development" / filename
+        if not path.is_file():
+            self.set_status(f"Diagnostisch bestand ontbreekt: {filename}")
+            return
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
+
+    def export_diagnostic_report(self):
+        debug = debug_diagnostics()
+        if debug is None:
+            self.set_status("Debug logging is niet geïnitialiseerd.")
+            return
+        path = debug.export_report()
+        self.set_status(f"Diagnostisch rapport opgeslagen: {path}")
+        QMessageBox.information(self, "Diagnostisch rapport", f"Rapport opgeslagen:\n{path}")
+
+    def toggle_debug_logging(self, enabled):
+        debug = debug_diagnostics()
+        if debug is None:
+            self.action_debug_logging.setChecked(False)
+            self.set_status("Debug logging is niet geïnitialiseerd.")
+            return
+        debug.set_enabled(enabled)
+        self.set_status("Debug logging aan." if enabled else "Debug logging uit.")
     # =====================================================
     # Nieuwe ETS2 Skin
     # =====================================================
@@ -603,27 +853,37 @@ class MainWindow(QMainWindow):
             f"Nieuw project: {truck.name}"
         )
 
-        print("=" * 50)
-
-        print("ETS2 PROJECT")
-
-        print("=" * 50)
-
-        print("Truck      :", truck.name)
-
-        print("Merk       :", truck.manufacturer)
-
-        print("Canvas     :", truck.canvas_width,
-              "x",
-              truck.canvas_height)
-
-        print("Template   :", truck.uv_template)
-
-        print("=" * 50)
+        DeveloperDiagnosticsService.log(
+            "PROJECT", "Nieuw project", truck=truck.name,
+            manufacturer=truck.manufacturer,
+            canvas=f"{truck.canvas_width}x{truck.canvas_height}",
+            template=truck.uv_template,
+        )
 
     # =====================================================
     # Open Afbeelding
     # =====================================================
+
+    def new_layer(self):
+        if self.canvas is None:
+            return
+        project = self.context.project.current or self.context.project.create()
+        width, height = project.metadata.get("canvas_size", (1024, 1024))
+        number = 1 + sum(
+            layer.metadata.get("role") == "paint" for layer in project.layers.all()
+        )
+        layer = LayerFactory.blank(width, height, f"Laag {number}")
+        if self.canvas.project is not project:
+            self.canvas.set_project(project)
+        project.layers.add_atomic(
+            layer, self.context.history, self.context.selection, select=True
+        )
+        self.context.project.modified()
+        self.canvas.refresh()
+        self.refresh_ui()
+        if hasattr(self, "workspace_stack"):
+            self.workspace_stack.setCurrentWidget(self.canvas)
+        self.set_status(f"{layer.name} toegevoegd.")
 
     def open_image(self):
 
@@ -646,7 +906,7 @@ class MainWindow(QMainWindow):
             return
 
         try:
-
+            DeveloperDiagnosticsService.log("PROJECT", "Import", type="image", path=filename)
             project, layer = self.context.editor_workflow.import_image(filename)
             self.canvas.set_project(project)
             self.canvas.refresh()
@@ -658,7 +918,7 @@ class MainWindow(QMainWindow):
             )
 
         except Exception as e:
-
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Afbeelding importeren mislukt", error=e)
             self.set_status(
                 str(e)
             )
@@ -673,12 +933,14 @@ class MainWindow(QMainWindow):
             self.set_status("Selecteer eerst een truck of trailer.")
             return
         try:
+            DeveloperDiagnosticsService.log("PROJECT", "Opslaan", project=project.name)
             result = self.context.save_service.save(project)
             message = f"Project en SCS opgeslagen: {result.export.archive}"
             if result.installed_mod:
                 message += f" | Auto Export: {result.installed_mod}"
             self.set_status(message)
         except Exception as error:
+            DeveloperDiagnosticsService.log("EXCEPTIONS", "Opslaan of exporteren mislukt", error=error)
             self.set_status(f"Opslaan mislukt: {error}")
             UserErrorDialog(
                 "Opslaan of exporteren mislukt", error,
@@ -691,77 +953,17 @@ class MainWindow(QMainWindow):
     # =====================================================
 
     def create_layout(self):
-
-        # -------------------------------------------------
-        # Central Widget
-        # -------------------------------------------------
-
-        central = QWidget()
-
-        self.setCentralWidget(
-            central
-        )
-
-        main_layout = QHBoxLayout()
-
-        main_layout.setContentsMargins(
-            0,
-            0,
-            0,
-            0,
-        )
-
-        main_layout.setSpacing(0)
-
-        central.setLayout(
-            main_layout
-        )
-
-        # -------------------------------------------------
-        # Midden
-        # -------------------------------------------------
-
-        center = QWidget()
-
-        center_layout = QVBoxLayout()
-
-        center_layout.setContentsMargins(
-            0,
-            0,
-            0,
-            0,
-        )
-
-        center_layout.setSpacing(0)
-
-        center.setLayout(
-            center_layout
-        )
-
-        # -------------------------------------------------
-        # Toolbar
-        # -------------------------------------------------
-
         self.toolbar = ToolBar()
-
-        self.toolbar.toolChanged.connect(
-            self.tool_changed
-        )
+        self.toolbar.toolChanged.connect(self.tool_changed)
         self.toolbar.descriptionChanged.connect(
             lambda description: self.set_status(description or "Klaar")
         )
         self.toolbar.gameChanged.connect(self.set_active_game)
-
-        center_layout.addWidget(
-            self.toolbar
-        )
-
-        # -------------------------------------------------
-        # Canvas
-        # -------------------------------------------------
-
         self.canvas = Canvas(self.context)
         self.canvas.layerChanged.connect(lambda layer: self.refresh_layers())
+
+        # Kept as a service-facing compatibility widget during the migration;
+        # it is no longer part of the visible startup workflow.
         self.dashboard = Dashboard(self.context)
         self.dashboard.newProjectRequested.connect(self.new_skin)
         self.dashboard.openProjectRequested.connect(self.open_project)
@@ -770,46 +972,8 @@ class MainWindow(QMainWindow):
         self.dashboard.templateLibraryRequested.connect(self.add_template_library)
         self.dashboard.assetManagerRequested.connect(self.open_asset_manager)
         self.workspace_stack = QStackedWidget()
-        self.workspace_stack.addWidget(self.dashboard)
         self.workspace_stack.addWidget(self.canvas)
-        self.workspace_stack.setCurrentWidget(self.dashboard)
-        center_layout.addWidget(self.workspace_stack, 1)
-
-        main_layout.addWidget(
-            center,
-            1,
-        )
-
-        # -------------------------------------------------
-        # Rechter Paneel
-        # -------------------------------------------------
-
-        right_panel = QWidget()
-
-        right_panel.setFixedWidth(
-            340
-        )
-
-        right_layout = QVBoxLayout()
-
-        right_layout.setContentsMargins(
-            8,
-            8,
-            8,
-            8,
-        )
-
-        right_layout.setSpacing(
-            8
-        )
-
-        right_panel.setLayout(
-            right_layout
-        )
-
-        # -------------------------------------------------
-        # Property Panel
-        # -------------------------------------------------
+        self.workspace_stack.setCurrentWidget(self.canvas)
 
         self.color_panel = ColorPanel(
             self.context.primary_color,
@@ -819,60 +983,54 @@ class MainWindow(QMainWindow):
         self.color_panel.primaryChanged.connect(self.set_primary_color)
         self.color_panel.secondaryChanged.connect(self.set_secondary_color)
         self.color_panel.brushSizeChanged.connect(self.set_brush_size)
-        right_layout.addWidget(self.color_panel)
-
-        self.property_panel = PropertyPanel()
-
-        right_layout.addWidget(
-            self.property_panel
+        self.context.tools.tools["color_picker"].colorPicked.connect(
+            lambda color, secondary: (
+                self.color_panel.set_secondary(color)
+                if secondary else self.color_panel.set_primary(color)
+            )
         )
-
-        # -------------------------------------------------
-        # Layer Panel
-        # -------------------------------------------------
-
+        self.property_panel = PropertyPanel()
         self.layer_panel = LayerPanel()
         self.layer_panel.descriptionChanged.connect(
             lambda description: self.set_status(description or "Klaar")
         )
 
-        right_layout.addWidget(
+        self.studio_shell = StudioShell(
+            self.toolbar,
+            self.workspace_stack,
+            self.property_panel,
             self.layer_panel,
-            1,
+            color_panel=self.color_panel,
+        )
+        context_bar = self.studio_shell.context_bar
+        context_bar.zoomInRequested.connect(self.canvas.zoom_in)
+        context_bar.zoomOutRequested.connect(self.canvas.zoom_out)
+        context_bar.fitRequested.connect(self.canvas.fit_project)
+        context_bar.actualSizeRequested.connect(self.canvas.reset_zoom)
+        self.toolbar.toolChanged.connect(context_bar.set_tool)
+        self.canvas.viewport.zoomChanged.connect(self.status.set_zoom)
+        self.canvas.viewport.cursorPositionChanged.connect(self.status.set_coordinates)
+        self.setCentralWidget(self.studio_shell)
+
+        self.canvas.selection_manager.selectionChanged.connect(self.update_property_panel)
+        self.canvas.selection_manager.selectionChanged.connect(self.refresh_layers)
+        self.canvas.selection_manager.selectionChanged.connect(
+            lambda: self.status.set_selection_count(self.context.selection.count)
         )
 
-        main_layout.addWidget(
-            right_panel
-        )
-
-        # -------------------------------------------------
-        # Signals
-        # -------------------------------------------------
-
-        if hasattr(
-            self.canvas,
-            "selection_manager",
-        ):
-
-            self.canvas.selection_manager.selectionChanged.connect(
-                self.update_property_panel
-            )
-
-        if hasattr(
-            self.layer_panel,
-            "layerSelected",
-        ):
-
-            self.layer_panel.layerSelected.connect(
-                self.select_layer_from_panel
-            )
+        self.layer_panel.layersSelected.connect(self.select_layers_from_panel)
 
         self.layer_panel.visibilityChanged.connect(self.set_layer_visibility)
-        self.layer_panel.addRequested.connect(self.open_image)
+        self.layer_panel.lockChanged.connect(self.set_layer_lock)
+        self.layer_panel.addRequested.connect(self.new_layer)
         self.layer_panel.deleteRequested.connect(self.delete_layer)
         self.layer_panel.duplicateRequested.connect(self.duplicate_layer)
         self.layer_panel.moveUpRequested.connect(self.move_layer_up)
         self.layer_panel.moveDownRequested.connect(self.move_layer_down)
+        self.layer_panel.renameRequested.connect(self.rename_layer)
+        self.layer_panel.orderRequested.connect(self.reorder_layers)
+        self.property_panel.opacityChanged.connect(self.set_layer_opacity)
+        self.property_panel.blendModeChanged.connect(self.set_layer_blend_mode)
     # =====================================================
     # Tool Changed
     # =====================================================
@@ -920,6 +1078,11 @@ class MainWindow(QMainWindow):
         self.canvas.tools.set_tool(
             tool
         )
+        labels = {
+            "move": "Verplaatsen", "selection": "Selecteren", "paint": "Penseel",
+            "eraser": "Gum", "fill": "Vullen",
+        }
+        self.status.set_tool(labels.get(tool, tool.title()))
 
         self.set_status(
             f"Gereedschap: {tool}"
@@ -946,7 +1109,7 @@ class MainWindow(QMainWindow):
         if self.property_panel is None:
             return
 
-        item = self.canvas.selected_item()
+        item = self.canvas.active_layer()
 
         self.property_panel.set_item(
             item
@@ -968,7 +1131,10 @@ class MainWindow(QMainWindow):
             item
         )
 
-        self.update_property_panel()
+    def select_layers_from_panel(self, layers):
+        if self.canvas is None:
+            return
+        self.canvas.select_layers(layers, self.layer_panel.current_layer())
     # =====================================================
     # Refresh UI
     # =====================================================
@@ -1001,44 +1167,118 @@ class MainWindow(QMainWindow):
 
         self.layer_panel.set_layers(
             self.canvas.project.layers.all(),
-            self.canvas.selected_layer(),
+            self.canvas.selected_layers(),
         )
 
     def set_layer_visibility(self, layer, visible):
-        layer.visible = visible
+        if self.canvas.project.layers.set_visibility_atomic(
+            self._object_layers(layer), visible,
+            self.context.history, self.context.selection,
+        ):
+            self._finish_layer_edit("Zichtbaarheid gewijzigd")
+
+    def set_layer_lock(self, layer, locked):
+        if self.canvas.project.layers.set_locked_atomic(
+            self._object_layers(layer), locked,
+            self.context.history, self.context.selection,
+        ):
+            self._finish_layer_edit("Vergrendeling gewijzigd")
+
+    def rename_layer(self, layer, name):
+        if self.canvas.project.layers.rename_atomic(
+            layer, name, self.context.history, self.context.selection
+        ):
+            self._finish_layer_edit("Laag hernoemd")
+
+    def reorder_layers(self, ordered_layers):
+        if self.canvas.project.layers.reorder_atomic(
+            ordered_layers, self.context.history, self.context.selection
+        ):
+            self._finish_layer_edit("Lagen herschikt")
+
+    def set_layer_opacity(self, value):
+        if self.canvas.project.layers.set_opacity_atomic(
+            self.canvas.selected_layers(), value,
+            self.context.history, self.context.selection,
+        ):
+            self._finish_layer_edit("Dekking gewijzigd")
+
+    def set_layer_blend_mode(self, mode):
+        if self.canvas.project.layers.set_blend_mode_atomic(
+            self.canvas.selected_layers(), mode,
+            self.context.history, self.context.selection,
+        ):
+            self._finish_layer_edit("Overvloeimodus gewijzigd")
+
+    def _finish_layer_edit(self, status):
+        self.canvas.project.modified = True
         self.canvas.refresh()
-        self.refresh_layers()
+        self.refresh_ui()
+        self.set_status(status)
 
     def delete_layer(self, layer):
-        self.canvas.remove_layer(layer)
-        self.refresh_ui()
+        layers = self._object_layers(layer)
+        if self.context.clipboard.delete(self.canvas.project.layers, layers):
+            self._finish_object_operation("Lagen verwijderd")
 
     def duplicate_layer(self, layer):
-        filename = getattr(layer, "filename", None)
-        if not filename:
-            return
-        duplicate = self.canvas.load_image(filename)
-        duplicate.name = f"{layer.name} kopie"
-        duplicate.position = layer.position + type(layer.position)(12, 12)
-        duplicate.rotation = layer.rotation
-        duplicate.scale_x = layer.scale_x
-        duplicate.scale_y = layer.scale_y
-        duplicate.opacity = layer.opacity
+        layers = self._object_layers(layer)
+        if self.context.clipboard.duplicate(self.canvas.project.layers, layers):
+            self._finish_object_operation("Lagen gedupliceerd")
+
+    def copy_layers(self):
+        count = self.context.clipboard.copy(self.canvas.selected_layers())
+        if count:
+            self.set_status(f"{count} {'laag' if count == 1 else 'lagen'} gekopieerd")
+
+    def cut_layers(self):
+        layers = self.canvas.selected_layers()
+        if self.context.clipboard.cut(self.canvas.project.layers, layers):
+            self._finish_object_operation("Lagen geknipt")
+
+    def paste_layers(self):
+        if self.context.clipboard.paste(self.canvas.project.layers):
+            self._finish_object_operation("Lagen geplakt")
+
+    def paste_layers_in_place(self):
+        if self.context.clipboard.paste(self.canvas.project.layers, in_place=True):
+            self._finish_object_operation("Lagen op oorspronkelijke positie geplakt")
+
+    def duplicate_selected_layers(self):
+        layers = self.canvas.selected_layers()
+        if self.context.clipboard.duplicate(self.canvas.project.layers, layers):
+            self._finish_object_operation("Lagen gedupliceerd")
+
+    def delete_selected_layers(self):
+        layers = self.canvas.selected_layers()
+        if self.context.clipboard.delete(self.canvas.project.layers, layers):
+            self._finish_object_operation("Lagen verwijderd")
+
+    def _object_layers(self, requested=None):
+        selected = self.canvas.selected_layers()
+        if requested is not None and any(layer is requested for layer in selected):
+            return selected
+        return (requested,) if requested is not None else selected
+
+    def _finish_object_operation(self, status):
+        self.canvas.project.modified = True
         self.canvas.refresh()
-        self.canvas.select_item(duplicate)
         self.refresh_ui()
+        self.set_status(status)
 
     def move_layer_up(self, layer):
-        self.canvas.project.layers.move_up(layer)
-        self.canvas.refresh()
-        self.canvas.select_item(layer)
-        self.refresh_layers()
+        if self.canvas.project.layers.move_atomic(
+            self._object_layers(layer), 1,
+            self.context.history, self.context.selection,
+        ):
+            self._finish_layer_edit("Lagen omhoog verplaatst")
 
     def move_layer_down(self, layer):
-        self.canvas.project.layers.move_down(layer)
-        self.canvas.refresh()
-        self.canvas.select_item(layer)
-        self.refresh_layers()
+        if self.canvas.project.layers.move_atomic(
+            self._object_layers(layer), -1,
+            self.context.history, self.context.selection,
+        ):
+            self._finish_layer_edit("Lagen omlaag verplaatst")
 
     # =====================================================
     # Canvas Helpers
@@ -1054,8 +1294,7 @@ class MainWindow(QMainWindow):
     # -----------------------------------------------------
 
     def has_selection(self):
-
-        return self.selected_item() is not None
+        return bool(self.canvas and self.canvas.selected_layers())
 
     # -----------------------------------------------------
 
@@ -1239,62 +1478,21 @@ class MainWindow(QMainWindow):
     # =====================================================
 
     def apply_theme(self):
-        stylesheet = self.brand.stylesheet()
-        if stylesheet:
-            self.setStyleSheet(stylesheet)
-            return
-
-        self.setStyleSheet("""
-
-        QMainWindow{
-
-            background:#1b1b1b;
-
-        }
-
-        QWidget{
-
-            background:#232323;
-
-            color:white;
-
-            font-size:10pt;
-
-        }
-
-        QMenuBar{
-
-            background:#2b2b2b;
-
-        }
-
-        QMenuBar::item{
-
-            padding:6px 12px;
-
-        }
-
-        QMenu{
-
-            background:#2b2b2b;
-
-        }
-
-        QStatusBar{
-
-            background:#2b2b2b;
-
-        }
-
-        """)
+        self.setStyleSheet(studio_stylesheet())
     def undo(self):
         command = self.context.history.undo()
         if command:
-            self.canvas.update_handles(); self.update_property_panel()
+            if getattr(command, "requires_render", False):
+                self.canvas.refresh(); self.refresh_ui()
+            else:
+                self.canvas.update_handles(); self.update_property_panel(); self.refresh_layers()
             self.set_status(f"Ongedaan gemaakt: {command.description}")
 
     def redo(self):
         command = self.context.history.redo()
         if command:
-            self.canvas.update_handles(); self.update_property_panel()
+            if getattr(command, "requires_render", False):
+                self.canvas.refresh(); self.refresh_ui()
+            else:
+                self.canvas.update_handles(); self.update_property_panel(); self.refresh_layers()
             self.set_status(f"Opnieuw uitgevoerd: {command.description}")

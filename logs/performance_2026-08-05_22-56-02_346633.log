@@ -1,0 +1,15 @@
+--------------------------------------
+TruckForge Studio
+Session ID: 3aad52cd-9ff4-4142-af93-1fcb6e5a9f0b
+Datum: 2026-08-05 22:56:02
+Versie: 1.1.0
+Build: 20260804.5
+Commit: c82a18a
+Branch: feature/ui-redesign-v2
+Truck: None
+Template: None
+Gebruiker: merce
+RC_MODE: 1
+--------------------------------------
+2026-08-05 22:56:07.795 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.64 layers=0
+2026-08-05 22:56:07.800 | INFO     | [PERFORMANCE] Renderduur | milliseconds=3.35 layers=1

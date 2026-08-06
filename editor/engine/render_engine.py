@@ -8,9 +8,34 @@ Version : 3.0.0
 ========================================================
 """
 
+from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QGraphicsPixmapItem
+from time import perf_counter
 
 from editor.layers.types import LayerType
+from app.developer_diagnostics import DeveloperDiagnosticsService
+
+
+BLEND_MODES = {
+    "normal": QPainter.CompositionMode.CompositionMode_SourceOver,
+    "multiply": QPainter.CompositionMode.CompositionMode_Multiply,
+    "screen": QPainter.CompositionMode.CompositionMode_Screen,
+    "overlay": QPainter.CompositionMode.CompositionMode_Overlay,
+}
+
+
+class BlendPixmapItem(QGraphicsPixmapItem):
+    def __init__(self, pixmap, blend_mode="normal"):
+        super().__init__(pixmap)
+        self.blend_mode = blend_mode
+
+    def paint(self, painter, option, widget=None):
+        painter.save()
+        painter.setCompositionMode(BLEND_MODES.get(
+            self.blend_mode, QPainter.CompositionMode.CompositionMode_SourceOver
+        ))
+        super().paint(painter, option, widget)
+        painter.restore()
 
 
 class RenderEngine:
@@ -28,13 +53,21 @@ class RenderEngine:
     # =====================================================
 
     def render(self, project):
+        started = perf_counter()
+        self.clear()
+        # A project can have been rendered by a previous canvas/scene.  None
+        # of those items belong to this freshly rendered scene.
         for layer in project.layers.layers:
             layer.graphics_item = None
-        self.clear()
 
         for layer in project.layers.layers:
 
             self.render_layer(layer)
+        DeveloperDiagnosticsService.log(
+            "PERFORMANCE", "Renderduur",
+            milliseconds=round((perf_counter() - started) * 1000, 2),
+            layers=project.layers.count(),
+        )
 
     # =====================================================
     # Layer
@@ -80,7 +113,13 @@ class RenderEngine:
     # =====================================================
 
     def clear(self):
-
+        # QGraphicsScene owns its items.  clear() destroys their C++ objects,
+        # so detach every layer first; keeping the Python wrapper on a layer
+        # would leave a dangling libshiboken object behind.
+        for item in self.scene.items():
+            layer = item.data(0)
+            if layer is not None and getattr(layer, "graphics_item", None) is item:
+                layer.graphics_item = None
         self.scene.clear()
         
     # =====================================================
@@ -116,7 +155,8 @@ class RenderEngine:
     def _render_pixmap(self, layer):
         if layer.pixmap.isNull():
             return
-        item = QGraphicsPixmapItem(layer.pixmap)
+        item = BlendPixmapItem(layer.pixmap, getattr(layer, "blend_mode", "normal"))
+        item.setTransformOriginPoint(item.boundingRect().center())
         item.setPos(layer.position)
         item.setRotation(layer.rotation)
         from PySide6.QtGui import QTransform

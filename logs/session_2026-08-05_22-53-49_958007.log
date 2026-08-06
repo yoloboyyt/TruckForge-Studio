@@ -1,0 +1,71 @@
+--------------------------------------
+TruckForge Studio
+Session ID: 90a03fad-1c5a-4d2d-b68d-68ca8e0f8017
+Datum: 2026-08-05 22:53:49
+Versie: 1.1.0
+Build: 20260804.5
+Commit: c82a18a
+Branch: feature/ui-redesign-v2
+Truck: None
+Template: None
+Gebruiker: merce
+RC_MODE: 1
+--------------------------------------
+2026-08-05 22:53:51.390 | INFO     | ================================================== APPLICATION ==================================================
+2026-08-05 22:53:51.390 | INFO     | date=2026-08-05
+2026-08-05 22:53:51.390 | INFO     | time=22:53:49
+2026-08-05 22:53:51.391 | INFO     | version=1.1.0
+2026-08-05 22:53:51.391 | INFO     | build=20260804.5
+2026-08-05 22:53:51.391 | INFO     | git_commit=c82a18a
+2026-08-05 22:53:51.391 | INFO     | python=3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+2026-08-05 22:53:51.392 | INFO     | python_executable=C:\Users\merce\AppData\Local\Python\pythoncore-3.14-64\python.exe
+2026-08-05 22:53:51.392 | INFO     | pyside6=6.11.1
+2026-08-05 22:53:51.392 | INFO     | qt=6.11.1
+2026-08-05 22:53:51.392 | INFO     | windows=Windows-11-10.0.26200-SP0
+2026-08-05 22:53:51.392 | INFO     | cpu=AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD
+2026-08-05 22:53:51.392 | INFO     | ram=7.2 GiB
+2026-08-05 22:53:51.392 | INFO     | gpu=niet beschikbaar
+2026-08-05 22:53:51.392 | INFO     | working_directory=C:\WINDOWS\system32
+2026-08-05 22:53:51.392 | INFO     | config_location=C:\Users\merce\Documents\TruckForge Studio\settings.json
+2026-08-05 22:53:51.392 | INFO     | session_id=90a03fad-1c5a-4d2d-b68d-68ca8e0f8017
+2026-08-05 22:53:51.392 | INFO     | [SESSION] Application Started
+2026-08-05 22:53:54.515 | INFO     | [CANVAS] Refresh() | layers=0
+2026-08-05 22:53:54.516 | INFO     | [CANVAS] Scene.clear() | item_count=0
+2026-08-05 22:53:54.516 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.62 layers=0
+2026-08-05 22:53:54.516 | INFO     | [CANVAS] Update Handles()
+2026-08-05 22:53:54.516 | INFO     | [HANDLES] Handle update | count=0
+2026-08-05 22:53:54.518 | INFO     | [LAYERS] Layer toegevoegd | layer='Laag 1'
+2026-08-05 22:53:54.518 | INFO     | [LAYERS] Layer toegevoegd | layer='Laag 1'
+2026-08-05 22:53:54.518 | INFO     | [CANVAS] Refresh() | layers=1
+2026-08-05 22:53:54.518 | INFO     | [CANVAS] Scene.clear() | item_count=0
+2026-08-05 22:53:54.521 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsPixmapItem'
+2026-08-05 22:53:54.521 | INFO     | [PERFORMANCE] Renderduur | milliseconds=2.59 layers=1
+2026-08-05 22:53:54.521 | INFO     | [CANVAS] Update Handles()
+2026-08-05 22:53:54.521 | INFO     | [HANDLES] Handle update | count=0
+2026-08-05 22:53:54.521 | INFO     | [LAYERS] Layer geselecteerd | layer='Laag 1'
+2026-08-05 22:53:54.521 | INFO     | [CANVAS] Update Handles()
+2026-08-05 22:53:54.521 | INFO     | [HANDLES] Handle update | count=1
+2026-08-05 22:53:54.522 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsRectItem'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.523 | INFO     | [HANDLES] Nieuwe handle | handle='TOP_LEFT'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.523 | INFO     | [HANDLES] Nieuwe handle | handle='TOP'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.523 | INFO     | [HANDLES] Nieuwe handle | handle='TOP_RIGHT'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.523 | INFO     | [HANDLES] Nieuwe handle | handle='RIGHT'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.523 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM_RIGHT'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.523 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM'
+2026-08-05 22:53:54.523 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.524 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM_LEFT'
+2026-08-05 22:53:54.524 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 22:53:54.524 | INFO     | [HANDLES] Nieuwe handle | handle='LEFT'
+2026-08-05 22:53:54.524 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsLineItem'
+2026-08-05 22:53:54.525 | INFO     | [CANVAS] Scene.addItem() | item_type='RotateHandle'
+2026-08-05 22:53:54.525 | INFO     | [HANDLES] Handle zichtbaar | count=9
+2026-08-05 22:53:54.534 | INFO     | [CANVAS] Canvas Resize | width=1024.0 height=1024.0
+2026-08-05 22:53:59.079 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 22:53:59.614 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 22:54:00.107 | INFO     | [SESSION] Application Stopped

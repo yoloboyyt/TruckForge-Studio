@@ -1,0 +1,201 @@
+--------------------------------------
+TruckForge Studio
+Session ID: fa256c8e-95b0-4a98-a2a8-85824c8bcae4
+Datum: 2026-08-05 23:25:09
+Versie: 1.1.0
+Build: 20260804.5
+Commit: c82a18a
+Branch: feature/ui-redesign-v2
+Truck: None
+Template: None
+Gebruiker: merce
+RC_MODE: 1
+--------------------------------------
+2026-08-05 23:25:11.076 | INFO     | ================================================== APPLICATION ==================================================
+2026-08-05 23:25:11.076 | INFO     | date=2026-08-05
+2026-08-05 23:25:11.076 | INFO     | time=23:25:09
+2026-08-05 23:25:11.076 | INFO     | version=1.1.0
+2026-08-05 23:25:11.077 | INFO     | build=20260804.5
+2026-08-05 23:25:11.077 | INFO     | git_commit=c82a18a
+2026-08-05 23:25:11.077 | INFO     | python=3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+2026-08-05 23:25:11.077 | INFO     | python_executable=C:\Users\merce\AppData\Local\Python\pythoncore-3.14-64\python.exe
+2026-08-05 23:25:11.077 | INFO     | pyside6=6.11.1
+2026-08-05 23:25:11.077 | INFO     | qt=6.11.1
+2026-08-05 23:25:11.077 | INFO     | windows=Windows-11-10.0.26200-SP0
+2026-08-05 23:25:11.077 | INFO     | cpu=AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD
+2026-08-05 23:25:11.077 | INFO     | ram=7.2 GiB
+2026-08-05 23:25:11.077 | INFO     | gpu=niet beschikbaar
+2026-08-05 23:25:11.077 | INFO     | working_directory=C:\WINDOWS\system32
+2026-08-05 23:25:11.077 | INFO     | config_location=C:\Users\merce\Documents\TruckForge Studio\settings.json
+2026-08-05 23:25:11.077 | INFO     | session_id=fa256c8e-95b0-4a98-a2a8-85824c8bcae4
+2026-08-05 23:25:11.077 | INFO     | [SESSION] Application Started
+2026-08-05 23:25:14.239 | WARNING  | [WARNINGS] UI Freeze vermoed | seconds=5.2
+2026-08-05 23:25:14.314 | INFO     | [CANVAS] Refresh() | layers=0
+2026-08-05 23:25:14.314 | INFO     | [CANVAS] Scene.clear() | item_count=0
+2026-08-05 23:25:14.314 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.46 layers=0
+2026-08-05 23:25:14.315 | INFO     | [CANVAS] Update Handles()
+2026-08-05 23:25:14.316 | INFO     | [HANDLES] Handle update | count=0
+2026-08-05 23:25:14.318 | INFO     | [LAYERS] Layer toegevoegd | layer='Laag 1'
+2026-08-05 23:25:14.318 | INFO     | [LAYERS] Layer toegevoegd | layer='Laag 1'
+2026-08-05 23:25:14.318 | INFO     | [CANVAS] Refresh() | layers=1
+2026-08-05 23:25:14.318 | INFO     | [CANVAS] Scene.clear() | item_count=0
+2026-08-05 23:25:14.321 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsPixmapItem'
+2026-08-05 23:25:14.321 | INFO     | [PERFORMANCE] Renderduur | milliseconds=2.54 layers=1
+2026-08-05 23:25:14.321 | INFO     | [CANVAS] Update Handles()
+2026-08-05 23:25:14.321 | INFO     | [HANDLES] Handle update | count=0
+2026-08-05 23:25:14.321 | INFO     | [LAYERS] Layer geselecteerd | layer='Laag 1'
+2026-08-05 23:25:14.322 | INFO     | [CANVAS] Update Handles()
+2026-08-05 23:25:14.322 | INFO     | [HANDLES] Handle update | count=1
+2026-08-05 23:25:14.322 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsRectItem'
+2026-08-05 23:25:14.323 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.324 | INFO     | [HANDLES] Nieuwe handle | handle='TOP_LEFT'
+2026-08-05 23:25:14.324 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.324 | INFO     | [HANDLES] Nieuwe handle | handle='TOP'
+2026-08-05 23:25:14.324 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.324 | INFO     | [HANDLES] Nieuwe handle | handle='TOP_RIGHT'
+2026-08-05 23:25:14.325 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.325 | INFO     | [HANDLES] Nieuwe handle | handle='RIGHT'
+2026-08-05 23:25:14.325 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.326 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM_RIGHT'
+2026-08-05 23:25:14.326 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.326 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM'
+2026-08-05 23:25:14.326 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.327 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM_LEFT'
+2026-08-05 23:25:14.327 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 23:25:14.327 | INFO     | [HANDLES] Nieuwe handle | handle='LEFT'
+2026-08-05 23:25:14.328 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsLineItem'
+2026-08-05 23:25:14.328 | INFO     | [CANVAS] Scene.addItem() | item_type='RotateHandle'
+2026-08-05 23:25:14.328 | INFO     | [HANDLES] Handle zichtbaar | count=9
+2026-08-05 23:25:14.353 | INFO     | [CANVAS] Canvas Resize | width=1024.0 height=1024.0
+2026-08-05 23:25:16.137 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:16.393 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:16.650 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:17.089 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:17.339 | INFO     | [MUIS] Mouse Move | widget='QWidget'
+2026-08-05 23:25:17.593 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:17.850 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:18.105 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:18.361 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:18.617 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:19.018 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:19.473 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:19.729 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:19.985 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:20.241 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:20.497 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:20.753 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:21.009 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:21.266 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:21.521 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:21.777 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:22.258 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:22.513 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:22.769 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:23.025 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:23.282 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:23.537 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:23.793 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:24.017 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.017 | INFO     | [MUIS] Mouse Wheel | widget='TFCard'
+2026-08-05 23:25:24.017 | INFO     | [MUIS] Mouse Wheel | widget='TFPanel'
+2026-08-05 23:25:24.017 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.017 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.017 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.018 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.018 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.050 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='TFCard'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='TFPanel'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.058 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.059 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.084 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.084 | INFO     | [MUIS] Mouse Wheel | widget='TFPanel'
+2026-08-05 23:25:24.084 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.084 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.084 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.085 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.085 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.145 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='TFLabel'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='TFCard'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='TFPanel'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.146 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.225 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='TFCard'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='TFPanel'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.226 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.305 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:24.313 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.314 | INFO     | [MUIS] Mouse Wheel | widget='TFLabel'
+2026-08-05 23:25:24.314 | INFO     | [MUIS] Mouse Wheel | widget='TFCard'
+2026-08-05 23:25:24.314 | INFO     | [MUIS] Mouse Wheel | widget='TFPanel'
+2026-08-05 23:25:24.314 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.315 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.315 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.315 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.315 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.633 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:24.689 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.689 | INFO     | [MUIS] Mouse Wheel | widget='LayerPanel'
+2026-08-05 23:25:24.689 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.689 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.689 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.689 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.721 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.721 | INFO     | [MUIS] Mouse Wheel | widget='LayerPanel'
+2026-08-05 23:25:24.721 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.722 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.722 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.722 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.761 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.761 | INFO     | [MUIS] Mouse Wheel | widget='LayerPanel'
+2026-08-05 23:25:24.761 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.761 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.761 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.762 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.784 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.785 | INFO     | [MUIS] Mouse Wheel | widget='LayerPanel'
+2026-08-05 23:25:24.785 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.785 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.785 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.785 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.809 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.809 | INFO     | [MUIS] Mouse Wheel | widget='LayerPanel'
+2026-08-05 23:25:24.810 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.810 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.810 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.810 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.849 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.849 | INFO     | [MUIS] Mouse Wheel | widget='LayerPanel'
+2026-08-05 23:25:24.850 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.850 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.850 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.850 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:24.883 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:24.929 | INFO     | [MUIS] Mouse Wheel | widget='QWindow'
+2026-08-05 23:25:24.929 | INFO     | [MUIS] Mouse Wheel | widget='PropertyPanel'
+2026-08-05 23:25:24.930 | INFO     | [MUIS] Mouse Wheel | widget='QSplitter'
+2026-08-05 23:25:24.930 | INFO     | [MUIS] Mouse Wheel | widget='InspectorDock'
+2026-08-05 23:25:24.930 | INFO     | [MUIS] Mouse Wheel | widget='StudioShell'
+2026-08-05 23:25:24.930 | INFO     | [MUIS] Mouse Wheel | widget='MainWindow'
+2026-08-05 23:25:25.137 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:25.505 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:25.785 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:26.041 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:26.337 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:26.593 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:26.994 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:27.250 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 23:25:28.434 | INFO     | [SESSION] Application Stopped

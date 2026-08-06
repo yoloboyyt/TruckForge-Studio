@@ -1,0 +1,262 @@
+Session ID: 993e2977-5174-4340-9035-c5f188fb3cb5
+Exception type: AttributeError
+Exception message: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+Bestand: C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py
+Regel: 63
+Functie: eventFilter
+
+STATE
+{
+  "session_id": "993e2977-5174-4340-9035-c5f188fb3cb5",
+  "version": "1.1.0",
+  "build": "20260804.5",
+  "commit": "c82a18a",
+  "branch": "feature/ui-redesign-v2",
+  "tag": "v1.1.0-RC1-Diagnostics",
+  "dirty_working_tree": true,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "pyside6": "6.11.1",
+  "qt": "6.11.1",
+  "windows": "Windows-11-10.0.26200-SP0",
+  "active_tool": "EraserTool",
+  "active_project": "Untitled",
+  "active_truck": "daf.xf105",
+  "active_trailer": null,
+  "active_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\DAF XF105\\Cabin C (Space).png",
+  "layer_count": 2,
+  "selected_layer": "Achtergrond",
+  "zoom": 0.15308662462661807,
+  "canvas_size": [
+    4096,
+    4096
+  ]
+}
+
+TRACEBACK
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+
+LAST 100 ACTIONS
+2026-08-05 07:00:54.568 | INFO     | [HANDLES] Handle update | layer='Achtergrond'
+2026-08-05 07:00:54.568 | INFO     | [HANDLES] Handle verborgen | count=9
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='ResizeHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='RotateHandle'
+2026-08-05 07:00:54.569 | INFO     | [HANDLES] Handle verwijderd | handle='RotateHandle'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='QGraphicsLineItem'
+2026-08-05 07:00:54.569 | INFO     | [CANVAS] Scene.removeItem() | item_type='QGraphicsRectItem'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsRectItem'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.570 | INFO     | [HANDLES] Nieuwe handle | handle='TOP_LEFT'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.570 | INFO     | [HANDLES] Nieuwe handle | handle='TOP'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.570 | INFO     | [HANDLES] Nieuwe handle | handle='TOP_RIGHT'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.570 | INFO     | [HANDLES] Nieuwe handle | handle='RIGHT'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.570 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM_RIGHT'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.570 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM'
+2026-08-05 07:00:54.570 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.571 | INFO     | [HANDLES] Nieuwe handle | handle='BOTTOM_LEFT'
+2026-08-05 07:00:54.571 | INFO     | [CANVAS] Scene.addItem() | item_type='ResizeHandle'
+2026-08-05 07:00:54.571 | INFO     | [HANDLES] Nieuwe handle | handle='LEFT'
+2026-08-05 07:00:54.571 | INFO     | [CANVAS] Scene.addItem() | item_type='QGraphicsLineItem'
+2026-08-05 07:00:54.571 | INFO     | [CANVAS] Scene.addItem() | item_type='RotateHandle'
+2026-08-05 07:00:54.571 | INFO     | [HANDLES] Handle zichtbaar | count=9
+2026-08-05 07:00:54.714 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:54.998 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:55.261 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:55.526 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:55.801 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:56.074 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:56.376 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:56.644 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:56.913 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:57.175 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:57.331 | INFO     | [MUIS] Mouse Release | widget='QWindow'
+2026-08-05 07:00:57.331 | INFO     | [MUIS] Mouse Release | widget='QWidget'
+2026-08-05 07:00:57.432 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:57.697 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:58.145 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:58.400 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:58.656 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:59.208 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:59.464 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:59.720 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:00:59.873 | INFO     | [MUIS] Mouse Press | widget='QWindow'
+2026-08-05 07:00:59.873 | INFO     | [MUIS] Mouse Press | widget='AnimatedToolButton'
+2026-08-05 07:00:59.969 | INFO     | [MUIS] Mouse Release | widget='QWindow'
+2026-08-05 07:00:59.969 | INFO     | [MUIS] Mouse Release | widget='AnimatedToolButton'
+2026-08-05 07:01:00.257 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:01:00.512 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:01:00.768 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:01:01.025 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:01:01.280 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:01:01.536 | INFO     | [MUIS] Mouse Move | widget='QWindow'
+2026-08-05 07:01:02.001 | INFO     | [MUIS] Mouse Press | widget='QWindow'
+2026-08-05 07:01:02.002 | INFO     | [MUIS] Mouse Press | widget='QLineEdit'
+2026-08-05 07:01:02.129 | INFO     | [MUIS] Mouse Release | widget='QWindow'
+2026-08-05 07:01:02.129 | INFO     | [MUIS] Mouse Release | widget='QLineEdit'
+2026-08-05 07:01:03.328 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.333 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.501 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.506 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.648 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.654 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.813 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.817 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.945 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:03.948 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:04.764 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:04.768 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:05.458 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:05.462 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:05.730 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:05.735 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:05.974 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:05.979 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:06.176 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:06.181 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:06.338 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:06.342 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:06.746 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'
+2026-08-05 07:01:06.751 | CRITICAL | [CRASHES] Onverwachte exception
+Traceback (most recent call last):
+  File "C:\Users\merce\OneDrive\Bureaublad\ETS2_AI_Skin_Studio\app\debug_logging.py", line 63, in eventFilter
+    key = event.keyCombination().toString() or str(event.key())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PySide6.QtCore.QKeyCombination' object has no attribute 'toString'

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "krone.coolliner",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "Krone Cool Liner",
+      "game_path": "vehicle/trailer_owned/krone.coolliner",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Cool Liner\\Krone Cool Liner.png",
+      "preview": "assets/previews/trailers/krone_coolliner.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "krone.profiliner",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "Krone Profi Liner",
+      "game_path": "vehicle/trailer_owned/krone.profiliner",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Krone Profi Liner Building\\Body.png",
+      "preview": "assets/previews/trailers/krone_profiliner.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "scs.box",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "SCS Box Trailer",
+      "game_path": "vehicle/trailer_owned/scs.box",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Box Trailer\\Dry Freighter Long.png",
+      "preview": "assets/previews/trailers/scs_box.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "scs.dumper",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "SCS Dumper",
+      "game_path": "vehicle/trailer_owned/scs.dumper",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Dumper\\Body - Steel.png",
+      "preview": "assets/previews/trailers/scs_dumper.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "scs.livestock",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "SCS Livestock Trailer",
+      "game_path": "vehicle/trailer_owned/scs.livestock",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\SCS Livestock\\Trailer Rear.png",
+      "preview": "assets/previews/trailers/scs_livestock.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "wielton.curtain_master",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "Wielton Curtain Master",
+      "game_path": "vehicle/trailer_owned/wielton.curtain_master",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Curtain Master\\Body (Curtain).png",
+      "preview": "assets/previews/trailers/wielton_curtain_master.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    },
+    {
+      "id": "wielton.dry_master",
+      "kind": "trailer",
+      "game": "ETS2",
+      "name": "Wielton Dry Master",
+      "game_path": "vehicle/trailer_owned/wielton.dry_master",
+      "uv_template": "C:\\Users\\merce\\OneDrive\\Bureaublad\\TruckForge_Offline_Assets\\ETS2\\Wielton Dry Master\\Body.png",
+      "preview": "assets/previews/trailers/wielton_dry_master.png",
+      "metadata": {
+        "source_format": "template_library",
+        "template_source": "External Library",
+        "template_priority": 50,
+        "match_confidence": "exact",
+        "match_reason": "Interne vehicle-id of alias"
+      }
+    }
+  ]
+}

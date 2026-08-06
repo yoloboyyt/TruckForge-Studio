@@ -2,22 +2,19 @@ import math
 
 from PySide6.QtCore import QPointF, Qt
 
-from editor.tools.tool import Tool
-from editor.managers.historymanager import TransformCommand, TransformState
 from editor.core.handles import RotateHandle
+from editor.managers.transformmanager import TransformMode
+from editor.tools.tool import Tool
 
 
 class RotateTool(Tool):
-    """Rotate a layer around its visual centre by dragging."""
+    cursor = Qt.CursorShape.CrossCursor
 
     def __init__(self, context):
         super().__init__(context)
         self.dragging = False
-        self.layer = None
         self.center = QPointF()
         self.start_angle = 0.0
-        self.start_rotation = 0.0
-        self.before = None
 
     @staticmethod
     def _angle(point, center):
@@ -25,39 +22,56 @@ class RotateTool(Tool):
 
     def mouse_press(self, event, canvas):
         mouse = canvas.viewport.mapToScene(event.position().toPoint())
-        handle = canvas.handles.handle_at(mouse, RotateHandle)
-        if handle is None:
+        rect = canvas.selection_bounds()
+        if canvas.handles.handle_at(mouse, RotateHandle) is None or rect is None:
             return
-        layer = self.context.selection.current
-        if layer is None or layer.locked:
-            return
-        canvas.select_item(layer)
-        item = layer.graphics_item
-        if item is None:
-            return
-        self.layer = layer
-        self.center = item.sceneBoundingRect().center()
+        self.center = rect.center()
         self.start_angle = self._angle(mouse, self.center)
-        self.start_rotation = layer.rotation
-        self.before = TransformState.capture(layer)
-        self.dragging = True
+        self.dragging = self.context.transform.begin(
+            TransformMode.ROTATE, self.context.selection.editable, self.center
+        )
+        if self.dragging:
+            canvas.viewport.viewport().setCursor(self.cursor)
 
     def mouse_move(self, event, canvas):
-        if not self.dragging or self.layer is None:
+        if not self.dragging:
             return
         mouse = canvas.viewport.mapToScene(event.position().toPoint())
-        rotation = self.start_rotation + self._angle(mouse, self.center) - self.start_angle
+        delta = self._angle(mouse, self.center) - self.start_angle
         if event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
-            rotation = round(rotation / 15) * 15
-        self.layer.rotate_to(rotation % 360)
-        canvas.update_handles()
+            delta = round(delta / 15) * 15
+        self.context.transform.rotate(delta)
+        canvas.update_handle_geometry()
+        canvas.viewport.viewport().update()
 
     def mouse_release(self, event, canvas):
-        if self.layer is not None and self.before is not None:
-            after = TransformState.capture(self.layer)
-            if after != self.before:
-                self.context.history.push(TransformCommand(self.layer, self.before, after, "Draai laag"))
+        if self.dragging:
+            self.context.transform.commit("Draai lagen")
         self.dragging = False
-        self.layer = None
-        self.before = None
+        self._restore_cursor(canvas)
         canvas.update_handles()
+
+    def key_press(self, event, canvas):
+        if not self.dragging:
+            return False
+        if event.key() == Qt.Key.Key_Escape:
+            self.context.transform.cancel()
+        elif event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.context.transform.commit("Draai lagen")
+        else:
+            return False
+        self.dragging = False
+        self._restore_cursor(canvas)
+        canvas.update_handles()
+        canvas.viewport.viewport().update()
+        return True
+
+    @staticmethod
+    def _restore_cursor(canvas):
+        current = getattr(getattr(canvas, "context", None), "tools", None)
+        cursor = current.current.cursor if current and current.current else Qt.CursorShape.ArrowCursor
+        canvas.viewport.viewport().setCursor(cursor)
+
+    def deactivate(self):
+        self.dragging = False
+        super().deactivate()

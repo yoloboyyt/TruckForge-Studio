@@ -107,6 +107,15 @@ class SCSExporter:
                 continue
             painter.save()
             painter.setOpacity(layer.opacity)
+            painter.setCompositionMode({
+                "normal": QPainter.CompositionMode.CompositionMode_SourceOver,
+                "multiply": QPainter.CompositionMode.CompositionMode_Multiply,
+                "screen": QPainter.CompositionMode.CompositionMode_Screen,
+                "overlay": QPainter.CompositionMode.CompositionMode_Overlay,
+            }.get(
+                getattr(layer, "blend_mode", "normal"),
+                QPainter.CompositionMode.CompositionMode_SourceOver,
+            ))
             painter.translate(layer.position)
             painter.rotate(layer.rotation)
             painter.setTransform(

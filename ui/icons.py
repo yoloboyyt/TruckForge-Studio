@@ -73,6 +73,11 @@ class IconLibrary:
     def _draw_eraser(p):
         poly=QPolygonF([QPointF(5,15),QPointF(13,6),QPointF(20,13),QPointF(12,21)]); p.drawPolygon(poly); p.drawLine(8,12,15,18)
     @staticmethod
+    def _draw_eyedropper(p):
+        p.drawLine(6, 19, 17, 8); p.drawLine(9, 22, 20, 11)
+        p.drawLine(17, 8, 20, 11); p.drawLine(14, 5, 21, 12)
+        p.drawLine(5, 20, 9, 20); p.drawLine(5, 20, 5, 16)
+    @staticmethod
     def _draw_open(p):
         IconLibrary._draw_folder(p); p.drawLine(12,13,12,18); p.drawLine(9,16,12,19); p.drawLine(15,16,12,19)
     @staticmethod
@@ -96,3 +101,15 @@ class IconLibrary:
     @staticmethod
     def _draw_down(p):
         p.drawLine(12,5,12,19); p.drawLine(12,19,6,13); p.drawLine(12,19,18,13)
+    @staticmethod
+    def _draw_eye(p):
+        path=QPainterPath(); path.moveTo(3,12); path.cubicTo(7,5,17,5,21,12); path.cubicTo(17,19,7,19,3,12); p.drawPath(path); p.drawEllipse(QPointF(12,12),3,3)
+    @staticmethod
+    def _draw_eye_off(p):
+        IconLibrary._draw_eye(p); p.drawLine(4,4,20,20)
+    @staticmethod
+    def _draw_lock(p):
+        p.drawRoundedRect(QRectF(5,10,14,11),2,2); p.drawArc(QRectF(8,3,8,12),0,180*16); p.drawLine(12,14,12,18)
+    @staticmethod
+    def _draw_unlock(p):
+        p.drawRoundedRect(QRectF(5,10,14,11),2,2); p.drawArc(QRectF(11,3,8,12),0,150*16); p.drawLine(12,14,12,18)

@@ -1,0 +1,58 @@
+--------------------------------------
+TruckForge Studio
+Session ID: fc179d25-803e-43f3-bc0b-4e8feab9b29d
+Datum: 2026-08-05 08:09:18
+Versie: 1.1.0
+Build: 20260804.5
+Commit: c82a18a
+Branch: feature/ui-redesign-v2
+Truck: None
+Template: None
+Gebruiker: merce
+RC_MODE: 1
+--------------------------------------
+2026-08-05 08:10:10.293 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.14 layers=0
+2026-08-05 08:10:10.335 | INFO     | [PERFORMANCE] Renderduur | milliseconds=2.4 layers=2
+2026-08-05 08:11:51.210 | INFO     | [PERFORMANCE] Renderduur | milliseconds=17.96 layers=2
+2026-08-05 08:11:54.121 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.69 layers=2
+2026-08-05 08:12:45.971 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.26 layers=0
+2026-08-05 08:13:28.748 | INFO     | [PERFORMANCE] Renderduur | milliseconds=2.9 layers=2
+2026-08-05 08:13:29.550 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.19 layers=0
+2026-08-05 08:13:29.571 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.34 layers=2
+2026-08-05 08:13:31.139 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.19 layers=0
+2026-08-05 08:13:31.168 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.34 layers=2
+2026-08-05 08:13:33.335 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.18 layers=0
+2026-08-05 08:13:33.367 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.4 layers=2
+2026-08-05 08:13:34.696 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.11 layers=0
+2026-08-05 08:13:34.718 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.32 layers=2
+2026-08-05 08:13:36.332 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 08:13:36.356 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.35 layers=2
+2026-08-05 08:13:37.385 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.16 layers=0
+2026-08-05 08:13:37.415 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.35 layers=2
+2026-08-05 08:13:38.506 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 08:13:38.535 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.35 layers=2
+2026-08-05 08:13:39.284 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 08:13:39.316 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.51 layers=2
+2026-08-05 08:13:40.005 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.2 layers=0
+2026-08-05 08:13:40.028 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.39 layers=2
+2026-08-05 08:13:40.998 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.11 layers=0
+2026-08-05 08:13:41.026 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.34 layers=2
+2026-08-05 21:56:27.112 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.93 layers=0
+2026-08-05 21:56:27.159 | INFO     | [PERFORMANCE] Renderduur | milliseconds=4.15 layers=2
+2026-08-05 21:56:28.068 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 21:56:28.094 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.36 layers=2
+2026-08-05 21:56:39.111 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.98 layers=2
+2026-08-05 21:56:39.641 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.11 layers=0
+2026-08-05 21:56:39.668 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.64 layers=2
+2026-08-05 21:56:40.766 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 21:56:40.788 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.36 layers=2
+2026-08-05 21:56:41.800 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.11 layers=0
+2026-08-05 21:56:41.824 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.39 layers=2
+2026-08-05 21:56:42.878 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 21:56:42.899 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.46 layers=2
+2026-08-05 21:56:44.957 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.1 layers=0
+2026-08-05 21:56:44.992 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.32 layers=2
+2026-08-05 21:56:45.807 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.11 layers=0
+2026-08-05 21:56:45.845 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.34 layers=2
+2026-08-05 21:56:46.669 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.12 layers=0
+2026-08-05 21:56:46.715 | INFO     | [PERFORMANCE] Renderduur | milliseconds=0.73 layers=2

@@ -8,7 +8,7 @@ Version : 3.0.0
 ========================================================
 """
 
-from PySide6.QtCore import QPoint, QRectF, Qt
+from PySide6.QtCore import QPoint, QRectF, Qt, Signal
 from PySide6.QtGui import (
     QColor,
     QPainter,
@@ -16,9 +16,13 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QGraphicsView,
 )
+from app.developer_diagnostics import DeveloperDiagnosticsService
 
 
 class Viewport(QGraphicsView):
+
+    zoomChanged = Signal(float)
+    cursorPositionChanged = Signal(object)
 
     # =====================================================
     # Constructor
@@ -84,6 +88,9 @@ class Viewport(QGraphicsView):
             QGraphicsView.NoDrag
         )
 
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.setMouseTracking(True)
+
     # =====================================================
     # Zoom
     # =====================================================
@@ -99,6 +106,7 @@ class Viewport(QGraphicsView):
         )
 
         self.current_zoom *= self.zoom_factor
+        self.zoomChanged.emit(self.current_zoom)
 
     def zoom_out(self):
 
@@ -113,12 +121,14 @@ class Viewport(QGraphicsView):
         )
 
         self.current_zoom *= factor
+        self.zoomChanged.emit(self.current_zoom)
 
     def reset_zoom(self):
 
         self.resetTransform()
 
         self.current_zoom = 1.0
+        self.zoomChanged.emit(self.current_zoom)
 
     def fit_canvas(self, rect: QRectF, margin: float = 48.0):
         if rect.isEmpty():
@@ -127,13 +137,22 @@ class Viewport(QGraphicsView):
         self.fitInView(padded, Qt.AspectRatioMode.KeepAspectRatio)
         self.centerOn(rect.center())
         self.current_zoom = self.transform().m11()
+        self.zoomChanged.emit(self.current_zoom)
+        DeveloperDiagnosticsService.log("CANVAS", "Canvas Resize", width=rect.width(), height=rect.height())
+
+    def drawBackground(self, painter, rect):
+        scene = self.scene()
+        painter.fillRect(rect, scene.settings.workspace_color)
+        canvas = rect.intersected(scene.canvas_rect)
+        if not canvas.isEmpty():
+            painter.fillRect(canvas, scene.checker_brush)
 
     # =====================================================
     # Events
     # =====================================================
 
     def wheelEvent(self, event):
-
+        DeveloperDiagnosticsService.log("CANVAS", "Zoom", source="wheel", delta=event.angleDelta().y())
         if event.angleDelta().y() > 0:
 
             self.zoom_in()
@@ -144,6 +163,7 @@ class Viewport(QGraphicsView):
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.MiddleButton:
+            DeveloperDiagnosticsService.log("CANVAS", "Pan", state="started")
             self._panning = True
             self._pan_start = event.position().toPoint()
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
@@ -152,6 +172,9 @@ class Viewport(QGraphicsView):
         super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event):
+        self.cursorPositionChanged.emit(
+            self.mapToScene(event.position().toPoint())
+        )
         if self._panning:
             delta = event.position().toPoint() - self._pan_start
             self._pan_start = event.position().toPoint()
@@ -163,6 +186,7 @@ class Viewport(QGraphicsView):
 
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.MouseButton.MiddleButton and self._panning:
+            DeveloperDiagnosticsService.log("CANVAS", "Pan", state="stopped")
             self._panning = False
             self.unsetCursor()
             event.accept()

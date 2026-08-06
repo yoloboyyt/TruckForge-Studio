@@ -21,6 +21,8 @@ class ProjectSerializer:
                 "type": layer.type.name if layer.type else None,
                 "visible": layer.visible, "locked": layer.locked,
                 "opacity": layer.opacity,
+                "blend_mode": getattr(layer, "blend_mode", "normal"),
+                "parent_group_id": getattr(layer, "parent_group_id", None),
                 "position": [layer.position.x(), layer.position.y()],
                 "rotation": layer.rotation,
                 "scale": [layer.scale_x, layer.scale_y],

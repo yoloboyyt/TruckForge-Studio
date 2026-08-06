@@ -14,6 +14,9 @@ from editor.managers.toolmanager import ToolManager
 from editor.managers.historymanager import HistoryManager
 from editor.managers.selectionmanager import SelectionManager
 from editor.managers.layermanager import LayerManager
+from editor.managers.transformmanager import TransformManager
+from editor.managers.clipboardmanager import ClipboardManager
+from editor.core.canvas_settings import CanvasSettings
 from PySide6.QtGui import QColor
 from pathlib import Path
 
@@ -106,7 +109,12 @@ class AppContext:
 
         self.history = HistoryManager()
 
+        self.transform = TransformManager(self.history)
+
+        self.clipboard = ClipboardManager(self.selection, self.history)
+
         self.tools = ToolManager(self)
+        self.canvas_settings = CanvasSettings()
 
         # Future
 
@@ -121,3 +129,4 @@ class AppContext:
         self.primary_color = QColor("#000000")
         self.secondary_color = QColor("#ffffff")
         self.brush_size = 12
+        self.brush_pressure_enabled = True

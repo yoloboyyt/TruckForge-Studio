@@ -6,6 +6,7 @@ from uuid import uuid4
 from PySide6.QtCore import QPointF
 
 from editor.layers.types import LayerType
+from app.developer_diagnostics import DeveloperDiagnosticsService
 
 
 @dataclass(slots=True)
@@ -33,6 +34,8 @@ class Layer:
 
     opacity: float = 1.0
 
+    blend_mode: str = "normal"
+
     # =====================================================
     # Transform
     # =====================================================
@@ -46,6 +49,8 @@ class Layer:
     scale_y: float = 1.0
 
     z_index: int = 0
+
+    parent_group_id: str | None = None
 
     # =====================================================
     # Graphics
@@ -74,6 +79,7 @@ class Layer:
     def show(self):
 
         self.visible = True
+        DeveloperDiagnosticsService.log("LAYERS", "Layer zichtbaar", layer=self.name)
 
         if self.graphics_item:
 
@@ -82,6 +88,7 @@ class Layer:
     def hide(self):
 
         self.visible = False
+        DeveloperDiagnosticsService.log("LAYERS", "Layer verborgen", layer=self.name)
 
         if self.graphics_item:
 
@@ -90,10 +97,12 @@ class Layer:
     def lock(self):
 
         self.locked = True
+        DeveloperDiagnosticsService.log("LAYERS", "Layer vergrendeld", layer=self.name)
 
     def unlock(self):
 
         self.locked = False
+        DeveloperDiagnosticsService.log("LAYERS", "Layer ontgrendeld", layer=self.name)
 
     def select(self):
 
@@ -104,20 +113,22 @@ class Layer:
         self.selected = False
 
     def move_to(self, pos: QPointF):
+        from editor.managers.transformmanager import TransformState, apply_transform_state
 
-        self.position = pos
-
-        if self.graphics_item:
-
-            self.graphics_item.setPos(pos)
+        DeveloperDiagnosticsService.log("LAYERS", "Layer verplaatst", layer=self.name, x=pos.x(), y=pos.y())
+        apply_transform_state(
+            self,
+            TransformState(QPointF(pos), self.rotation, self.scale_x, self.scale_y),
+        )
 
     def rotate_to(self, angle: float):
+        from editor.managers.transformmanager import TransformState, apply_transform_state
 
-        self.rotation = angle
-
-        if self.graphics_item:
-
-            self.graphics_item.setRotation(angle)
+        DeveloperDiagnosticsService.log("LAYERS", "Layer geroteerd", layer=self.name, angle=angle)
+        apply_transform_state(
+            self,
+            TransformState(QPointF(self.position), angle, self.scale_x, self.scale_y),
+        )
 
     def set_opacity(self, value: float):
 

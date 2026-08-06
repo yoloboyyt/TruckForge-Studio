@@ -8,16 +8,19 @@ Version : 3.0.0
 ========================================================
 """
 
-from PySide6.QtCore import QObject
+from PySide6.QtCore import QObject, Qt
 
 
 class Tool(QObject):
+
+    cursor = Qt.CursorShape.ArrowCursor
 
     def __init__(self, context):
 
         super().__init__()
 
         self.context = context
+        self.active = False
 
     # =====================================================
     # Mouse
@@ -32,6 +35,14 @@ class Tool(QObject):
         pass
 
     def mouse_release(self, event, canvas):
+
+        pass
+
+    def hover_move(self, event, canvas):
+
+        pass
+
+    def hover_leave(self, canvas):
 
         pass
 
@@ -52,9 +63,7 @@ class Tool(QObject):
     # =====================================================
 
     def activate(self):
-
-        pass
+        self.active = True
 
     def deactivate(self):
-
-        pass
+        self.active = False
